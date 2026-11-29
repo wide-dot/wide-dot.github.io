@@ -18,7 +18,7 @@ toje-image: /images/salto-tartiflette/salto-tartiflette-01.gif
 
 ## Description
 
-Du saut à ski acrobatique sur TO8, dans un exécutable de 2015 octets.
+Du saut à ski acrobatique sur TO8, dans un exécutable de 2019 octets.
 
 C'est notre participation à l'épreuve 1 du concours [CLODOPAT 2K26](https://www.gamopat-forum.com/t128975-clodopat-2k26-epreuve-1-3-jeu-de-ski) du forum GAMOPAT : un jeu de ski, 2 Ko maximum, codé avec IA.
 
@@ -38,4 +38,4 @@ Dans le navigateur, le jeu démarre tout seul. Sur un TO8, il se lance depuis le
 
     LOADM"SKI.BIN",,R
 
-Au lancement, l'écran reste noir une vingtaine de secondes : le jeu prépare ses images.
+Au lancement, le jeu dessine son décor sous vos yeux pendant une vingtaine de secondes.
