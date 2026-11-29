@@ -2,7 +2,7 @@
 
 Depuis le BASIC 512 : `LOADM"SKI.BIN",,R`
 
-Au lancement, l'écran reste noir une vingtaine de secondes.
+Au lancement, le jeu dessine son décor pendant une vingtaine de secondes.
 
 ## Manette
 
