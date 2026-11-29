@@ -8,7 +8,7 @@ credits:
   - Claude Code (code 6809)
 download: /releases/salto-tartiflette/salto-tartiflette-v1.0.zip
 download-files:
-  - label: SKI.BIN, l'exécutable du concours (2019 octets)
+  - label: SKI.BIN (2019 octets)
     url: /releases/salto-tartiflette/SKI.BIN
 hardware:
   - Thomson TO8/TO8D
@@ -23,7 +23,7 @@ toje-image: /images/salto-tartiflette/salto-tartiflette-01.gif
 
 Du saut à ski acrobatique sur TO8, dans un exécutable de 2019 octets.
 
-C'est notre participation à l'épreuve 1 du concours [CLODOPAT 2K26](https://www.gamopat-forum.com/t128975-clodopat-2k26-epreuve-1-3-jeu-de-ski) du forum GAMOPAT : un jeu de ski, 2 Ko maximum, codé avec IA.
+C'est notre participation à l'épreuve 1 sur 3 du concours [CLODOPAT 2K26](https://www.gamopat-forum.com/t128975-clodopat-2k26-epreuve-1-3-jeu-de-ski) du forum GAMOPAT : un jeu de ski, 2 Ko maximum, codé avec IA.
 
 On s'élance, on donne l'appel au bord du tremplin, on tourne en l'air et on retombe les skis à plat sur la pente. Chaque saut reçoit une note sur 10 et un nom de figure.
 
