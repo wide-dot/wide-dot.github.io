@@ -104,6 +104,9 @@
 									<fieldset>
 										<legend>Téléchargement</legend>
 										<i class="fas fa-download"></i> <a href="{{ page.download }}" >Fichier ZIP</a>
+										{% for file in page.download-files %}
+										<br /><i class="fas fa-download"></i> <a href="{{ file.url }}" download>{{ file.label }}</a>
+										{% endfor %}
 									</fieldset>	
 									{% endif %}		
 
