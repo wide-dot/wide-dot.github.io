@@ -7,6 +7,9 @@ credits:
   - bentoc (conception)
   - Claude Code (code 6809)
 download: /releases/salto-tartiflette/salto-tartiflette-v1.0.zip
+download-files:
+  - label: SKI.BIN, l'exécutable du concours (2019 octets)
+    url: /releases/salto-tartiflette/SKI.BIN
 hardware:
   - Thomson TO8/TO8D
   - Manette dans le premier port
