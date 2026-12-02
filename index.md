@@ -51,6 +51,21 @@ right-image: /images/front/front.png
 	</div>
 </div>
 
+<div class="highlight-game">
+	<a class="highlight-media" href="battlesquadron.html">
+		<img src="/images/battlesquadron/battlesquadron-ban.jpg" alt="Battle Squadron sur Thomson TO8" />
+	</a>
+	<div class="highlight-body">
+		<span class="highlight-kicker">Démo jouable (2 niveaux)</span>
+		<h3>Battle Squadron</h3>
+		<p>Adaption du célèbre Shoot-Them-Up Amiga sur TO8.</p>
+		<div class="highlight-actions">
+			<a href="battlesquadron.html" class="button primary">La fiche du jeu</a>
+			<a href="/toje/?media=%2Freleases%2Fbattlesquadron%2Fbattlesquadron.rom&amp;titre=Battle+Squadron" class="button">Jouer dans le navigateur</a>
+		</div>
+	</div>
+</div>
+
 Notre groupe travaille actuellement sur 3 projets majeurs de jeux pour Thomson TO8 et TO9+ :
 
 - la conversion/adaptation de [R-Type](/r-type.html), par reverse-engineering de la version arcade de IREM,
