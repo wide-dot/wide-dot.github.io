@@ -25,7 +25,7 @@ Portage / adaption du célèbre Shoot-Them-Up Amiga sur TO8.
 
 La démo est jouable sur les deux premiers niveaux. 
 
-Cette *preview* utilise les cartes sons YM et SN en cours de développements. Pour profiter de la musique et du son sur émulateur, il est recommandé d'utiliser l'une des toutes dernières versions de [DCMOTO](http://dcmoto.free.fr/emulateur/dcmoto_20230214.zip) ou notre [fork](https://github.com/wide-dot/theodore) de Theodore pour Retroarch.
+Cette *preview* utilise les cartes sons YM et SN en cours de développements. Pour profiter de la musique et du son sur émulateur, il est recommandé d'utiliser l'une des toutes dernières versions de [DCMOTO](https://dcmoto.pages-perso.free.fr/emulateur/) ou notre [fork](https://github.com/wide-dot/theodore) de Theodore pour Retroarch.
 									
 *Aucune exploitation commerciale n'est autorisée.*
 
