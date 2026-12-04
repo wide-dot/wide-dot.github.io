@@ -6,9 +6,9 @@ categories: game
 credits:
   - bentoc (conception)
   - Claude Code (code 6809)
-download: /releases/tactics/tactics-v1.1.zip
+download: /releases/tactics/tactics-v1.2.zip
 download-files:
-  - label: TACTICS.BIN (2045 octets)
+  - label: TACTICS.BIN (2047 octets)
     url: /releases/tactics/TACTICS.BIN
 hardware:
   - Thomson TO8/TO8D
@@ -27,7 +27,7 @@ Cinq contre cinq, vus du dessus. Les joueurs sont des points, comme les aimants 
 
 ## Jouer
 
-Manette dans le premier port. Les directions font courir le joueur entouré de blanc, fire passe ou tire devant lui, ou tente un tacle quand on n'a pas le ballon. Le contrôle passe tout seul au joueur le plus proche du ballon. Le premier à 5 buts gagne.
+Manette dans le premier port. Les directions font courir le joueur entouré de blanc, fire (A ou B) passe ou tire devant lui, ou tente un tacle quand on n'a pas le ballon. Le contrôle passe tout seul au joueur le plus proche du ballon. Le premier à 5 buts gagne.
 
 À deux : fire sur la seconde manette, et elle prend les corail.
 
