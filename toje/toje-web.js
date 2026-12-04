@@ -38,6 +38,8 @@ const status = $('status');
 // Page verrouillée sur un jeu (?media=…), cf. locked-game.js ; sinon null.
 const locked = lockedGame(location.search, location.href);
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
+// Phone header (toje-web.css, same media list): the port 1 button shows both halves.
+const PHONE_HEADER = '(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)';
 
 // Réglages de confort du visiteur, dans son navigateur seulement.
 const prefs = {
@@ -76,6 +78,7 @@ function showBuild() {
                                    hour: '2-digit', minute: '2-digit' });
   const commit = BUILD.commit && !BUILD.commit.startsWith('$') ? ` · ${BUILD.commit}${BUILD.dirty ? '+' : ''}` : '';
   $('build').textContent = `v${BUILD.version} · ${when}${commit}`;
+  $('build-menu').textContent = $('build').textContent;   // the phone header leaves it to the options
 }
 showBuild();
 
@@ -403,6 +406,7 @@ function start(toje, store) {
     bindingsPanel.render();
     myDisks.apply();
     setMouseMode(prefs.get(`mouse.${gameMedia.key()}`, false));
+    setTwoPlayers(prefs.get(`two.${gameMedia.key()}`, false));
     showMedia();
     renderMyDisks();
     saves.renderSlots();
@@ -606,6 +610,7 @@ function start(toje, store) {
   if (locked) {
     document.title = `${locked.title} — TOJE`;
     $('brand-sub').textContent = locked.title;
+    $('brand-sub').classList.add('game-name');   // shown beside the logo on phones too
     for (const id of ['open-file', 'library-box', 'help']) $(id).hidden = true;
   }
 
@@ -728,6 +733,35 @@ function start(toje, store) {
   }
   $('touch-mode').addEventListener('click', () => setTouch(!touchOn));
 
+  // Two players on one phone: a second touch pad at the top, upside down for
+  // the player facing the first one, plays on the other port. Phone only, with
+  // the touch pad; it needs the joystick on port 1, so it unplugs the mouse
+  // (no reboot needed for that). Kept per game.
+  const touchPad2 = createTouchPad($('stick2'), $('fire2'), JOY, { upsideDown: true });
+  let twoOn = false;
+  function setTwoPlayers(on) {
+    twoOn = on && touchOn && !mouseOn;
+    if (twoOn && keyboardOn) setKeyboard(false);
+    if (twoOn && document.body.classList.contains('menu-open')) menu.close();
+    document.body.classList.toggle('two', twoOn);
+    $('stick2').hidden = !twoOn;
+    $('fire2').hidden = !twoOn;
+    $('one-player').hidden = !twoOn;
+    setPressed($('two-players'), twoOn);
+    if (!twoOn) touchPad2.reset();
+  }
+  function chooseTwoPlayers(on) {
+    if (on && mouseOn) {
+      prefs.set(`mouse.${gameMedia.key()}`, false);
+      setMouseMode(false);
+    }
+    setTwoPlayers(on);
+    prefs.set(`two.${gameMedia.key()}`, twoOn);
+    canvas.focus({ preventScroll: true });
+  }
+  $('two-players').addEventListener('click', () => { firstGesture(); chooseTwoPlayers(true); });
+  $('one-player').addEventListener('click', () => chooseTwoPlayers(false));
+
   let keyboardOn = false;
   let keyboard = null;     // { setCapsLock } une fois dessiné
   let capsShown = null;
@@ -824,10 +858,13 @@ function start(toje, store) {
   function showPointerMode() {
     $('stick').hidden = !touchOn || mouseOn;
     $('mouse-pad').hidden = !touchOn || !mouseOn;
+    $('two-players').hidden = !touchOn || !coarsePointer;
+    if (twoOn && (!touchOn || mouseOn)) setTwoPlayers(false);
     setPressed($('pointer-mode'), mouseOn);
+    for (const half of $('pointer-mode').querySelectorAll('.half')) half.classList.toggle('on', String(mouseOn) === half.dataset.mouse);
     $('pointer-mode').querySelector('.mode-label').textContent = mouseOn ? 'Souris' : 'Manette';
     for (const b of document.querySelectorAll('.ptr-btn')) setPressed(b, String(mouseOn) === b.dataset.mouse);
-    for (const b of document.querySelectorAll('.fire-btn')) b.textContent = mouseOn ? b.dataset.mouse : b.dataset.joy;
+    for (const b of document.querySelectorAll('#fire .fire-btn')) b.textContent = mouseOn ? b.dataset.mouse : b.dataset.joy;
   }
   /** Mode du port 1, sans redémarrer ; rend vrai si le moniteur doit encore détecter la souris. */
   function setMouseMode(on) {
@@ -852,7 +889,13 @@ function start(toje, store) {
     }
     status.textContent = 'souris branchée : le TO8 redémarre';
   }
-  $('pointer-mode').addEventListener('click', () => { firstGesture(); chooseMouse(!mouseOn); canvas.focus(); });
+  // On a phone a half chooses its mode; elsewhere, and from the keyboard, the button toggles.
+  $('pointer-mode').addEventListener('click', e => {
+    firstGesture();
+    const half = matchMedia(PHONE_HEADER).matches && e.target.closest('.half');
+    chooseMouse(half ? half.dataset.mouse === 'true' : !mouseOn);
+    canvas.focus();
+  });
   for (const b of document.querySelectorAll('.ptr-btn')) {
     b.addEventListener('click', () => chooseMouse(b.dataset.mouse === 'true'));
   }
@@ -941,6 +984,7 @@ function start(toje, store) {
     keyJoy.dirs = 0; keyJoy.a = false; keyJoy.b = false;
     for (const held of [...remapHeld.keys()]) remapPress(held, null, false);
     touchPad.reset();
+    touchPad2.reset();
   });
 
   // Manettes réelles : la première sur le port choisi, la seconde sur l'autre.
@@ -1006,7 +1050,9 @@ function start(toje, store) {
     stats.mouse = mouse.poll(mouseOn ? (pad.b ? 1 : 0) | (pad.a ? 2 : 0) : 0);
     const touch = mouseOn ? { dirs: pad.dirs, a: false, b: false } : pad;
     sendJoy(joyPort, keyJoy.dirs | first.dirs | touch.dirs, keyJoy.a || first.a || touch.a, keyJoy.b || first.b || touch.b);
-    sendJoy(1 - joyPort, second.dirs, second.a, second.b);
+    // Two-player mode: the second touch pad joins it on the other port.
+    const pad2 = twoOn ? touchPad2.state() : NO_PAD;
+    sendJoy(1 - joyPort, second.dirs | pad2.dirs, second.a || pad2.a, second.b || pad2.b);
   }
 
   setTouch(prefs.get('touch', coarsePointer));
