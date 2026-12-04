@@ -9,3 +9,5 @@ Depuis le BASIC 512 : `LOADM"TACTICS.BIN",,R`
 | Directions | Course du joueur entouré de blanc |
 | Fire avec le ballon | Passe ou tir, dans la direction de la course |
 | Fire sans le ballon | Tacle |
+
+À deux : fire sur la seconde manette, et elle prend les corail.
