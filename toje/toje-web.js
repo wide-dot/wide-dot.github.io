@@ -25,6 +25,7 @@ import { createBindings } from './input-bindings.js';
 import { connectedPads, padName, readPad } from './gamepads.js';
 import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
+import { createMt32Extension } from './mt32-extension.js';
 import { lockedGame, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
 
 const FRAME_SECONDS = 0.02;
@@ -808,6 +809,14 @@ function start(toje, store) {
     canvas.focus();
   });
 
+  // Extension MIDI : carte EF5860 et MT-32 émulé, débranchés par défaut ; ROM
+  // téléchargées au premier branchement (mt32-extension.js).
+  const mt32 = createMt32Extension({
+    toje, button: $('midi-mt32'), state: $('midi-mt32-state'), commit: BUILD.commit, prefs,
+    onChange: () => canvas.focus({ preventScroll: true }),
+  });
+  stats.mt32 = () => ({ on: mt32.isOn(), ready: mt32.ready(), state: $('midi-mt32-state').textContent });
+
   // Écran cathodique : cosmétique, éteint par défaut — l'image brute reste la référence.
   const crt = createCrtScreen(canvas, $('crt'), scanLines);
   function setCrt(on) {
@@ -1059,6 +1068,7 @@ function start(toje, store) {
   setKeyboard(prefs.get('keyboard', false));
   setPort(prefs.get('port', 0));
   setDiskTurbo(prefs.get('diskTurbo', false));
+  if (prefs.get('midiMt32', false)) mt32.set(true);
   setCrt(prefs.get('crt', false));
   setFastLoad(prefs.get('fastLoad', true));
 

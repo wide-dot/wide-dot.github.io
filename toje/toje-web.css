@@ -401,6 +401,11 @@ button, label { touch-action: manipulation; }
 .opt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .opt-text { display: flex; flex-direction: column; font-weight: 600; line-height: 1.2; }
 .opt-text small { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-dim); }
+/* État d'une extension (MT-32 : chargement des ROM, prêt, erreur) ; vide = rien. */
+.opt-text small.ext-state:empty { display: none; }
+.opt-text small.ext-state[data-state="loading"] { color: var(--amber); }
+.opt-text small.ext-state[data-state="ready"] { color: var(--green); font-family: monospace; }
+.opt-text small.ext-state[data-state="error"] { color: #B00020; }
 .opt-block { padding: 8px 0; border-bottom: 1px solid rgba(166, 160, 136, .45); }
 .opt-block .key-selects { margin: 8px 0 0; }
 

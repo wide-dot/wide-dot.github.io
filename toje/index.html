@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="toje-web.css?v=fb299ea">
+  <link rel="stylesheet" href="toje-web.css?v=eba8d03">
 </head>
 <body>
   <main class="chassis">
@@ -249,6 +249,13 @@
         </section>
 
         <section class="menu-section">
+          <h3 class="menu-title">Extensions</h3>
+          <button id="midi-mt32" class="opt toggle" aria-pressed="false">
+            <span class="opt-text">Extension MIDI → MT-32 émulé<small>Carte MIDI EF5860 branchée, jouée par un Roland MT-32 émulé (ROM de 576 Ko téléchargées à la première activation)</small><small id="midi-mt32-state" class="ext-state" aria-live="polite"></small></span><i class="switch" aria-hidden="true"></i>
+          </button>
+        </section>
+
+        <section class="menu-section">
           <h3 class="menu-title">Lecteur de disquette</h3>
           <button id="fast-load" class="opt toggle" aria-pressed="true">
             <span class="opt-text">Chargements rapides<small>Accélère quand le lecteur lit et qu’on ne joue pas</small></span><i class="switch" aria-hidden="true"></i>
@@ -310,34 +317,35 @@
   <script type="importmap">
     {
       "imports": {
-        "./touch-pad.js": "./touch-pad.js?v=fb299ea",
-        "./to8-keyboard.js": "./to8-keyboard.js?v=fb299ea",
-        "./keyboard-zoom.js": "./keyboard-zoom.js?v=fb299ea",
-        "./menu.js": "./menu.js?v=fb299ea",
-        "./build-info.js": "./build-info.js?v=fb299ea",
-        "./library.js": "./library.js?v=fb299ea",
-        "./locked-game.js": "./locked-game.js?v=fb299ea",
-        "./zip-reader.js": "./zip-reader.js?v=fb299ea",
-        "./crt-screen.js": "./crt-screen.js?v=fb299ea",
-        "./save-store.js": "./save-store.js?v=fb299ea",
-        "./game-saves.js": "./game-saves.js?v=fb299ea",
-        "./touch-keys.js": "./touch-keys.js?v=fb299ea",
-        "./titles.js": "./titles.js?v=fb299ea",
-        "./my-disks.js": "./my-disks.js?v=fb299ea",
-        "./recent-media.js": "./recent-media.js?v=fb299ea",
-        "./mouse-pointer.js": "./mouse-pointer.js?v=fb299ea",
-        "./phone-keyboard.js": "./phone-keyboard.js?v=fb299ea",
-        "./screenshot.js": "./screenshot.js?v=fb299ea",
-        "./screen-scaler.js": "./screen-scaler.js?v=fb299ea",
-        "./pixel-shader.js": "./pixel-shader.js?v=fb299ea",
-        "./input-bindings.js": "./input-bindings.js?v=fb299ea",
-        "./gamepads.js": "./gamepads.js?v=fb299ea",
-        "./bindings-panel.js": "./bindings-panel.js?v=fb299ea",
-        "./volume-control.js": "./volume-control.js?v=fb299ea"
+        "./touch-pad.js": "./touch-pad.js?v=eba8d03",
+        "./to8-keyboard.js": "./to8-keyboard.js?v=eba8d03",
+        "./keyboard-zoom.js": "./keyboard-zoom.js?v=eba8d03",
+        "./menu.js": "./menu.js?v=eba8d03",
+        "./build-info.js": "./build-info.js?v=eba8d03",
+        "./library.js": "./library.js?v=eba8d03",
+        "./locked-game.js": "./locked-game.js?v=eba8d03",
+        "./zip-reader.js": "./zip-reader.js?v=eba8d03",
+        "./crt-screen.js": "./crt-screen.js?v=eba8d03",
+        "./save-store.js": "./save-store.js?v=eba8d03",
+        "./game-saves.js": "./game-saves.js?v=eba8d03",
+        "./touch-keys.js": "./touch-keys.js?v=eba8d03",
+        "./titles.js": "./titles.js?v=eba8d03",
+        "./my-disks.js": "./my-disks.js?v=eba8d03",
+        "./recent-media.js": "./recent-media.js?v=eba8d03",
+        "./mouse-pointer.js": "./mouse-pointer.js?v=eba8d03",
+        "./phone-keyboard.js": "./phone-keyboard.js?v=eba8d03",
+        "./screenshot.js": "./screenshot.js?v=eba8d03",
+        "./mt32-extension.js": "./mt32-extension.js?v=eba8d03",
+        "./screen-scaler.js": "./screen-scaler.js?v=eba8d03",
+        "./pixel-shader.js": "./pixel-shader.js?v=eba8d03",
+        "./input-bindings.js": "./input-bindings.js?v=eba8d03",
+        "./gamepads.js": "./gamepads.js?v=eba8d03",
+        "./bindings-panel.js": "./bindings-panel.js?v=eba8d03",
+        "./volume-control.js": "./volume-control.js?v=eba8d03"
       }
     }
   </script>
-  <script src="classes.wasm-runtime.js?v=fb299ea"></script>
-  <script type="module" src="toje-web.js?v=fb299ea"></script>
+  <script src="classes.wasm-runtime.js?v=eba8d03"></script>
+  <script type="module" src="toje-web.js?v=eba8d03"></script>
 </body>
 </html>
