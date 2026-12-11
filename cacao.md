@@ -5,7 +5,7 @@ description: "Cacao and coffee shop sur Thomson TO8 : démo de décor animé en 
 image: /images/cacao/cacao-01.gif
 date:   2023-02-16
 categories: game, demo
-banner: /images/dott/banner.png
+banner: /images/dott/banner.webp
 credits:
   - faxdoc (décor)
   - Adam Szczęsny (sprite)
@@ -28,7 +28,7 @@ toje:
 Démonstration d'un décor animé en image compilée.
 
 <div class="row">
-    <img src="images/cacao/cacao-01.gif" alt="Cacao and coffee shop sur Thomson TO8 : le décor animé" />
+    <img loading="lazy" decoding="async" src="images/cacao/cacao-01.webp" alt="Cacao and coffee shop sur Thomson TO8 : le décor animé" />
 </div>
 
 L'animation du décor est traitée en pre-processing pour déduire uniquement les écarts entre chaque image.

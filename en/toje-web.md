@@ -11,7 +11,7 @@ categories: article
 TOJE (TO Java Emulator) is the Thomson TO8 emulator we use to develop and test our 6809 assembly games. Its web version, **TOJE Web**, runs the very same machine in a browser or smartphone page, with nothing to install: the emulation core is written in Java and compiled to WebAssembly.
 
 <figure class="toje-figure">
-	<img src="/images/toje/toje-web.png" alt="TOJE Web running Ms. Pac-Man in a page" />
+	<img loading="lazy" decoding="async" src="/images/toje/toje-web.webp" alt="TOJE Web running Ms. Pac-Man in a page" />
 	<figcaption>TOJE Web, here with Ms. Pac-Man launched from a direct link.</figcaption>
 </figure>
 

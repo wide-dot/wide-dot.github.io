@@ -18,7 +18,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/salto-tartiflette/salto-tartiflette.fd
-toje-image: /images/salto-tartiflette/salto-tartiflette-01.gif
+toje-image: /images/salto-tartiflette/salto-tartiflette-01.webp
 ---
 
 ## Description

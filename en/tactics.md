@@ -18,7 +18,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/tactics/tactics.fd
-toje-image: /images/tactics/tactics-01.gif
+toje-image: /images/tactics/tactics-01.webp
 ---
 
 ## Description
@@ -40,6 +40,6 @@ On a TO8, from BASIC 512:
 In TOJE, on a phone, two players can also play without joysticks: the 2-player button, to the right of the joystick / mouse selector, adds a second joystick at the top of the screen, facing the opponent. Lay the phone flat between the two players; fire on the top joystick takes the coral team.
 
 <figure class="toje-figure" style="max-width: 18em">
-	<img src="/images/tactics/tactics-2p.png" alt="TACTICS for two on a phone: one joystick at the bottom, one at the top facing the opponent, the pitch in the middle" />
+	<img loading="lazy" decoding="async" src="/images/tactics/tactics-2p.png" alt="TACTICS for two on a phone: one joystick at the bottom, one at the top facing the opponent, the pitch in the middle" />
 	<figcaption>TACTICS for two on a single phone.</figcaption>
 </figure>

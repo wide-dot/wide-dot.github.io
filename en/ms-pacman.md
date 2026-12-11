@@ -5,7 +5,7 @@ description: "Ms. Pac-Man on the Thomson TO8: the arcade version at 30 fps in 68
 image: /images/ms-pacman/banner.jpg
 date:   2026-10-29
 categories: game
-banner: /images/ms-pacman/banner.jpg
+banner: /images/ms-pacman/banner.webp
 credits:
   - bentoc (6809 port)
   - GCC (graphics from the Atari 7800 version)
@@ -19,7 +19,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/ms-pacman/ms-pacman.fd
-toje-image: /images/ms-pacman/ms-pacman-02.gif
+toje-image: /images/ms-pacman/ms-pacman-02.webp
 ---
 
 ## Description
@@ -47,8 +47,8 @@ No TO8 at hand? It also runs [in the browser](/toje/?media=%2Freleases%2Fms-pacm
 ***No commercial use is allowed.***
 
 <div class="row previews">
-    <img src="/images/ms-pacman/ms-pacman-01.gif" alt="Ms. Pac-Man on the Thomson TO8: intro" />
-    <img src="/images/ms-pacman/ms-pacman-02.gif" alt="Ms. Pac-Man on the Thomson TO8: gameplay" />
+    <img loading="lazy" decoding="async" src="/images/ms-pacman/ms-pacman-01.webp" alt="Ms. Pac-Man on the Thomson TO8: intro" />
+    <img loading="lazy" decoding="async" src="/images/ms-pacman/ms-pacman-02.webp" alt="Ms. Pac-Man on the Thomson TO8: gameplay" />
 </div>
 
 ---

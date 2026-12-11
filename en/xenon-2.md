@@ -26,13 +26,13 @@ This is a conversion of the **Atari ST** version, in 6809 assembly, on the wide-
 The game is **under development**: it is not available for download yet.
 
 <div class="shots">
-    <img src="/images/xenon-2/niveau-1.png" alt="Xenon 2 on TO8: level 1" />
-    <img src="/images/xenon-2/niveau-2.png" alt="Xenon 2 on TO8: level 2" />
-    <img src="/images/xenon-2/niveau-3.png" alt="Xenon 2 on TO8: level 3" />
-    <img src="/images/xenon-2/niveau-4.png" alt="Xenon 2 on TO8: level 4" />
-    <img src="/images/xenon-2/niveau-5.png" alt="Xenon 2 on TO8: level 5" />
-    <img src="/images/xenon-2/menu.png" alt="Xenon 2 on TO8: the SELECT menu" />
-    <img src="/images/xenon-2/boutique.jpg" alt="Xenon 2 on TO8: Colin's shop" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/niveau-1.png" alt="Xenon 2 on TO8: level 1" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/niveau-2.png" alt="Xenon 2 on TO8: level 2" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/niveau-3.png" alt="Xenon 2 on TO8: level 3" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/niveau-4.png" alt="Xenon 2 on TO8: level 4" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/niveau-5.png" alt="Xenon 2 on TO8: level 5" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/menu.png" alt="Xenon 2 on TO8: the SELECT menu" />
+    <img loading="lazy" decoding="async" src="/images/xenon-2/boutique.webp" alt="Xenon 2 on TO8: Colin's shop" />
 </div>
 
 ## What has been ported

@@ -5,7 +5,7 @@ description: "Battle Squadron on the Thomson TO8: playable preview of the Amiga 
 image: /images/battlesquadron/battlesquadron-ban.jpg
 date:   2026-12-01
 categories: game, demo
-banner: /images/battlesquadron/battlesquadron-ban.jpg
+banner: /images/battlesquadron/battlesquadron-ban.webp
 credits:
   - adnz (coding + graphics + musics)
   - bentoc, yoann & sam (coding advice)
@@ -17,7 +17,7 @@ hardware:
 display-instructions: false  
 toje:
   - /releases/battlesquadron/battlesquadron.rom
-toje-image: /images/battlesquadron/splash.gif
+toje-image: /images/battlesquadron/splash.webp
 ---
  
 
@@ -32,8 +32,8 @@ This *preview* uses the YM and SN sound cards, which are still in development. T
 *No commercial use is allowed.*
 
 <div class="row previews">
-    <img src="/images/battlesquadron/preview-1a.gif" alt="Battle Squadron on the Thomson TO8: level 1" />
-    <img src="/images/battlesquadron/preview-2a.gif" alt="Battle Squadron on the Thomson TO8: level 2" />
+    <video src="/images/battlesquadron/preview-1a.mp4" poster="/images/battlesquadron/preview-1a-poster.webp" autoplay loop muted playsinline preload="metadata" width="640" height="400" aria-label="Battle Squadron on the Thomson TO8: level 1"></video>
+    <video src="/images/battlesquadron/preview-2a.mp4" poster="/images/battlesquadron/preview-2a-poster.webp" autoplay loop muted playsinline preload="metadata" width="640" height="400" aria-label="Battle Squadron on the Thomson TO8: level 2"></video>
 </div>
 
 <br />

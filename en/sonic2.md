@@ -5,7 +5,7 @@ description: "Sonic 2 on the Thomson TO8/TO9+: run through the first act of Emer
 image: /images/sonic2/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/sonic2/banner.png
+banner: /images/sonic2/banner.webp
 credits:
   - bentoc (coding, 6809 port)
   - SEGA
@@ -26,6 +26,6 @@ toje:
 Run through Act 1 of Emerald Hill Zone on your Thomson TO8/TO9+. Cross the bridges, race through the loops and collect as many rings as you can!
 
 <div class="row">
-    <img src="/images/sonic2/s2-01.gif" alt="Sonic 2 on the Thomson TO8: title screen" />
-    <img src="/images/sonic2/s2-02.gif" alt="Sonic 2 on the Thomson TO8: Emerald Hill Zone" />
+    <img loading="lazy" decoding="async" src="/images/sonic2/s2-01.gif" alt="Sonic 2 on the Thomson TO8: title screen" />
+    <img loading="lazy" decoding="async" src="/images/sonic2/s2-02.webp" alt="Sonic 2 on the Thomson TO8: Emerald Hill Zone" />
 </div>

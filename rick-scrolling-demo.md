@@ -5,7 +5,7 @@ description: "Rick Dangerous, démo de scrolling sur Thomson TO8 : démonstratio
 image: /images/rick/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/rick/banner.png
+banner: /images/rick/banner.webp
 credits:
   - Simon Phipps
   - bentoc (coding)
@@ -24,5 +24,5 @@ toje:
 Démonstration du moteur de tile map sur le thème de Rick Dangerous.
 
 <div class="row">
-    <img src="images/rick/rick-01.gif" alt="Rick Dangerous sur Thomson TO8 : démo de scrolling" />
+    <img loading="lazy" decoding="async" src="images/rick/rick-01.webp" alt="Rick Dangerous sur Thomson TO8 : démo de scrolling" />
 </div>

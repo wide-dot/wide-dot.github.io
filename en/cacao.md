@@ -5,7 +5,7 @@ description: "Cacao and coffee shop on the Thomson TO8: an animated scene demo u
 image: /images/cacao/cacao-01.gif
 date:   2023-02-16
 categories: game, demo
-banner: /images/dott/banner.png
+banner: /images/dott/banner.webp
 credits:
   - faxdoc (background)
   - Adam Szczęsny (sprite)
@@ -28,7 +28,7 @@ toje:
 A demo of an animated background built as a compiled image.
 
 <div class="row">
-    <img src="/images/cacao/cacao-01.gif" alt="Cacao and coffee shop on the Thomson TO8: the animated scene" />
+    <img loading="lazy" decoding="async" src="/images/cacao/cacao-01.webp" alt="Cacao and coffee shop on the Thomson TO8: the animated scene" />
 </div>
 
 The background animation is pre-processed so that only the differences between frames are kept.

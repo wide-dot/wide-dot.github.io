@@ -337,13 +337,15 @@ fieldset > ul {
 	text-align: center;
 }
 
-.row.previews > img {
+.row.previews > img,
+.row.previews > video {
 	width: 50%;
 	height: auto;
 }
 
 @media screen and (max-width: 736px) {
-	.row.previews > img {
+	.row.previews > img,
+	.row.previews > video {
 		width: 100%;
 	}
 }

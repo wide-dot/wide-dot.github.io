@@ -5,7 +5,7 @@ description: "Rick Dangerous sur Thomson TO8 : le jeu complet converti depuis l'
 image: /images/rick/banner.png
 date:   2026-11-03
 categories: game
-banner: /images/rick/banner.png
+banner: /images/rick/banner.webp
 credits:
   - fxrobin (portage 6809)
   - Core Design / Simon Phipps (jeu original)
@@ -30,12 +30,12 @@ Il s'agit d'une conversion de la version **Atari ST** : les quatre niveaux s'enc
 Le jeu garde aussi le Hall of Fame, la saisie du nom en fin de partie… et l'œuf de Pâques du ST : entrez **POOKY** au tableau des scores pour choisir son niveau au départ de la partie suivante.
 
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(16em, 1fr)); gap: 1em; margin: 0 0 2em 0;">
-    <img src="images/rick-dangerous/titre.png" alt="Rick Dangerous sur TO8 : écran-titre" style="width: 100%; image-rendering: pixelated;" />
-    <img src="images/rick-dangerous/triche.png" alt="Rick Dangerous sur TO8 : l'écran de triche SMALL-DOT" style="width: 100%; image-rendering: pixelated;" />
-    <img src="images/rick-dangerous/niveau-1.png" alt="Rick Dangerous sur TO8 : niveau 1, Amérique du Sud" style="width: 100%; image-rendering: pixelated;" />
-    <img src="images/rick-dangerous/niveau-2.png" alt="Rick Dangerous sur TO8 : niveau 2, Égypte" style="width: 100%; image-rendering: pixelated;" />
-    <img src="images/rick-dangerous/niveau-3.png" alt="Rick Dangerous sur TO8 : niveau 3, château de Schwarzendumpf" style="width: 100%; image-rendering: pixelated;" />
-    <img src="images/rick-dangerous/niveau-4.png" alt="Rick Dangerous sur TO8 : niveau 4, base de missiles" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/titre.png" alt="Rick Dangerous sur TO8 : écran-titre" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/triche.png" alt="Rick Dangerous sur TO8 : l'écran de triche SMALL-DOT" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/niveau-1.png" alt="Rick Dangerous sur TO8 : niveau 1, Amérique du Sud" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/niveau-2.png" alt="Rick Dangerous sur TO8 : niveau 2, Égypte" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/niveau-3.png" alt="Rick Dangerous sur TO8 : niveau 3, château de Schwarzendumpf" style="width: 100%; image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/rick-dangerous/niveau-4.png" alt="Rick Dangerous sur TO8 : niveau 4, base de missiles" style="width: 100%; image-rendering: pixelated;" />
 </div>
 
 ## Jouer

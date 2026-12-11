@@ -5,7 +5,7 @@ description: "Day of the Tentacle on the Thomson TO8: a full-screen animation de
 image: /images/dott/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/dott/banner.png
+banner: /images/dott/banner.webp
 credits:
   - LucasArts
   - bentoc (coding)
@@ -26,5 +26,5 @@ toje:
 A demo of full-screen animation playback while simultaneously playing a MIDI tune.
 
 <div class="row">
-    <img src="/images/dott/dott-01.gif" alt="Day of the Tentacle on the Thomson TO8: full-screen animation" />
+    <img loading="lazy" decoding="async" src="/images/dott/dott-01.webp" alt="Day of the Tentacle on the Thomson TO8: full-screen animation" />
 </div>

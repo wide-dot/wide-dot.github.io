@@ -5,7 +5,7 @@ description: "Savage Demo sur Thomson TO8 : démonstration du moteur de tile map
 image: /images/savage/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/savage/banner.png
+banner: /images/savage/banner.webp
 credits:
   - Probe Software
   - bentoc (coding)
@@ -24,5 +24,5 @@ toje:
 Démonstration du moteur de tile map sur le thème de Savage. Affichage de sprites compilés
 
 <div class="row">
-    <img src="images/savage/savage-01.gif" alt="Savage sur Thomson TO8 : démo du moteur de tile map" />
+    <img loading="lazy" decoding="async" src="images/savage/savage-01.webp" alt="Savage sur Thomson TO8 : démo du moteur de tile map" />
 </div>

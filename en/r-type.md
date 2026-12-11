@@ -5,7 +5,7 @@ description: "R-Type on the Thomson TO8: a work-in-progress port of the arcade g
 image: /images/r-type/banner.png
 date:   2023-03-16
 categories: game, demo
-banner: /images/r-type/banner.png
+banner: /images/r-type/banner.webp
 credits:
   - yoanrhk & bentoc (coding)
   - adnz (music)

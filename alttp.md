@@ -5,7 +5,7 @@ description: "Démo A Link to the Past sur Thomson TO8 en assembleur 6809 : écr
 image: /images/alttp/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/alttp/banner.png
+banner: /images/alttp/banner.webp
 credits:
   - bentoc (coding)
   - adnz (musique)
@@ -30,6 +30,6 @@ Aucune mécanique de jeu n'est implémentée, il s'agit uniquement de démontrer
 L'affichage des triangles dans l'introduction est réalisé en dessinant uniquement la différence entre chaque image et en utilisant une technique de changement de palette de couleur.
 
 <div class="row">
-    <img src="images/alttp/alttp-01.gif" alt="A Link to the Past sur Thomson TO8 : introduction animée" />
-    <img src="images/alttp/alttp-02.gif" alt="A Link to the Past sur Thomson TO8 : Lost Woods" />
+    <img loading="lazy" decoding="async" src="images/alttp/alttp-01.webp" alt="A Link to the Past sur Thomson TO8 : introduction animée" />
+    <img loading="lazy" decoding="async" src="images/alttp/alttp-02.webp" alt="A Link to the Past sur Thomson TO8 : Lost Woods" />
 </div>

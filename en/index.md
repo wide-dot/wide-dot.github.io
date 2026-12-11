@@ -5,12 +5,12 @@ description: "wide-dot makes games and demos for the Thomson TO8/TO9+ in 6809 as
 image: /images/front/front.png
 date:   2023-04-14
 categories: front
-right-image: /images/front/front.png
+right-image: /images/front/front.webp
 ---
 
 <div class="highlight-game">
 	<a class="highlight-media" href="/en/ms-pacman.html">
-		<img src="/images/ms-pacman/banner.jpg" alt="Ms. Pac-Man on Thomson TO8" />
+		<img loading="lazy" decoding="async" src="/images/ms-pacman/banner.webp" alt="Ms. Pac-Man on Thomson TO8" />
 	</a>
 	<div class="highlight-body">
 		<span class="highlight-kicker">Full game</span>
@@ -25,7 +25,7 @@ right-image: /images/front/front.png
 
 <div class="highlight-game">
 	<a class="highlight-media" href="/en/prince-of-persia.html">
-		<img src="/images/prince-of-persia/banner.jpg" alt="Prince of Persia on Thomson TO8" />
+		<img loading="lazy" decoding="async" src="/images/prince-of-persia/banner.jpg" alt="Prince of Persia on Thomson TO8" />
 	</a>
 	<div class="highlight-body">
 		<span class="highlight-kicker">Full game</span>
@@ -40,7 +40,7 @@ right-image: /images/front/front.png
 
 <div class="highlight-game">
 	<a class="highlight-media" href="/en/rick-dangerous.html">
-		<img src="/images/rick/banner.png" alt="Rick Dangerous on Thomson TO8" />
+		<img loading="lazy" decoding="async" src="/images/rick/banner.webp" alt="Rick Dangerous on Thomson TO8" />
 	</a>
 	<div class="highlight-body">
 		<span class="highlight-kicker">Full game</span>
@@ -55,7 +55,7 @@ right-image: /images/front/front.png
 
 <div class="highlight-game">
 	<a class="highlight-media" href="/en/battlesquadron.html">
-		<img src="/images/battlesquadron/battlesquadron-ban.jpg" alt="Battle Squadron on Thomson TO8" />
+		<img loading="lazy" decoding="async" src="/images/battlesquadron/battlesquadron-ban.webp" alt="Battle Squadron on Thomson TO8" />
 	</a>
 	<div class="highlight-body">
 		<span class="highlight-kicker">Playable demo (2 levels)</span>

@@ -5,7 +5,7 @@ description: "R-Type sur Thomson TO8 : adaptation en cours du jeu d'arcade en as
 image: /images/r-type/banner.png
 date:   2023-03-16
 categories: game, demo
-banner: /images/r-type/banner.png
+banner: /images/r-type/banner.webp
 credits:
   - yoanrhk & bentoc (coding)
   - adnz (musiques)

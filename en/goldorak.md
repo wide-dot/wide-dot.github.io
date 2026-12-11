@@ -5,7 +5,7 @@ description: "Goldorak 2023 on the Thomson TO8/TO9+: preview of the Goldorak GX4
 image: /images/goldorak/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/goldorak/banner.png
+banner: /images/goldorak/banner.webp
 credits:
   - Eric Cubizolle (original graphics)
   - adnz (music)

@@ -18,7 +18,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/tactics/tactics.fd
-toje-image: /images/tactics/tactics-01.gif
+toje-image: /images/tactics/tactics-01.webp
 ---
 
 ## Description
@@ -40,6 +40,6 @@ Sur un TO8, depuis le BASIC 512 :
 Dans TOJE, sur un téléphone, on peut aussi jouer à deux sans manette : le bouton 2 joueurs, à droite du choix manette / souris, ajoute une seconde manette en haut de l'écran, tournée vers l'adversaire. On pose le téléphone à plat entre les deux joueurs ; fire sur la manette du haut donne les corail.
 
 <figure class="toje-figure" style="max-width: 18em">
-	<img src="/images/tactics/tactics-2p.png" alt="TACTICS à deux sur un téléphone : une manette en bas, une en haut tournée vers l'adversaire, le terrain au milieu" />
+	<img loading="lazy" decoding="async" src="/images/tactics/tactics-2p.png" alt="TACTICS à deux sur un téléphone : une manette en bas, une en haut tournée vers l'adversaire, le terrain au milieu" />
 	<figcaption>TACTICS à deux sur un même téléphone.</figcaption>
 </figure>

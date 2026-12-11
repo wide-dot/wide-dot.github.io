@@ -5,7 +5,7 @@ description: "TLSF memory allocator in 6809 assembly: an implementation of a fas
 image: /images/articles/tlsf/banner.png
 date:   2024-01-15
 categories: article
-banner: /images/articles/tlsf/banner.png
+banner: /images/articles/tlsf/banner.webp
 credits:
   - bentoc (coding)
   - TLSF Research Group
@@ -69,13 +69,13 @@ A manager, however, gives the program more flexibility. It allows it to:
 
 The recommended memory layout is shown in the diagram below. It lets the stack and the heap share the free memory space.   
 <div class="row">
-    <img src="/tlsf/image/stack-heap.png" alt="memory diagram: stack and heap" width="35%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/stack-heap.png" alt="memory diagram: stack and heap" width="35%"/>
 </div>
 
 
 For programs that need a larger amount of memory, it may make sense to store the heap in a dedicated memory page. The layout would then be as follows:   
 <div class="row">
-    <img src="/tlsf/image/stack-heap-2.png" alt="diagram of the stack and heap growing towards each other" width="40%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/stack-heap-2.png" alt="diagram of the stack and heap growing towards each other" width="40%"/>
 </div>
 
 *Constraint*
@@ -124,7 +124,7 @@ Here is an overall view of the data used in our implementation. Don't look for a
 This example shows one already allocated block and two free blocks, each of a similar size (between 7936 and 8191 bytes inclusive), which is why they are referenced in the same linked list.
 
 <div class="row">
-    <img src="/tlsf/image/index-full.png" alt="diagram of the full TLSF index" width="100%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/index-full.webp" alt="diagram of the full TLSF index" width="100%"/>
 </div>
 
 
@@ -149,7 +149,7 @@ A free block has a minimum size of 4 bytes, which allows an allocated block (4-b
 The free or allocated space is located right after the block header.
 
 <div class="row">
-    <img src="/tlsf/image/header.png" alt="diagram of a TLSF memory block header" width="100%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/header.webp" alt="diagram of a TLSF memory block header" width="100%"/>
 </div>
 
 TLSF implementations for 32-bit (or wider) processors may place the block type bit at the start of the word rather than at the end (as proposed here). This makes sense when data alignment must be guaranteed (4-byte words, for example), since it frees two non-significant bits at the start of the word.   
@@ -172,7 +172,7 @@ First-level indexing (fl) classifies the block size (minimum 4) by power of 2 in
 The table below shows the block sizes indexed by each first-level value (fl).   
 
 <div class="row">
-    <img src="/tlsf/image/fl-sizes.png" alt="table of TLSF first-level (FL) sizes" width="30%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/fl-sizes.png" alt="table of TLSF first-level (FL) sizes" width="30%"/>
 </div>
 
 This result is obtained with two operations:
@@ -231,5 +231,5 @@ The table below shows every possible fl/sl pair. For each pair, the head of a li
 Note: the special cases where indexing is exact (no range of values) are shown in green.
 
 <div class="row">
-    <img src="/tlsf/image/head-matrix.png" alt="diagram of the TLSF free-list head matrix" width="100%"/>
+    <img loading="lazy" decoding="async" src="/tlsf/image/head-matrix.webp" alt="diagram of the TLSF free-list head matrix" width="100%"/>
 </div>

@@ -5,7 +5,7 @@ description: "Battle Squadron sur Thomson TO8 : preview jouable du shoot-them-up
 image: /images/battlesquadron/battlesquadron-ban.jpg
 date:   2026-12-01
 categories: game, demo
-banner: /images/battlesquadron/battlesquadron-ban.jpg
+banner: /images/battlesquadron/battlesquadron-ban.webp
 credits:
   - adnz (coding + graphics + musics)
   - bentoc, yoann & sam (conseils coding)
@@ -17,7 +17,7 @@ hardware:
 display-instructions: false  
 toje:
   - /releases/battlesquadron/battlesquadron.rom
-toje-image: /images/battlesquadron/splash.gif
+toje-image: /images/battlesquadron/splash.webp
 ---
  
 
@@ -32,8 +32,8 @@ Cette *preview* utilise les cartes sons YM et SN en cours de développements. Po
 *Aucune exploitation commerciale n'est autorisée.*
 
 <div class="row previews">
-    <img src="images/battlesquadron/preview-1a.gif" alt="Battle Squadron sur Thomson TO8 : niveau 1" />
-    <img src="images/battlesquadron/preview-2a.gif" alt="Battle Squadron sur Thomson TO8 : niveau 2" />
+    <video src="/images/battlesquadron/preview-1a.mp4" poster="/images/battlesquadron/preview-1a-poster.webp" autoplay loop muted playsinline preload="metadata" width="640" height="400" aria-label="Battle Squadron sur Thomson TO8 : niveau 1"></video>
+    <video src="/images/battlesquadron/preview-2a.mp4" poster="/images/battlesquadron/preview-2a-poster.webp" autoplay loop muted playsinline preload="metadata" width="640" height="400" aria-label="Battle Squadron sur Thomson TO8 : niveau 2"></video>
 </div>
 
 <br />

@@ -5,7 +5,7 @@ description: "A Link to the Past demo on the Thomson TO8 in 6809 assembly: title
 image: /images/alttp/banner.png
 date:   2023-02-16
 categories: game, demo
-banner: /images/alttp/banner.png
+banner: /images/alttp/banner.webp
 credits:
   - bentoc (coding)
   - adnz (music)
@@ -30,6 +30,6 @@ No gameplay mechanics are implemented: the point is purely to show off map rende
 The triangles in the intro are rendered by drawing only the differences between frames, combined with a palette-swapping trick.
 
 <div class="row">
-    <img src="/images/alttp/alttp-01.gif" alt="A Link to the Past on the Thomson TO8: animated intro" />
-    <img src="/images/alttp/alttp-02.gif" alt="A Link to the Past on the Thomson TO8: the Lost Woods" />
+    <img loading="lazy" decoding="async" src="/images/alttp/alttp-01.webp" alt="A Link to the Past on the Thomson TO8: animated intro" />
+    <img loading="lazy" decoding="async" src="/images/alttp/alttp-02.webp" alt="A Link to the Past on the Thomson TO8: the Lost Woods" />
 </div>

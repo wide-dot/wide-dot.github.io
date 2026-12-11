@@ -19,7 +19,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/prince-of-persia/prince-of-persia.fd
-toje-image: /images/prince-of-persia/prince-of-persia-03.gif
+toje-image: /images/prince-of-persia/prince-of-persia-03.webp
 ---
 
 ## Description
@@ -49,8 +49,8 @@ No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Fprince
 ***No commercial use is permitted.***
 
 <div class="row previews">
-    <img src="/images/prince-of-persia/prince-of-persia-01.gif" alt="Prince of Persia on the Thomson TO8: the palace" />
-    <img src="/images/prince-of-persia/prince-of-persia-02.gif" alt="Prince of Persia on the Thomson TO8: the dungeon" />
+    <img loading="lazy" decoding="async" src="/images/prince-of-persia/prince-of-persia-01.webp" alt="Prince of Persia on the Thomson TO8: the palace" />
+    <img loading="lazy" decoding="async" src="/images/prince-of-persia/prince-of-persia-02.webp" alt="Prince of Persia on the Thomson TO8: the dungeon" />
 </div>
 
 <br />
@@ -60,7 +60,7 @@ No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Fprince
 As a bonus, we also ported Mechner's level editor: one disk for the dungeon, one for the palace, with their data disks in the ZIP.
 
 <div class="row">
-    <img src="/images/prince-of-persia/prince-of-persia-editor.gif" alt="Prince of Persia on the Thomson TO8: the level editor" width="100%" style="image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="/images/prince-of-persia/prince-of-persia-editor.webp" alt="Prince of Persia on the Thomson TO8: the level editor" width="100%" style="image-rendering: pixelated;" />
 </div>
 
 <br />

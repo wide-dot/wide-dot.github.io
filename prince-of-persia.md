@@ -19,7 +19,7 @@ hardware:
 display-instructions: false
 toje:
   - /releases/prince-of-persia/prince-of-persia.fd
-toje-image: /images/prince-of-persia/prince-of-persia-03.gif
+toje-image: /images/prince-of-persia/prince-of-persia-03.webp
 ---
 
 ## Description
@@ -49,8 +49,8 @@ Pas de TO8 sous la main ? Ça tourne aussi [dans le navigateur](/toje/?media=%2F
 ***Aucune exploitation commerciale n'est autorisée.***
 
 <div class="row previews">
-    <img src="images/prince-of-persia/prince-of-persia-01.gif" alt="Prince of Persia sur Thomson TO8 : le palais" />
-    <img src="images/prince-of-persia/prince-of-persia-02.gif" alt="Prince of Persia sur Thomson TO8 : le donjon" />
+    <img loading="lazy" decoding="async" src="images/prince-of-persia/prince-of-persia-01.webp" alt="Prince of Persia sur Thomson TO8 : le palais" />
+    <img loading="lazy" decoding="async" src="images/prince-of-persia/prince-of-persia-02.webp" alt="Prince of Persia sur Thomson TO8 : le donjon" />
 </div>
 
 <br />
@@ -60,7 +60,7 @@ Pas de TO8 sous la main ? Ça tourne aussi [dans le navigateur](/toje/?media=%2F
 En bonus, on a porté l'éditeur de niveaux de Mechner : une disquette pour le donjon, une pour le palais, avec leurs disquettes de données dans le ZIP.
 
 <div class="row">
-    <img src="images/prince-of-persia/prince-of-persia-editor.gif" alt="Prince of Persia sur Thomson TO8 : l'éditeur de niveaux" width="100%" style="image-rendering: pixelated;" />
+    <img loading="lazy" decoding="async" src="images/prince-of-persia/prince-of-persia-editor.webp" alt="Prince of Persia sur Thomson TO8 : l'éditeur de niveaux" width="100%" style="image-rendering: pixelated;" />
 </div>
 
 <br />
