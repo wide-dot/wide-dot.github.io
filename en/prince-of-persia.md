@@ -44,7 +44,7 @@ The game is played with the keyboard:
 A joystick works too, Mega Drive pad included.<br />
 All the controls, for the game, the development keys and the editor, are listed [further down](#commands).
 
-No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Fprince-of-persia%2Fprince-of-persia.fd&titre=Prince+of+Persia) with TOJE.
+No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Fprince-of-persia%2Fprince-of-persia.fd&titre=Prince+of+Persia&lang=en) with TOJE.
 
 ***No commercial use is permitted.***
 

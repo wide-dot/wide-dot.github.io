@@ -5,6 +5,8 @@
 // Les ROM du MT-32 (576 Ko) ne sont pas dans le wasm : elles sont servies à côté
 // de la page (rom/mt32/, versionnées comme le reste) et téléchargées au premier
 // branchement seulement. Le service worker les garde ensuite pour le hors-ligne.
+import { t } from './i18n.js';
+
 const ROMS = ['MT32_CONTROL.ROM', 'MT32_PCM.ROM'];
 
 export function createMt32Extension({ toje, button, state, commit, prefs, onChange = () => {} }) {
@@ -31,11 +33,11 @@ export function createMt32Extension({ toje, button, state, commit, prefs, onChan
   }
 
   async function loadRoms() {
-    show('chargement des ROM du MT-32…', 'loading');
+    show(t('chargement des ROM du MT-32…'), 'loading');
     const urls = romUrls();
     const bytes = await Promise.all(urls.map(async url => {
       const response = await fetch(url);
-      if (!response.ok) throw new Error(`${response.status} sur ${url.split('/').pop().split('?')[0]}`);
+      if (!response.ok) throw new Error(t('{status} sur {file}', { status: response.status, file: url.split('/').pop().split('?')[0] }));
       return new Int8Array(await response.arrayBuffer());
     }));
     const answer = toje.setMt32Roms(bytes[0], bytes[1]);
@@ -60,19 +62,19 @@ export function createMt32Extension({ toje, button, state, commit, prefs, onChan
     onChange(on);
     if (!on) {
       clearInterval(displayTimer);
-      show(romsReady ? 'débranchée' : '');
+      show(romsReady ? t('débranchée') : '');
       return;
     }
     if (romsReady) { watchDisplay(); return; }
     try {
       loading = loading || loadRoms();
       const version = await loading;
-      show(`prêt : ${version}`, 'ready');
+      show(t('prêt : {version}', { version }), 'ready');
       setTimeout(watchDisplay, 1500);
     } catch (e) {
       loading = null;
       console.error('ROM du MT-32', e);
-      show(`ROM du MT-32 indisponibles (${e.message || e}) : extension débranchée`, 'error');
+      show(t('ROM du MT-32 indisponibles ({error}) : extension débranchée', { error: e.message || e }), 'error');
       on = false;
       button.setAttribute('aria-pressed', 'false');
       prefs.set('midiMt32', false);

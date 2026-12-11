@@ -42,7 +42,7 @@ Fire to insert a coin, fire to start the game.
 
 No sound? Any key on the keyboard changes the sound card port (shown in the top-right corner). The choice is confirmed after 2 seconds.
 
-No TO8 at hand? It also runs [in the browser](/toje/?media=%2Freleases%2Fms-pacman%2Fms-pacman.fd&titre=Ms.+Pac-Man) with TOJE.
+No TO8 at hand? It also runs [in the browser](/toje/?media=%2Freleases%2Fms-pacman%2Fms-pacman.fd&titre=Ms.+Pac-Man&lang=en) with TOJE.
 
 ***No commercial use is allowed.***
 

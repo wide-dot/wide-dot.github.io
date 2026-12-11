@@ -47,7 +47,7 @@ The game is played with a joystick:
 - Button + down: drop a stick of dynamite.
 - Button + left / right: hit with the stick.
 
-No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Frick-dangerous%2Frick-dangerous.fd&titre=Rick+Dangerous) with [TOJE](/en/toje-web.html).
+No TO8 at hand? It also runs [in your browser](/toje/?media=%2Freleases%2Frick-dangerous%2Frick-dangerous.fd&titre=Rick+Dangerous&lang=en) with [TOJE](/en/toje-web.html).
 
 ## Cheats
 

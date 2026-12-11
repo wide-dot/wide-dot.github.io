@@ -26,6 +26,7 @@ import { connectedPads, padName, readPad } from './gamepads.js';
 import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
 import { createMt32Extension } from './mt32-extension.js';
+import { t, locale, lang, setLang, translateDom } from './i18n.js';
 import { lockedGame, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
 
 const FRAME_SECONDS = 0.02;
@@ -34,6 +35,16 @@ const MAX_FRAMES_PER_TICK = 8;    // onglet revenu au premier plan : on ne rattr
 const JOY = { left: 1, right: 2, up: 4, down: 8 };   // IoHandler.JOYSTICK_*
 
 const $ = id => document.getElementById(id);
+
+// Langue (i18n.js) : le balisage statique est traduit avant tout le reste, puis
+// la page masquée par index.html est montrée. Les textes posés ensuite par le
+// code passent par t().
+translateDom();
+document.documentElement.classList.remove('i18n-pending');
+for (const b of document.querySelectorAll('.lang-btn')) {
+  b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  b.addEventListener('click', () => setLang(b.dataset.lang));
+}
 const canvas = $('screen');
 const status = $('status');
 // Page verrouillée sur un jeu (?media=…), cf. locked-game.js ; sinon null.
@@ -63,8 +74,8 @@ async function loadEmulator() {
     // file://, wasm non construit) ou navigateur trop ancien pour Wasm GC.
     const noGc = typeof WebAssembly === 'undefined' || e instanceof WebAssembly.CompileError;
     status.textContent = noGc
-      ? 'navigateur sans WebAssembly GC (Chrome 119+, Firefox 120+, Safari 18.2+)'
-      : `échec du chargement : ${e.message || e}`;
+      ? t('navigateur sans WebAssembly GC (Chrome 119+, Firefox 120+, Safari 18.2+)')
+      : t('échec du chargement : {error}', { error: e.message || e });
     console.error(e);
     return null;
   }
@@ -75,7 +86,7 @@ async function loadEmulator() {
 function showBuild() {
   const at = new Date(BUILD.time);
   const when = Number.isNaN(at.getTime()) ? BUILD.time
-    : at.toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric',
+    : at.toLocaleString(locale, { day: '2-digit', month: '2-digit', year: 'numeric',
                                    hour: '2-digit', minute: '2-digit' });
   const commit = BUILD.commit && !BUILD.commit.startsWith('$') ? ` · ${BUILD.commit}${BUILD.dirty ? '+' : ''}` : '';
   $('build').textContent = `v${BUILD.version} · ${when}${commit}`;
@@ -231,7 +242,7 @@ function start(toje, store) {
     const frames = perSecond.reduce((sum, s) => sum + s.frames, 0);
     const seconds = perSecond.reduce((sum, s) => sum + s.ms, 0) / 1000;
     const speed = Math.round(frames / seconds * 2);   // 50 trames/s = 100 %
-    status.textContent = `${speed} %${audioRunning() ? '' : ' · muet'}`;
+    status.textContent = `${speed} %${audioRunning() ? '' : ` · ${t('muet')}`}`;
     framesThisSecond = 0;
     fpsStamp = now;
   }
@@ -310,7 +321,7 @@ function start(toje, store) {
   function setUserPaused(on) {
     userPaused = on;
     setPressed($('pause'), on);
-    $('pause').textContent = on ? 'Reprendre' : 'Pause';
+    $('pause').textContent = on ? t('Reprendre') : t('Pause');
   }
 
   function tick(now) {
@@ -327,7 +338,7 @@ function start(toje, store) {
     } catch (e) {
       stats.errors = (stats.errors || 0) + 1;
       console.error(e);
-      status.textContent = `erreur d'émulation : ${e.message || e}`;
+      status.textContent = t('erreur d\'émulation : {error}', { error: e.message || e });
     } finally {
       requestAnimationFrame(tick);
     }
@@ -384,18 +395,18 @@ function start(toje, store) {
   function showMedia() {
     const parts = [];
     media.disks.forEach((d, i) => {
-      if (d) parts.push(`lecteur ${i + 1} : ${d.label || titleOf(d.name)}${d.myDisk ? ' (inscriptible)' : ''}`);
+      if (d) parts.push(t('lecteur {n} : {title}', { n: i + 1, title: d.label || titleOf(d.name) }) + (d.myDisk ? t(' (inscriptible)') : ''));
     });
-    if (media.cart) parts.push(`cartouche : ${titleOf(media.cart.name)}`);
-    if (media.sd) parts.push(`carte SD : ${titleOf(media.sd.name)}`);
-    $('disk-name').textContent = parts.length ? parts.join(' · ') : 'aucun';
+    if (media.cart) parts.push(t('cartouche : {title}', { title: titleOf(media.cart.name) }));
+    if (media.sd) parts.push(t('carte SD : {title}', { title: titleOf(media.sd.name) }));
+    $('disk-name').textContent = parts.length ? parts.join(' · ') : t('aucun');
     const first = media.disks[0];
     $('copy-link').hidden = !gameMedia.fromLibrary();
     $('disk-download').hidden = !first;
     // Copie de travail : du premier lecteur qui porte un original .fd.
     copyDrive = media.disks.findIndex(d => d && !d.myDisk && formatOf(d.name) === 'fd');
     $('disk-copy').hidden = copyDrive < 0;
-    $('disk-copy').textContent = `Copie de travail (lecteur ${copyDrive + 1})`;
+    $('disk-copy').textContent = t('Copie de travail (lecteur {n})', { n: copyDrive + 1 });
   }
   let copyDrive = -1;
 
@@ -426,7 +437,7 @@ function start(toje, store) {
       if (drive === null) drive = Number(target);
       toje.swapDisk(drive, entry.bytes, name);
       media.disks[drive] = entry;
-      status.textContent = `${label || titleOf(name)} → lecteur ${drive + 1}`;
+      status.textContent = t('{label} → lecteur {n}', { label: label || titleOf(name), n: drive + 1 });
       setTarget('boot');
     } else {
       // Souris retenue pour ce jeu : branchée avant le démarrage, le moniteur la détecte.
@@ -438,7 +449,7 @@ function start(toje, store) {
       media = { disks: [isDisk ? entry : null, null],
                 cart: format === 'rom' ? entry : null,
                 sd: format === 'sd' && ok ? entry : null };
-      status.textContent = ok ? label || titleOf(name) : 'carte SDDrive non activée';
+      status.textContent = ok ? label || titleOf(name) : t('carte SDDrive non activée');
       if (fromLibrary) prefs.set('lastGame', name);
     }
     gameChanged();
@@ -517,8 +528,8 @@ function start(toje, store) {
       name.className = 'my-disk-name';
       name.textContent = d.label;
       const when = document.createElement('small');
-      when.textContent = (mountedIn >= 0 ? `au lecteur ${mountedIn + 1} · ` : '')
-        + new Date(d.updated).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      when.textContent = (mountedIn >= 0 ? t('au lecteur {n} · ', { n: mountedIn + 1 }) : '')
+        + new Date(d.updated).toLocaleString(locale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       name.append(when);
       const button = (text, title, action) => {
         const b = document.createElement('button');
@@ -530,20 +541,20 @@ function start(toje, store) {
         return b;
       };
       row.append(name,
-        button('Insérer', 'Suit « Disquette choisie » : redémarre dessus, ou entre dans le lecteur choisi', async () => {
+        button(t('Insérer'), t('Suit « Disquette choisie » : redémarre dessus, ou entre dans le lecteur choisi'), async () => {
           const r = await myDisks.load(d.id);
           if (r) await mount(r.source, r.bytes, { myDisk: d.id, label: r.label });
         }),
-        button('⤓', 'Télécharger en .fd', () => myDisks.download({ id: d.id })),
-        button('✎', 'Renommer', async () => {
-          const label = prompt('Nom de la disquette :', d.label);
+        button('⤓', t('Télécharger en .fd'), () => myDisks.download({ id: d.id })),
+        button('✎', t('Renommer'), async () => {
+          const label = prompt(t('Nom de la disquette :'), d.label);
           if (!label || !label.trim()) return;
           await myDisks.rename(d.id, label.trim());
           for (const m of media.disks) if (m && m.myDisk === d.id) m.label = label.trim();
           showMedia();
         }),
-        button('×', 'Supprimer', async () => {
-          if (!confirm(`Supprimer « ${d.label} » de ce navigateur ?`)) return;
+        button('×', t('Supprimer'), async () => {
+          if (!confirm(t('Supprimer « {label} » de ce navigateur ?', { label: d.label }))) return;
           // Restée au lecteur, elle n'est plus rangée nulle part : on la protège.
           for (const m of media.disks) if (m && m.myDisk === d.id) m.myDisk = null;
           myDisks.apply();
@@ -565,7 +576,7 @@ function start(toje, store) {
       const item = document.createElement('button');
       item.type = 'button';
       item.className = 'lib-item';
-      item.title = `Charger ${e.name} (suit « Disquette choisie »)`;
+      item.title = t('Charger {name} (suit « Disquette choisie »)', { name: e.name });
       const format = formatOf(e.name) || 'fd';
       const badge = document.createElement('span');
       badge.className = `badge badge-${format}`;
@@ -574,7 +585,7 @@ function start(toje, store) {
       name.className = 'lib-name';
       name.textContent = titleOf(e.name);
       const when = document.createElement('small');
-      when.textContent = new Date(e.used).toLocaleString('fr-FR',
+      when.textContent = new Date(e.used).toLocaleString(locale,
         { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       name.append(when);
       item.append(badge, name);
@@ -587,7 +598,7 @@ function start(toje, store) {
       remove.type = 'button';
       remove.className = 'keycap small';
       remove.textContent = '×';
-      remove.title = 'Retirer de la liste';
+      remove.title = t('Retirer de la liste');
       remove.addEventListener('click', async () => { await recentMedia.remove(e.name); renderRecent(); });
       row.append(item, remove);
       return row;
@@ -649,9 +660,9 @@ function start(toje, store) {
     const url = `${location.origin}${location.pathname}?jeu=${encodeURIComponent(first.name)}`;
     try {
       await navigator.clipboard.writeText(url);
-      status.textContent = 'lien copié';
+      status.textContent = t('lien copié');
     } catch {
-      prompt('Lien vers ce jeu :', url);   // presse-papiers refusé : on le montre
+      prompt(t('Lien vers ce jeu :'), url);   // presse-papiers refusé : on le montre
     }
   });
 
@@ -666,10 +677,10 @@ function start(toje, store) {
     if (!id) return;
     const r = await myDisks.load(id);
     await mount(r.source, r.bytes, { myDisk: id, label: r.label, drive, fromLibrary: original.fromLibrary });
-    status.textContent = `copie de travail au lecteur ${drive + 1} — l’original est intact`;
+    status.textContent = t('copie de travail au lecteur {n} — l’original est intact', { n: drive + 1 });
   });
   $('disk-new').addEventListener('click', async () => {
-    const label = prompt('Nom de la nouvelle disquette :', 'Disquette vierge');
+    const label = prompt(t('Nom de la nouvelle disquette :'), t('Disquette vierge'));
     if (!label || !label.trim()) return;
     const id = await myDisks.blank(label.trim());
     const r = await myDisks.load(id);
@@ -677,14 +688,14 @@ function start(toje, store) {
     const drive = target !== 'boot' ? Number(target) : media.disks[0] ? 1 : 0;
     await mount(r.source, r.bytes, { myDisk: id, label: r.label, drive });
     setTarget('boot');
-    status.textContent = `${r.label} : vierge, au lecteur ${drive + 1}`;
+    status.textContent = t('{label} : vierge, au lecteur {n}', { label: r.label, n: drive + 1 });
   });
 
   // Dernier jeu de la bibliothèque, proposé au retour quand aucune partie n'est en cours.
   function offerRelaunch(file, load) {
-    $('resume-verb').textContent = 'Relancer';
+    $('resume-verb').textContent = t('Relancer');
     $('resume-title').textContent = titleOf(file);
-    $('resume-when').textContent = 'dernier jeu lancé';
+    $('resume-when').textContent = t('dernier jeu lancé');
     $('resume-thumb').hidden = true;
     $('resume').hidden = false;
     startHint.hidden = true;
@@ -871,7 +882,7 @@ function start(toje, store) {
     if (twoOn && (!touchOn || mouseOn)) setTwoPlayers(false);
     setPressed($('pointer-mode'), mouseOn);
     for (const half of $('pointer-mode').querySelectorAll('.half')) half.classList.toggle('on', String(mouseOn) === half.dataset.mouse);
-    $('pointer-mode').querySelector('.mode-label').textContent = mouseOn ? 'Souris' : 'Manette';
+    $('pointer-mode').querySelector('.mode-label').textContent = mouseOn ? t('Souris') : t('Manette');
     for (const b of document.querySelectorAll('.ptr-btn')) setPressed(b, String(mouseOn) === b.dataset.mouse);
     for (const b of document.querySelectorAll('#fire .fire-btn')) b.textContent = mouseOn ? b.dataset.mouse : b.dataset.joy;
   }
@@ -886,9 +897,9 @@ function start(toje, store) {
   async function chooseMouse(on) {
     if (on === mouseOn) return;
     const first = gameMedia.list()[0];
-    if (on && first && !confirm(`Brancher la souris redémarre le TO8 (le moniteur ne la détecte qu’au démarrage). Redémarrer ${gameMedia.title()} ?`)) return;
+    if (on && first && !confirm(t('Brancher la souris redémarre le TO8 (le moniteur ne la détecte qu’au démarrage). Redémarrer {title} ?', { title: gameMedia.title() }))) return;
     prefs.set(`mouse.${gameMedia.key()}`, on);
-    if (!setMouseMode(on)) { status.textContent = on ? 'souris au port 1' : 'manette au port 1'; return; }
+    if (!setMouseMode(on)) { status.textContent = on ? t('souris au port 1') : t('manette au port 1'); return; }
     // Redémarrage sur le même média : mount rebranche la souris avant le reset.
     if (first) {
       setTarget('boot');
@@ -896,7 +907,7 @@ function start(toje, store) {
     } else {
       toje.reset();
     }
-    status.textContent = 'souris branchée : le TO8 redémarre';
+    status.textContent = t('souris branchée : le TO8 redémarre');
   }
   // On a phone a half chooses its mode; elsewhere, and from the keyboard, the button toggles.
   $('pointer-mode').addEventListener('click', e => {
@@ -1007,10 +1018,10 @@ function start(toje, store) {
       for (const id of ['pad-led', 'pad-led-menu']) $(id).dataset.state = led;
     }
     if (text === padsShown) return;
-    if (padsShown !== null && pads.length > 0 && text !== padsShown) status.textContent = `manette : ${padName(pads[pads.length - 1].id)}`;
+    if (padsShown !== null && pads.length > 0 && text !== padsShown) status.textContent = t('manette : {name}', { name: padName(pads[pads.length - 1].id) });
     padsShown = text;
-    $('pad-list').textContent = text || 'aucune — en brancher une, puis appuyer sur un de ses boutons';
-    $('pad-indicator').title = text || 'Aucune manette : en brancher une, puis appuyer sur un de ses boutons';
+    $('pad-list').textContent = text || t('aucune — en brancher une, puis appuyer sur un de ses boutons');
+    $('pad-indicator').title = text || t('Aucune manette : en brancher une, puis appuyer sur un de ses boutons');
     $('pad-indicator').classList.toggle('on', pads.length > 0);
   }
 
@@ -1085,7 +1096,7 @@ function start(toje, store) {
       const first = save.media.find(m => m.kind !== 'disk' || m.drive === 0) || save.media[0];
       setTarget('boot');
       if (first) mount(first.name, first.bytes);
-      status.textContent = 'sauvegarde d\'une autre version : partie redémarrée';
+      status.textContent = t('sauvegarde d\'une autre version : partie redémarrée');
     },
   });
   gameChanged();
@@ -1104,21 +1115,21 @@ function start(toje, store) {
     const last = prefs.get('lastGame', null);
     if (last && files.includes(last)) offerRelaunch(last, load);
   })();
-  status.textContent = 'prêt';
+  status.textContent = t('prêt');
   canvas.focus();
   requestAnimationFrame(tick);
 
   // Jeu verrouillé : ses médias téléchargés, le premier démarre, la disquette 2
   // attend au lecteur 2 ; puis sa partie en cours, s'il en a une, est proposée.
   async function startLocked() {
-    status.textContent = `chargement de ${locked.title}…`;
+    status.textContent = t('chargement de {title}…', { title: locked.title });
     let entries;
     try {
       entries = await fetchMedia(locked, askForBlockedMedia,
         [...relaysOf(location.search), ...await siteRelays(location.href), ...PUBLIC_RELAYS],
         (m, via) => { console.info(`${m.name} : servi par le relais ${via}`); });
     } catch (e) {
-      status.textContent = `échec du chargement : ${e.message}`;
+      status.textContent = t('échec du chargement : {error}', { error: e.message });
       console.error(e);
       return;
     }
@@ -1142,7 +1153,7 @@ function start(toje, store) {
     $('fetch-blocked-host').textContent = new URL(media.url).host;
     $('fetch-blocked-name').textContent = media.name;
     $('fetch-blocked-link').href = media.url;
-    status.textContent = `${media.name} : à télécharger puis ouvrir`;
+    status.textContent = t('{name} : à télécharger puis ouvrir', { name: media.name });
     startHint.hidden = true;
     box.hidden = false;
     return new Promise(resolve => {
@@ -1152,7 +1163,7 @@ function start(toje, store) {
         if (!file) return;
         box.hidden = true;
         startHint.hidden = false;
-        status.textContent = `chargement de ${locked.title}…`;
+        status.textContent = t('chargement de {title}…', { title: locked.title });
         resolve({ name: file.name, bytes: new Int8Array(await file.arrayBuffer()) });
       };
     });

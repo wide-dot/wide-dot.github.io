@@ -18,7 +18,7 @@ right-image: /images/front/front.webp
 		<p>The arcade version on the TO8, running at 30 frames/s, with a neural-network autopilot. The first full game released by wide-dot.</p>
 		<div class="highlight-actions">
 			<a href="/en/ms-pacman.html" class="button primary">Game page</a>
-			<a href="/toje/?media=%2Freleases%2Fms-pacman%2Fms-pacman.fd&amp;titre=Ms.+Pac-Man" class="button">Play in your browser</a>
+			<a href="/toje/?media=%2Freleases%2Fms-pacman%2Fms-pacman.fd&amp;titre=Ms.+Pac-Man&amp;lang=en" class="button">Play in your browser</a>
 		</div>
 	</div>
 </div>
@@ -33,7 +33,7 @@ right-image: /images/front/front.webp
 		<p>Jordan Mechner's game on the TO8, ported from its Apple II source code, with its level editor as a bonus.</p>
 		<div class="highlight-actions">
 			<a href="/en/prince-of-persia.html" class="button primary">Game page</a>
-			<a href="/toje/?media=%2Freleases%2Fprince-of-persia%2Fprince-of-persia.fd&amp;titre=Prince+of+Persia" class="button">Play in your browser</a>
+			<a href="/toje/?media=%2Freleases%2Fprince-of-persia%2Fprince-of-persia.fd&amp;titre=Prince+of+Persia&amp;lang=en" class="button">Play in your browser</a>
 		</div>
 	</div>
 </div>
@@ -48,7 +48,7 @@ right-image: /images/front/front.webp
 		<p>The conversion of Core Design's game on the TO8, with its 4 levels, its traps and its music, played with a joystick.</p>
 		<div class="highlight-actions">
 			<a href="/en/rick-dangerous.html" class="button primary">Game page</a>
-			<a href="/toje/?media=%2Freleases%2Frick-dangerous%2Frick-dangerous.fd&amp;titre=Rick+Dangerous" class="button">Play in your browser</a>
+			<a href="/toje/?media=%2Freleases%2Frick-dangerous%2Frick-dangerous.fd&amp;titre=Rick+Dangerous&amp;lang=en" class="button">Play in your browser</a>
 		</div>
 	</div>
 </div>
@@ -63,7 +63,7 @@ right-image: /images/front/front.webp
 		<p>Adaptation of the famous Amiga shoot-'em-up on the TO8.</p>
 		<div class="highlight-actions">
 			<a href="/en/battlesquadron.html" class="button primary">Game page</a>
-			<a href="/toje/?media=%2Freleases%2Fbattlesquadron%2Fbattlesquadron.rom&amp;titre=Battle+Squadron" class="button">Play in your browser</a>
+			<a href="/toje/?media=%2Freleases%2Fbattlesquadron%2Fbattlesquadron.rom&amp;titre=Battle+Squadron&amp;lang=en" class="button">Play in your browser</a>
 		</div>
 	</div>
 </div>

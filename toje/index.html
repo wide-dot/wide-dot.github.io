@@ -15,7 +15,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="toje-web.css?v=eb58c40">
+  <link rel="stylesheet" href="toje-web.css?v=54d2ba1">
+  <!--
+    Langue (i18n.js) : une page anglaise reste masquée jusqu'à la traduction de
+    son balisage, au tout début de toje-web.js, pour ne pas montrer le français
+    le temps d'une image. Même ordre de choix qu'i18n.js : ?lang=, préférence
+    toje.lang, langue du navigateur. Filet : démasquée au bout de 4 s quoi qu'il arrive.
+  -->
+  <style>html.i18n-pending body { visibility: hidden; }</style>
+  <script>
+    (() => {
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (lang !== 'fr' && lang !== 'en') {
+        try { lang = JSON.parse(localStorage.getItem('toje.lang')); } catch { lang = null; }
+      }
+      if (lang !== 'fr' && lang !== 'en') lang = /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+      document.documentElement.lang = lang;
+      if (lang === 'en') {
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 4000);
+      }
+    })();
+  </script>
 </head>
 <body>
   <main class="chassis">
@@ -246,6 +267,14 @@
           <button id="crt-mode" class="opt toggle" aria-pressed="false">
             <span class="opt-text">Écran cathodique<small>Lignes de balayage et coins assombris</small></span><i class="switch" aria-hidden="true"></i>
           </button>
+          <!-- Libellé dans les deux langues : on retrouve l'option sans lire la langue affichée. -->
+          <div class="opt-row">
+            <span class="opt-text" translate="no">Langue · Language</span>
+            <span class="segmented" role="group" aria-label="Langue · Language" translate="no">
+              <button class="seg-item lang-btn" data-lang="fr" lang="fr" aria-pressed="true" title="Français">FR</button>
+              <button class="seg-item lang-btn" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+            </span>
+          </div>
         </section>
 
         <section class="menu-section">
@@ -267,7 +296,7 @@
 
         <section class="menu-section">
           <h3 class="menu-title">Mes disquettes</h3>
-          <p class="menu-note">Gardées dans ce navigateur et inscriptibles. Les originaux restent protégés et
+          <p class="menu-note" data-i18n-html>Gardées dans ce navigateur et inscriptibles. Les originaux restent protégés et
             intacts : pour sauvegarder, faire une <b>copie de travail</b> une fois le jeu lancé (elle prend sa place
             sans redémarrer), ou glisser une disquette vierge au lecteur 2.</p>
           <div class="game-actions">
@@ -298,7 +327,7 @@
 
       <details id="help" class="help">
         <summary>Aide</summary>
-        <p>Choisir un média dans la bibliothèque, l'ouvrir (« Ouvrir un fichier… ») ou le glisser sur l'écran : le TO8 redémarre et presse <b>B</b> au menu (disquette <code>.fd</code>, carte SDDrive <code>.sd</code>) ou <b>0</b> (cartouche <code>.rom</code>). Un jeu demande une autre disquette : « Lecteur 1 » ou « Lecteur 2 » sous « Disquette choisie », puis la disquette — elle entre sans redémarrer. La partie en cours est gardée quand la page passe en arrière-plan, et proposée au retour ; trois emplacements la sauvent à la main. Une carte SDDrive ouvre son propre menu : choisir le jeu aux flèches, puis ENT. Au téléphone, « Manette tactile » affiche un stick et les boutons A/B ; le bouton « 2 joueurs » en haut ajoute une seconde manette en haut de l'écran, tournée vers un second joueur en face, sur le port 2, « Clavier » le clavier du TO8 (SHIFT et CNT restent enfoncés jusqu'à la touche suivante). Au clavier du PC : AZERTY positionnel, flèches + <b>Espace</b>/<b>Alt</b> pour la manette. Une manette USB ou Bluetooth fonctionne aussi : le voyant « Manette » s'allume quand elle est reconnue (appuyer sur un de ses boutons) ; une seconde manette joue sur l'autre port. « Touches du clavier et de la manette » change les touches de jeu, et redirige une touche du PC ou un bouton de manette vers une touche du TO8, pour chaque jeu. Au téléphone, le bouton « Abc » en haut de page sort le clavier du téléphone : ce qu'on y tape est frappé au TO8 (Entrée = ENT). Le bouton manette/souris en haut de page branche une souris Thomson au port 1, pour ce jeu (le TO8 redémarre la première fois : le moniteur ne la détecte qu'au démarrage) : la souris du PC sur l'écran, ou au téléphone un pavé tactile à la place du stick, avec les boutons G et D. « Touches de la manette tactile » ajoute jusqu'à quatre touches du TO8 à côté de A et B, retenues pour chaque jeu. Pour aller plus vite, maintenir le bouton <b>»</b> en haut (ou F7) ; le haut-parleur coupe le son, <b>F8</b>/<b>F9</b> baissent et montent le volume ; « Chargements rapides » accélère seul tant que le lecteur lit et qu'on ne touche à rien. Les disquettes de la bibliothèque et les fichiers ouverts restent protégés en écriture, et jamais modifiés. Pour un jeu qui sauvegarde : une fois le jeu lancé, « Copie de travail » (Mes disquettes) remplace sa disquette par une copie inscriptible, sans redémarrer ; ou « Nouvelle disquette vierge » en glisse une au lecteur 2. Ces disquettes sont gardées dans le navigateur, et se téléchargent en <code>.fd</code>.
+        <p data-i18n-html>Choisir un média dans la bibliothèque, l'ouvrir (« Ouvrir un fichier… ») ou le glisser sur l'écran : le TO8 redémarre et presse <b>B</b> au menu (disquette <code>.fd</code>, carte SDDrive <code>.sd</code>) ou <b>0</b> (cartouche <code>.rom</code>). Un jeu demande une autre disquette : « Lecteur 1 » ou « Lecteur 2 » sous « Disquette choisie », puis la disquette — elle entre sans redémarrer. La partie en cours est gardée quand la page passe en arrière-plan, et proposée au retour ; trois emplacements la sauvent à la main. Une carte SDDrive ouvre son propre menu : choisir le jeu aux flèches, puis ENT. Au téléphone, « Manette tactile » affiche un stick et les boutons A/B ; le bouton « 2 joueurs » en haut ajoute une seconde manette en haut de l'écran, tournée vers un second joueur en face, sur le port 2, « Clavier » le clavier du TO8 (SHIFT et CNT restent enfoncés jusqu'à la touche suivante). Au clavier du PC : AZERTY positionnel, flèches + <b>Espace</b>/<b>Alt</b> pour la manette. Une manette USB ou Bluetooth fonctionne aussi : le voyant « Manette » s'allume quand elle est reconnue (appuyer sur un de ses boutons) ; une seconde manette joue sur l'autre port. « Touches du clavier et de la manette » change les touches de jeu, et redirige une touche du PC ou un bouton de manette vers une touche du TO8, pour chaque jeu. Au téléphone, le bouton « Abc » en haut de page sort le clavier du téléphone : ce qu'on y tape est frappé au TO8 (Entrée = ENT). Le bouton manette/souris en haut de page branche une souris Thomson au port 1, pour ce jeu (le TO8 redémarre la première fois : le moniteur ne la détecte qu'au démarrage) : la souris du PC sur l'écran, ou au téléphone un pavé tactile à la place du stick, avec les boutons G et D. « Touches de la manette tactile » ajoute jusqu'à quatre touches du TO8 à côté de A et B, retenues pour chaque jeu. Pour aller plus vite, maintenir le bouton <b>»</b> en haut (ou F7) ; le haut-parleur coupe le son, <b>F8</b>/<b>F9</b> baissent et montent le volume ; « Chargements rapides » accélère seul tant que le lecteur lit et qu'on ne touche à rien. Les disquettes de la bibliothèque et les fichiers ouverts restent protégés en écriture, et jamais modifiés. Pour un jeu qui sauvegarde : une fois le jeu lancé, « Copie de travail » (Mes disquettes) remplace sa disquette par une copie inscriptible, sans redémarrer ; ou « Nouvelle disquette vierge » en glisse une au lecteur 2. Ces disquettes sont gardées dans le navigateur, et se téléchargent en <code>.fd</code>.
         « Copier le lien » donne une adresse qui lance directement le jeu. La page
         se met en pause quand on la quitte ou qu'on ouvre ce menu au téléphone, et
         fonctionne hors ligne pour ce qui a déjà été chargé. Certains jeux chargent longtemps sur écran noir (Turbo Cup : près d'une minute) : le voyant « Disque » vert dit que la lecture se poursuit, et « Turbo disque » l'abrège.</p>
@@ -317,35 +346,37 @@
   <script type="importmap">
     {
       "imports": {
-        "./touch-pad.js": "./touch-pad.js?v=eb58c40",
-        "./to8-keyboard.js": "./to8-keyboard.js?v=eb58c40",
-        "./keyboard-zoom.js": "./keyboard-zoom.js?v=eb58c40",
-        "./menu.js": "./menu.js?v=eb58c40",
-        "./build-info.js": "./build-info.js?v=eb58c40",
-        "./library.js": "./library.js?v=eb58c40",
-        "./locked-game.js": "./locked-game.js?v=eb58c40",
-        "./zip-reader.js": "./zip-reader.js?v=eb58c40",
-        "./crt-screen.js": "./crt-screen.js?v=eb58c40",
-        "./save-store.js": "./save-store.js?v=eb58c40",
-        "./game-saves.js": "./game-saves.js?v=eb58c40",
-        "./touch-keys.js": "./touch-keys.js?v=eb58c40",
-        "./titles.js": "./titles.js?v=eb58c40",
-        "./my-disks.js": "./my-disks.js?v=eb58c40",
-        "./recent-media.js": "./recent-media.js?v=eb58c40",
-        "./mouse-pointer.js": "./mouse-pointer.js?v=eb58c40",
-        "./phone-keyboard.js": "./phone-keyboard.js?v=eb58c40",
-        "./screenshot.js": "./screenshot.js?v=eb58c40",
-        "./mt32-extension.js": "./mt32-extension.js?v=eb58c40",
-        "./screen-scaler.js": "./screen-scaler.js?v=eb58c40",
-        "./pixel-shader.js": "./pixel-shader.js?v=eb58c40",
-        "./input-bindings.js": "./input-bindings.js?v=eb58c40",
-        "./gamepads.js": "./gamepads.js?v=eb58c40",
-        "./bindings-panel.js": "./bindings-panel.js?v=eb58c40",
-        "./volume-control.js": "./volume-control.js?v=eb58c40"
+        "./touch-pad.js": "./touch-pad.js?v=54d2ba1",
+        "./to8-keyboard.js": "./to8-keyboard.js?v=54d2ba1",
+        "./keyboard-zoom.js": "./keyboard-zoom.js?v=54d2ba1",
+        "./menu.js": "./menu.js?v=54d2ba1",
+        "./build-info.js": "./build-info.js?v=54d2ba1",
+        "./library.js": "./library.js?v=54d2ba1",
+        "./locked-game.js": "./locked-game.js?v=54d2ba1",
+        "./zip-reader.js": "./zip-reader.js?v=54d2ba1",
+        "./crt-screen.js": "./crt-screen.js?v=54d2ba1",
+        "./save-store.js": "./save-store.js?v=54d2ba1",
+        "./game-saves.js": "./game-saves.js?v=54d2ba1",
+        "./touch-keys.js": "./touch-keys.js?v=54d2ba1",
+        "./titles.js": "./titles.js?v=54d2ba1",
+        "./my-disks.js": "./my-disks.js?v=54d2ba1",
+        "./recent-media.js": "./recent-media.js?v=54d2ba1",
+        "./mouse-pointer.js": "./mouse-pointer.js?v=54d2ba1",
+        "./phone-keyboard.js": "./phone-keyboard.js?v=54d2ba1",
+        "./screenshot.js": "./screenshot.js?v=54d2ba1",
+        "./mt32-extension.js": "./mt32-extension.js?v=54d2ba1",
+        "./screen-scaler.js": "./screen-scaler.js?v=54d2ba1",
+        "./pixel-shader.js": "./pixel-shader.js?v=54d2ba1",
+        "./input-bindings.js": "./input-bindings.js?v=54d2ba1",
+        "./gamepads.js": "./gamepads.js?v=54d2ba1",
+        "./bindings-panel.js": "./bindings-panel.js?v=54d2ba1",
+        "./volume-control.js": "./volume-control.js?v=54d2ba1",
+        "./i18n.js": "./i18n.js?v=54d2ba1",
+        "./i18n-en.js": "./i18n-en.js?v=54d2ba1"
       }
     }
   </script>
-  <script src="classes.wasm-runtime.js?v=eb58c40"></script>
-  <script type="module" src="toje-web.js?v=eb58c40"></script>
+  <script src="classes.wasm-runtime.js?v=54d2ba1"></script>
+  <script type="module" src="toje-web.js?v=54d2ba1"></script>
 </body>
 </html>

@@ -123,7 +123,7 @@
 									{% if page.toje %}
 									<fieldset>
 										<legend>{{ t.play }}</legend>
-										{% capture toje_url %}/toje/?{% for media in page.toje %}media={{ media | url_encode }}&amp;{% endfor %}titre={{ page.title | url_encode }}{% endcapture %}
+										{% capture toje_url %}/toje/?{% for media in page.toje %}media={{ media | url_encode }}&amp;{% endfor %}titre={{ page.title | url_encode }}&amp;lang={{ lang }}{% endcapture %}
 										{% if page.toje-image %}<a href="{{ toje_url }}" class="toje-preview"><img src="{{ page.toje-image }}" alt="{{ t.play_in_browser }}" /></a>{% endif %}
 										<a href="{{ toje_url }}" class="button primary">{{ t.play_in_browser }}</a>
 										{% if page.toje.size > 1 %}<p class="toje-more"><small>{{ page.toje.size }} {{ t.disks }}.</small></p>{% endif %}
