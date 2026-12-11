@@ -27,10 +27,10 @@
 			// fa-moon en thème clair (proposer le sombre), fa-sun en thème sombre
 			icon.classList.toggle('fa-moon', theme !== 'dark');
 			icon.classList.toggle('fa-sun', theme === 'dark');
-			toggle.setAttribute(
-				'aria-label',
-				theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'
-			);
+			// libellés fournis par le layout dans la langue de la page
+			var toLight = toggle.getAttribute('data-label-light') || 'Passer au thème clair';
+			var toDark = toggle.getAttribute('data-label-dark') || 'Passer au thème sombre';
+			toggle.setAttribute('aria-label', theme === 'dark' ? toLight : toDark);
 			toggle.setAttribute('title', toggle.getAttribute('aria-label'));
 		}
 	}

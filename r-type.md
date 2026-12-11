@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  R-Type
+description: "R-Type sur Thomson TO8 : adaptation en cours du jeu d'arcade en assembleur 6809, scrolling horizontal et musique réinterprétée pour YM et SN."
+image: /images/r-type/banner.png
 date:   2023-03-16
 categories: game, demo
 banner: /images/r-type/banner.png

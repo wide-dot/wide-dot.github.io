@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  TACTICS
+description: "TACTICS sur Thomson TO8 : un jeu de foot à cinq contre cinq en 2 Ko d'assembleur 6809, contre l'ordinateur ou à deux, pour le concours CLODOPAT."
+image: /images/tactics/tactics-01.gif
 date:   2026-12-04
 categories: game
 credits:

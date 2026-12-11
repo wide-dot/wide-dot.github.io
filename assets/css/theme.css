@@ -225,9 +225,48 @@ pre {
 	font-size: 1.15em;
 }
 
+/* Choix de la langue : deux drapeaux ronds, la langue affichée est cerclée */
+#header .lang-flag {
+	display: inline-flex;
+	width: 1.9em;
+	height: 1.9em;
+	border-radius: 50%;
+	overflow: hidden;
+	border: none;
+	box-shadow: 0 0 0 1px var(--border-strong);
+	opacity: 0.55;
+	filter: saturate(0.6);
+	transition: opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#header .lang-flag svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+#header a.lang-flag:hover,
+#header a.lang-flag:focus-visible {
+	opacity: 1;
+	filter: none;
+	box-shadow: 0 0 0 2px var(--accent);
+	transform: scale(1.08);
+}
+
+#header .lang-flag.is-current {
+	opacity: 1;
+	filter: none;
+	box-shadow: 0 0 0 2px var(--fg-bold);
+}
+
+#header .lang-flag .label {
+	display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	#header .logo img,
 	#theme-toggle,
+	#header .lang-flag,
 	.button {
 		transition: none;
 	}

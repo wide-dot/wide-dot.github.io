@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Cacao and coffee shop
+description: "Cacao and coffee shop sur Thomson TO8 : démo de décor animé en image compilée et sprites compilés en assembleur 6809, avec musique SN76489."
+image: /images/cacao/cacao-01.gif
 date:   2023-02-16
 categories: game, demo
 banner: /images/dott/banner.png
@@ -26,7 +28,7 @@ toje:
 Démonstration d'un décor animé en image compilée.
 
 <div class="row">
-    <img src="images/cacao/cacao-01.gif" alt="" />
+    <img src="images/cacao/cacao-01.gif" alt="Cacao and coffee shop sur Thomson TO8 : le décor animé" />
 </div>
 
 L'animation du décor est traitée en pre-processing pour déduire uniquement les écarts entre chaque image.

@@ -2,6 +2,8 @@
 layout: default
 title:  TOJE Web, l'émulateur TO8 dans le navigateur
 subtitle: Le même cœur d'émulation Java, compilé en WebAssembly.
+description: "TOJE Web : l'émulateur Thomson TO8 dans le navigateur, sans installation. Le cœur d'émulation Java compilé en WebAssembly, même sur smartphone."
+image: /images/toje/toje-web.png
 date:   2026-11-03
 categories: article
 ---

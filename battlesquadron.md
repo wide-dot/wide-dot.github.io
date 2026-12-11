@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Battle Squadron
+description: "Battle Squadron sur Thomson TO8 : preview jouable du shoot-them-up Amiga, deux premiers niveaux, en assembleur 6809 avec cartes son YM et SN."
+image: /images/battlesquadron/battlesquadron-ban.jpg
 date:   2026-12-01
 categories: game, demo
 banner: /images/battlesquadron/battlesquadron-ban.jpg
@@ -30,8 +32,8 @@ Cette *preview* utilise les cartes sons YM et SN en cours de développements. Po
 *Aucune exploitation commerciale n'est autorisée.*
 
 <div class="row previews">
-    <img src="images/battlesquadron/preview-1a.gif" alt="" />
-    <img src="images/battlesquadron/preview-2a.gif" alt="" />
+    <img src="images/battlesquadron/preview-1a.gif" alt="Battle Squadron sur Thomson TO8 : niveau 1" />
+    <img src="images/battlesquadron/preview-2a.gif" alt="Battle Squadron sur Thomson TO8 : niveau 2" />
 </div>
 
 <br />

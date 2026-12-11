@@ -1,0 +1,662 @@
+---
+layout: default
+title:  Software Scrolling in 6809 asm
+description: "Software scrolling in 6809 assembly on the Thomson TO8: techniques to scroll the screen without hardware scrolling, by rewriting video RAM."
+image: /images/articles/scroll/banner.png
+date:   2024-11-29
+categories: article
+banner: /images/articles/scroll/banner.png
+display-instructions: false
+---
+
+## Introduction
+
+On a Thomson MO/TO, the video signal is generated progressively by a hardware state machine that reads video RAM during the 6809's idle cycle. As a result, the only way to scroll the screen is to change the contents of that RAM. 
+
+There is no way to change the start address the state machine reads from: a pity, since that would have allowed hardware scrolling as found on other machines such as the Commodore 64, the Amstrad CPC, the Amiga or the Atari ST, where changing a single memory register is enough to shift the display.
+
+By combining several programming techniques, however, the 6809 can pull off a fast, **100% software** scroll.
+
+## Step 1: Stack Blast
+
+A well-known way to draw graphics fast is **compiled sprites**. On the 6809, compiled sprites get really fast when combined with the **stack blast** technique.
+
+Stack blasting means using the PULx/PSHx instructions to perform fast memory reads and writes. Here we use PSHS to write quickly into video memory. It costs only 5 cycles for the instruction plus 1 cycle per byte written. In our case we write 8 bytes at a time, i.e. 13 cycles (5 + 8).
+
+The beauty of this instruction is that the S register, which holds the destination address, is updated automatically according to the number of bytes written. Several PSHS can therefore be chained without worrying about updating the destination address for the next write.
+
+The D, X, Y and U registers hold the “pixel” data. That data is loaded into the registers in immediate mode: that is the whole idea behind compiled sprites.
+
+***A “scroll-chunk”:***
+
+Opcode/post-bytes   | ASM Code                                | Cycles
+------------------- | --------------------------------------- | ---------
+`CC xx xx`          | `ldd   #$[xx xx : pixels data 16 bits]` | 3 cycles
+`8E xx xx`          | `ldx   #$[xx xx : pixels data 16 bits]` | 3 cycles
+`10 8E xx xx`       | `ldy   #$[xx xx : pixels data 16 bits]` | 4 cycles
+`CE xx xx`          | `ldu   #$[xx xx : pixels data 16 bits]` | 3 cycles
+`34 76`             | `pshs  u,y,x,d`                         | 13 cycles
+
+> Note that LDY takes 1 cycle more than the other register load instructions. 
+
+A scroll chunk, which holds 64 useful bits, i.e. 16 pixels, therefore takes up 15 bytes in memory, i.e. 120 bits. 
+
+**On a Thomson TO8 in BM16 mode, with the S register set to the end of video RAM, a whole 160x200 screen can be filled with just 2000 scroll-chunks like the one above (8000 bytes in RAM A and 8000 bytes in RAM B), for a total of 16000 bytes and 52000 cycles.**
+
+**Warning:**
+Using the S register means hijacking the system stack pointer, and every IRQ pushes 12 bytes at S (saving the CPU registers) at any point in the program. Once the write routine above has moved S to the edge of video RAM, an overflow can therefore occur outside the useful area of video RAM.
+In practice, on a TO8 you must keep the memory areas `9FF4-9FFF` and `BFF4-BFFF` free, as they sit just below RAM A and RAM B (PSH writes towards lower addresses). In a user IRQ, it is recommended to move the system stack S to a scratch area so that this overflow is limited to 12 bytes.
+
+## Step 2: Loop unrolling
+
+> One could imagine using scroll-chunks as tile elements for a tilemap system, but the control code would eat up too many cycles. To cut the execution time of all the scroll-chunks needed to refresh the whole video RAM down to the bare minimum, the code has to be unrolled (loop unrolling).
+
+Unrolling all the code needed to update RAM A and RAM B with scroll-chunks gives two routines with the following structure:
+
+**scrollA routine:**
+```
+_vscroll.buffer.chunk MACRO
+        ldd   #0
+        ldx   #0
+        ldy   #0
+        ldu   #0
+        pshs  d,x,y,u
+ENDM
+
+_vscroll.buffer.line MACRO
+        _vscroll.buffer.chunk
+        _vscroll.buffer.chunk
+        _vscroll.buffer.chunk
+        _vscroll.buffer.chunk
+        _vscroll.buffer.chunk
+ENDM
+
+_vscroll.buffer.linex8 MACRO
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+        _vscroll.buffer.line
+ENDM
+
+scrollA     
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        jmp   returnFromScrollA
+```
+
+Each of the two routines takes 15 * 5 * 8 * 25 bytes, i.e. 15000 bytes of scroll-chunks. Almost two RAM pages must therefore be dedicated to the scroll display routine.
+
+In this example the data is initialized to 0. The value of each pixel in the LDx instructions will of course have to be filled in at runtime. The data can also be initialized with tools that convert an image into code.
+
+At this stage there is still no scrolling: the code just keeps writing the same data to video RAM on every pass of the main loop.
+
+> I won't go into the double buffering mechanics here, to keep the article from getting too complex. Double buffering is nonetheless required for a smooth, tear-free display. 
+
+At this point, RAM usage is as follows:
+- 2 pages of 16 KB of A/B video RAM are used for double buffering 
+- 2 pages of 16 KB of RAM are used for the scroll routines
+
+## Step 3: Self-modifying code
+
+> Assembly gives us programming freedoms such as self-modifying code, which means replacing instructions or data while the program is running. 
+
+To vary the display and get a vertical scroll, the routine holding the scroll-chunks can be called at a different entry point on each pass of the main loop. Moving the call forward or backward by 75 bytes shifts the data written to video memory by one line. With this method, the scroll runs at 1000000/52000 = 19.23 fps (ignoring the code needed for double buffering and the few cycles spent in the main loop and in computing the call address).
+
+While making the routine's entry point variable is fairly simple, two other things must be handled for it to work:
+- The display routine must loop back on itself
+- The code must be patched dynamically to handle the return once the 200 pixel lines have been written.
+
+The exit point is applied dynamically in both routines by patching an OPCODE, right after one of the PSHS that ends a scroll line. This means writing a JMP instruction that returns to the algorithm driving the scroll, the return address being fixed and known. Before patching the code, the overwritten bytes are saved so they can be restored afterwards.
+
+```
+ Opcode/post-bytes        ASM Code       
+ -----------------        -------------  
+
+                          @loop
+
+ ...                                                  ; some scroll-chunks
+
+ CC 00 00                 ldd   #$0000                ; last scroll-chunck
+ 8E 00 00                 ldx   #$0000    
+ 10 8E 00 00              ldy   #$0000    
+ CE 00 00                 ldu   #$0000    
+ 34 76                    pshs  u,y,x,d   
+
+(CC 00 00) -> 7E 77 77   (ldd   #$0000) -> jmp #$7777 ; return to caller without using S
+ 8E 00 00                 ldx   #$0000                ; unusable scroll-chunck
+ 10 8E 00 00              ldy   #$0000                ; ...
+ CE 00 00                 ldu   #$0000                ; ...
+ 34 76                    pshs  u,y,x,d               ; ...
+
+ ...                                                  ; 4x unusable scroll-chunck (whole pixel line)
+
+ CC 00 00                 ldd   #$0000                ; first scroll-chunck (routine entry)
+ 8E 00 00                 ldx   #$0000    
+ 10 8E 00 00              ldy   #$0000    
+ CE 00 00                 ldu   #$0000    
+ 34 76                    pshs  u,y,x,d  
+
+...                                                    ; some scroll-chunck
+
+ 7E 00 00                 jmp   @loop
+
+```
+
+This return mechanism temporarily "plugs" a scroll-chunk, which makes the whole line unusable. As a consequence, an extra set of 5 scroll-chunks (one pixel line) must be added to both routines.
+
+**Final scroll routine:**
+```
+@loop   _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.linex8
+        _vscroll.buffer.line
+        jmp   @loop
+```            
+
+These scroll routines are driven by the following code:
+
+```
+; -----------------------------------------------------------------------------
+; vscroll.do
+; -----------------------------------------------------------------------------
+; input  REG : none
+; -----------------------------------------------------------------------------
+; S register is used to write in video buffer, you should expect irq calls
+; to write 12 bytes into or just before video memory.
+; If it occurs at the end of the buffer routine, before S is retored,
+; it will erase bytes at $9FF4-$9FFF and $BFF4-$BFFF, so leave this aera unsed.
+; -----------------------------------------------------------------------------
+vscroll.do
+        lda   vscroll.obj.bufferB.page
+        ldx   vscroll.obj.bufferB.address
+@loop   _SetCartPageA                  ; mount page that contain buffer code
+        ldb   vscroll.cursor           ; screen start line (0-199)
+        addb  vscroll.viewport.height  ; viewport size (1-200)
+        bcs   @cycle
+        cmpb  #vscroll.BUFFER_LINES
+        bls   >
+@cycle  subb  #vscroll.BUFFER_LINES    ; cycling in buffer
+!       lda   #vscroll.LINE_SIZE
+        mul
+        leau  d,x                      ; set u where a jump should be placed for return to caller
+        pulu  a,y                      ; save 3 bytes in buffer that will be erased by the jmp return
+        stu   @save_u
+        pshs  a,y
+        lda   #m6809.OPCODE_JMP_E      ; build jmp instruction
+        ldy   #@ret                    ; this works even at the end of table because there is 
+        sta   -3,u                     ; already a jmp for looping into the buffer
+        sty   -2,u                     ; no need to have some padding
+        sts   @save_s
+        lds   #$BF40
+vscroll.viewport.ram equ *-2
+        lda   vscroll.cursor
+        ldb   #vscroll.LINE_SIZE
+        mul
+        leax  d,x                      ; set starting position in buffer code
+        jmp   ,x
+@ret    lds   #0
+@save_s equ   *-2
+        ldu   #0
+@save_u equ   *-2
+        puls  a,x
+        pshu  a,x                      ; restore 3 bytes in buffer
+        lda   vscroll.viewport.ram
+        cmpa  #$C0
+        bhs   >                        ; exit if second buffer code as been executed
+        adda  #$20                     ; else execute second buffer code
+        sta   vscroll.viewport.ram
+        lda   vscroll.obj.bufferA.page
+        ldx   vscroll.obj.bufferA.address
+        bra   @loop
+!       lda   vscroll.viewport.ram
+        suba  #$20
+        sta   vscroll.viewport.ram     ; restore to first buffer
+        rts
+```
+
+## Step 4: Tiles and Tilemap
+
+Now that the scroll works, all that is left is to implement a classic tilemap system to update the scroll-chunk data.
+
+One of the strengths of the scroll algorithm presented here is that pixel data lives directly in the scroll-chunk code. When the viewport moves, only the pixels entering the screen need updating; those already stored in the scroll-chunks stay put.
+
+Pixel data is updated through self-modifying code in the **vscroll.copyBitmap** routine of the code below:
+
+```
+; update gfx in buffer code
+; -------------------------
+vscroll.updategfx
+        jsr   vscroll.computeBufferWAddress
+        tst   <vscroll.loop.counter
+        lbeq  @exit                          ; when viewport shrink nothing to render
+        ldx   vscroll.obj.bufferA.address
+        leax  d,x
+        stx   <vscroll.buffer.wAddressA
+        ldx   vscroll.obj.bufferB.address
+        leax  d,x
+        stx   <vscroll.buffer.wAddressB
+        ; compute current line in tile
+        ldb   map.CF74021.DATA
+        stb   <vscroll.backBuffer            ; backup back video buffer
+        lda   vscroll.camera.lastY+1         ; LSB only
+        adda  <vscroll.skippedLines          ; nb skip lines (outside viewport)
+        ldb   vscroll.speed
+        bpl   >
+        deca                                 ; next line in tile
+        ldb   #$4A ; deca
+        ldu   #0
+        ldx   #0
+        ldy   #-1
+        bra   @mod
+!       adda  vscroll.viewport.height
+        inca                                 ; previous line in tile
+        ldb   #$4C ; inca
+        ldu   vscroll.viewport.height.w
+        ldx   #-vscroll.LINE_SIZE*2
+        ldy   #1
+@mod
+        anda  #$0f                           ; modulo to keep 0-15      
+        sta   <vscroll.tileset.line
+        ; setup dynamic code in main scroll loop
+        sty   @direction
+        stb   @direction2
+        stu   @direction3
+        stx   @direction4
+        stx   @direction5
+        ldd   vscroll.camera.lastY
+        addd  #0                             ; add viewport when going down
+@direction3 equ *-2
+@loop   
+        addd  #0
+@direction equ *-2
+        cmpd  vscroll.map.height
+        bge   >
+        tsta
+        bpl   @end1
+        addd  vscroll.map.height
+        bra   @end1
+!       subd  vscroll.map.height
+@end1   std   <vscroll.camera.currentY
+;
+        jsr   vscroll.updateTileCache        ; check cache for this line number (in d)
+        lda   vscroll.obj.bufferA.page
+        _SetCartPageA                        ; mount in cartridge space
+        lda   <vscroll.tileset.line
+        lsla
+        ldx   #vscroll.obj.tile.adresses     ; load A tileset addr
+        ldy   a,x
+        ldx   #vscroll.obj.tile.pages        ; load A tileset page
+        lda   a,x
+        sta   map.CF74021.DATA               ; mount in data space
+        ldu   <vscroll.buffer.wAddressA
+        jsr   vscroll.copyBitmap             ; copy bitmap for buffer A
+        leau  -vscroll.LINE_SIZE*2,u
+@direction4 equ *-2
+        cmpu  vscroll.obj.bufferA.address
+        bge   @tendA
+        leau  vscroll.BUFFER_LINES*vscroll.LINE_SIZE,u
+        bra   >
+@tendA  cmpu  vscroll.obj.bufferA.end
+        blt   >
+        leau  -vscroll.BUFFER_LINES*vscroll.LINE_SIZE,u
+!       stu   <vscroll.buffer.wAddressA
+;
+        lda   vscroll.obj.bufferB.page
+        _SetCartPageA                        ; mount in cartridge space
+        lda   <vscroll.tileset.line
+        lsla
+        ldx   #vscroll.obj.tile.adresses     ; load B tileset addr
+        ldy   a,x
+        inca                                 ; load B tileset page
+        ldx   #vscroll.obj.tile.pages
+        lda   a,x
+        sta   map.CF74021.DATA               ; mount in data space
+        ldu   <vscroll.buffer.wAddressB
+        jsr   vscroll.copyBitmap             ; copy bitmap for buffer B
+        leau  -vscroll.LINE_SIZE*2,u
+@direction5 equ *-2
+        cmpu  vscroll.obj.bufferB.address
+        bge   @tendB
+        leau  vscroll.BUFFER_LINES*vscroll.LINE_SIZE,u
+        bra   >
+@tendB  cmpu  vscroll.obj.bufferB.end
+        blt   >
+        leau  -vscroll.BUFFER_LINES*vscroll.LINE_SIZE,u
+!       stu   <vscroll.buffer.wAddressB
+;
+        lda   <vscroll.tileset.line
+        inca
+@direction2 equ *-1
+        anda  #$0f
+        sta   <vscroll.tileset.line
+;
+        ldd   <vscroll.camera.currentY
+        dec   <vscroll.loop.counter
+        lbne  @loop
+@exit
+        ldb   vscroll.speed
+        bpl   >
+        ldb   #$ff
+        bra   @end2
+!       clrb
+@end2   stb   vscroll.speed
+        ldb   <vscroll.backBuffer            ; restore back video buffer
+        stb   map.CF74021.DATA
+        rts
+
+; update the horizontal line of tile id in map cache
+; --------------------------------------------------
+vscroll.updateTileCache
+        andb  #$f0                     ; tile height is 16px, faster check here than _asrd*4
+        cmpd  vscroll.map.cache.y
+        bne   >
+        rts                            ; return, cache is already up to date
+!       std   vscroll.map.cache.y      ; load cache at a new position
+        lda   vscroll.obj.map.page
+        _SetCartPageA                  ; mount page that contain map data
+        ldx   vscroll.obj.map.address
+        lda   vscroll.map.cache.y      ; handle up to 512 lines in map, b already loaded
+        _lsrd                          ; divide
+        _lsrd                          ; by
+        _lsrd                          ; 16 to get
+        _lsrd                          ; line number in map
+        _lsrd                          ; divide line in map by two
+        bcc   >                        ; branch if line in map is even
+        leax  30,x                     ; if line in map is odd, offset position in 
+                                       ; map by 30 bytes (12bits id * 20 tiles)
+!       lda   #60                      ; 2 lines of 30 bytes (12bits id * 20 tiles)
+        mul                            ; mult by line/2
+        leax  d,x                      ; x point to desired data map line
+        ldy   #vscroll.map.cache
+        lda   #20/2                    ; nb byte to load/2
+        sta   <vscroll.loop.counter2
+@loop   ldd   ,x+                      ; load cache by unpacking tile id
+        _lsrd                          ; from 12bit to 16bit
+        _lsrd
+        _lsrd
+        _lsrd
+        std   ,y++
+        ldd   ,x++
+        anda  #$0F
+        std   ,y++
+        dec   <vscroll.loop.counter2
+        bne   @loop
+        rts
+
+; copy the tile bitmap to the code buffer
+; ---------------------------------------
+vscroll.copyBitmap
+        ldx   #vscroll.map.cache.end   ; read tiles in reverse order (from right to left)
+@loop
+        leax  -8,x                     ; move to next tile id in cache (to the left)
+        ldd   6,x                      ; load tile id
+        ldd   d,y                      ; load 4 pixels of this tile line
+        std   11,u                     ; fill the LDU
+        ldd   4,x                      ; load tile id
+        ldd   d,y                      ; load 4 pixels of this tile line
+        std   8,u                      ; fill the LDY
+        ldd   2,x                      ; load tile id
+        ldd   d,y                      ; load 4 pixels of this tile line
+        std   4,u                      ; fill the LDX
+        ldd   ,x                       ; load tile id
+        ldd   d,y                      ; load 4 pixels of this tile line
+        std   1,u                      ; fill the LDD
+        leau  15,u                     ; move to next dest block in code buffer
+        cmpx  #vscroll.map.cache
+        bne   @loop
+        rts
+
+; compute write location in buffer
+; --------------------------------
+vscroll.computeBufferWAddress
+
+        ; compute number of lines to render
+        ldd   #0
+        std   <vscroll.skippedLines        ; init tmp value
+        ldb   vscroll.speed
+        bpl   >
+        comb                               ; by truncating, negative is floor and positive is ceil, 
+                                           ; so make it ceil also for negative
+!       cmpb  vscroll.viewport.height      ; compare to viewport height
+        bls   >
+        subb  vscroll.viewport.height
+        stb   <vscroll.skippedLines+1      ; number of skipped lines (outside of viewport)
+        ldb   vscroll.viewport.height      ; keep lowest value
+!       stb   <vscroll.loop.counter        ; setup nb of line to render
+
+        ; compute relative write location in code buffer
+        tst   vscroll.speed
+        bmi   @goUp
+@goDown
+        addd  vscroll.cursor.w
+        subd  #1
+        subd  <vscroll.skippedLines        ; skip lines if needed
+        bmi   @loop
+        cmpd  #vscroll.BUFFER_LINES
+        bhs   @loop2
+        bra   >
+@loop
+        addd  #vscroll.BUFFER_LINES    ; cycling in buffer
+        bmi   @loop
+        bra   >
+@goUp
+        negb   ; substract it to cursor + viewport height
+        sex    ; omg !
+        addd  vscroll.cursor.w
+        addd  vscroll.viewport.height.w
+        addd  <vscroll.skippedLines
+        cmpd  #vscroll.BUFFER_LINES
+        blo   >
+@loop2
+        subd  #vscroll.BUFFER_LINES    ; cycling in buffer
+        cmpd  #vscroll.BUFFER_LINES
+        bhs   @loop2
+!       lda   #vscroll.LINE_SIZE
+        mul
+        rts
+```
+
+## Step 5: Frame Drop compensation
+
+To get a steady scroll, a 50Hz IRQ counts the actual number of dropped frames, and the number of lines to scroll is compensated accordingly.
+
+```
+vscroll.move
+
+; update position in map and buffer
+; ---------------------------------
+
+        ; check for elapsed frames
+        lda   gfxlock.frameDrop.count
+        bne   >
+@exit   rts
+;
+        ; compute frame compensated speed
+!       sta   <vscroll.loop.counter
+        ldd   vscroll.speed                  ; load speed value of previous frame
+!       addd  vscroll.camera.speed           ; mult speed by frame drop
+        dec   <vscroll.loop.counter
+        bne   <
+;
+        ; exit if speed is too small (subpixel)
+        stb   vscroll.speed+1
+        sta   vscroll.speed
+        adda  #128 ; this cryptic code negate integer part of a 8.8 value
+        eora  #127 ; and round by floor
+        sbca  #255 ; cursor goes the opposite direction of y in buffer
+        beq   @exit
+
+        ; compute cursor in cycling buffer code (modulo)
+        tfr   a,b
+        sex
+        bpl   @goUp
+@goDown
+        addd  vscroll.cursor.w
+        bpl   @end
+!       addd  #vscroll.BUFFER_LINES
+        bmi   <
+        bra   @end
+@goUp
+        addd  vscroll.cursor.w
+        cmpd  #vscroll.BUFFER_LINES
+        blo   @end
+!       subd  #vscroll.BUFFER_LINES
+        cmpd  #vscroll.BUFFER_LINES
+        bhs   <
+@end    stb   vscroll.cursor
+
+        ; compute position in map
+        ldx   vscroll.camera.y
+        stx   vscroll.camera.lastY
+        ldb   vscroll.speed  ; get int part of 8.8
+        bpl   >
+        incb                 ; by truncating, negative is floor and positive is ceil, 
+                             ; so make it ceil also for negative
+!       leax  b,x            ; do not use abx, b is signed, speed is implicitly caped 
+                             ; to a choppy 127px by frame
+
+        ; wrap camera position in map (infinite level loop)
+        tfr   x,d
+        cmpx  vscroll.map.height
+        bge   >
+        tsta
+        bpl   @end
+        addd  vscroll.map.height
+        bra   @end
+!       subd  vscroll.map.height
+@end    std   vscroll.camera.y
+```
+
+## Conclusion
+
+In terms of final rendering, this is what we get at this stage:
+
+{% include youtube.html youtube-id="yXLnh93cATU" %}
+
+**The vertical version of this scroll has been implemented in our game engine for [BattleSquadron](/en/battlesquadron.html) and [Goldorak](/en/goldorak.html). A multidirectional version is entirely possible... maybe someday!**
+
+## Appendix
+
+Some additional details on the data structures...
+
+```
+; -----------------------------------------------------------------------------
+; Vertical Scroll
+; -----------------------------------------------------------------------------
+; wide-dot - Benoit Rousseau - 11/09/2023
+; ---------------------------------------
+; - use a cycling code buffer to render a vertical scroll
+; - buffer use stack blasting (pshs d,x,y,u)
+; - buffer is only updated few lines per frame (only the new lines)
+; - scroll is bi-directionnal
+; - speed is a fixed point value and adjusted in regard of frame drop
+; - handle up to 512 lines of tiles in a map
+; -----------------------------------------------------------------------------
+
+        opt c
+
+; constants
+; -----------------------------------------------------------------------------
+m6809.OPCODE_JMP_E          equ   $7E
+
+vscroll.LINE_SIZE           equ   75
+ IFNDEF  vscroll.BUFFER_LINES
+vscroll.BUFFER_LINES        equ   201  ; nb lines in buffer is 201 (0-200 to fit JMP return)
+ ENDC
+
+; parameters
+; -----------------------------------------------------------------------------
+; scroll data is split in 5 pages
+vscroll.obj.map.page        fcb   0
+vscroll.obj.map.address     fdb   0
+vscroll.obj.tile.pages      fill  0,32 ; pages for every line tileset A and B
+vscroll.obj.tile.adresses   fill  0,32 ; starting position for every line tileset (generic)
+vscroll.obj.tile.nbx2       fdb   0
+vscroll.obj.bufferA.page    fcb   0
+vscroll.obj.bufferA.address fdb   0
+vscroll.obj.bufferA.end     fdb   0
+vscroll.obj.bufferB.page    fcb   0
+vscroll.obj.bufferB.address fdb   0
+vscroll.obj.bufferB.end     fdb   0
+vscroll.camera.speed        fdb   0    ; (signed 8.8 fixed point) nb of pixels/50hz
+
+; private variables
+; -----------------------------------------------------------------------------
+vscroll.cursor.w            fcb   0    ; padding for 16 bit operations
+vscroll.cursor              fcb   0
+vscroll.speed               fdb   0    ; (signed 8.8 fixed point) nb of line to scroll
+vscroll.map.height          fdb   0    ; map height in pixels
+vscroll.map.cache.y         fdb   -1   ; current cached map line
+vscroll.map.cache           fill  0,40 ; a full unpacked map line with 20x tile ids
+vscroll.map.cache.end       equ   *
+vscroll.viewport.height.w   fcb   0    ; padding for 16 bit operations
+vscroll.viewport.height     fcb   0
+vscroll.viewport.y          fcb   0    ; y position of viewport on screen
+vscroll.camera.y            fdb   0    ; camera position in map
+vscroll.camera.lastY        fdb   0    ; last camera position in map
+
+; -----------------------------------------------------------------------------
+; vscroll.move
+; -----------------------------------------------------------------------------
+; input  REG : none
+; -----------------------------------------------------------------------------
+
+; temporary variables in dp
+vscroll.loop.counter        equ dp_extreg    ; BYTE
+vscroll.loop.counter2       equ dp_extreg+1  ; BYTE
+vscroll.backBuffer          equ dp_extreg+2  ; BYTE
+vscroll.buffer.wAddressA    equ dp_extreg+3  ; WORD
+vscroll.buffer.wAddressB    equ dp_extreg+5  ; WORD
+vscroll.camera.currentY     equ dp_extreg+7  ; WORD
+vscroll.skippedLines        equ dp_extreg+9  ; WORD
+vscroll.tileset.line        equ dp_extreg+11 ; BYTE
+```

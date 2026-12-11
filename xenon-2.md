@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Xenon 2 Megablast
+description: "Xenon 2 Megablast sur Thomson TO8 : conversion en cours du shoot-them-up des Bitmap Brothers depuis l'Atari ST, en assembleur 6809, cinq niveaux."
+image: /images/xenon-2/niveau-1.png
 date:   2026-11-07
 categories: game
 banner: /images/xenon-2/banner.svg

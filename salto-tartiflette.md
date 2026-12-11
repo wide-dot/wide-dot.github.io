@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Salto Tartiflette
+description: "Salto Tartiflette sur Thomson TO8 : un jeu de saut à ski acrobatique en 2019 octets d'assembleur 6809, pour le concours CLODOPAT 2K26."
+image: /images/salto-tartiflette/salto-tartiflette-01.gif
 date:   2026-11-29
 categories: game
 credits:

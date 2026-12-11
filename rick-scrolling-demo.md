@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Rick Dangerous, démo de scrolling
+description: "Rick Dangerous, démo de scrolling sur Thomson TO8 : démonstration du moteur de tile map wide-dot en assembleur 6809, aux couleurs du jeu."
+image: /images/rick/banner.png
 date:   2023-02-16
 categories: game, demo
 banner: /images/rick/banner.png
@@ -22,5 +24,5 @@ toje:
 Démonstration du moteur de tile map sur le thème de Rick Dangerous.
 
 <div class="row">
-    <img src="images/rick/rick-01.gif" alt="" />
+    <img src="images/rick/rick-01.gif" alt="Rick Dangerous sur Thomson TO8 : démo de scrolling" />
 </div>

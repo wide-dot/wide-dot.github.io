@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Un lien vers le passé
+description: "Démo A Link to the Past sur Thomson TO8 en assembleur 6809 : écran titre, introduction animée et scrolling dans Lost Woods avec le moteur wide-dot."
+image: /images/alttp/banner.png
 date:   2023-02-16
 categories: game, demo
 banner: /images/alttp/banner.png
@@ -28,6 +30,6 @@ Aucune mécanique de jeu n'est implémentée, il s'agit uniquement de démontrer
 L'affichage des triangles dans l'introduction est réalisé en dessinant uniquement la différence entre chaque image et en utilisant une technique de changement de palette de couleur.
 
 <div class="row">
-    <img src="images/alttp/alttp-01.gif" alt="" />
-    <img src="images/alttp/alttp-02.gif" alt="" />
+    <img src="images/alttp/alttp-01.gif" alt="A Link to the Past sur Thomson TO8 : introduction animée" />
+    <img src="images/alttp/alttp-02.gif" alt="A Link to the Past sur Thomson TO8 : Lost Woods" />
 </div>

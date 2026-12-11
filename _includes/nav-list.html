@@ -1,0 +1,7 @@
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- if lang == 'en' %}{% assign base = '/en' %}{% else %}{% assign base = '' %}{% endif -%}
+<ul>
+{%- for item in site.data.nav[include.section] %}
+    <li><a href="{{ base }}/{{ item.slug }}.html">{{ item[lang] }}</a></li>
+{%- endfor %}
+</ul>

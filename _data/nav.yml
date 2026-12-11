@@ -1,0 +1,27 @@
+# Menu latéral et listes de la page d'accueil : une entrée par page,
+# le même slug sert pour /<slug>.html (fr) et /en/<slug>.html (en).
+fullgames:
+  - { slug: ms-pacman, fr: Ms. Pac-Man, en: Ms. Pac-Man }
+  - { slug: prince-of-persia, fr: Prince of Persia, en: Prince of Persia }
+  - { slug: rick-dangerous, fr: Rick Dangerous, en: Rick Dangerous }
+contests:
+  - { slug: salto-tartiflette, fr: Salto Tartiflette, en: Salto Tartiflette }
+  - { slug: tactics, fr: TACTICS, en: TACTICS }
+articles:
+  - { slug: tlsf, fr: Allocateur mémoire TLSF, en: TLSF memory allocator }
+  - { slug: scroll, fr: Scrolling Software en ASM 6809, en: Software scrolling in 6809 ASM }
+  - { slug: mea8000, fr: Encodeur de parole MEA8000, en: MEA8000 speech encoder }
+  - { slug: toje-web, fr: "TOJE Web, l'émulateur dans le navigateur", en: "TOJE Web, the emulator in your browser" }
+games:
+  - { slug: r-type, fr: R-Type, en: R-Type }
+  - { slug: battlesquadron, fr: Battlesquadron, en: Battlesquadron }
+  - { slug: goldorak, fr: Goldorak, en: Goldorak }
+  - { slug: sonic2, fr: Sonic the Hedgehog 2, en: Sonic the Hedgehog 2 }
+  - { slug: xenon-2, fr: Xenon 2 Megablast, en: Xenon 2 Megablast }
+demos:
+  - { slug: alttp, fr: Un lien vers le passé, en: A Link to the Past }
+  - { slug: cacao, fr: Cacao and coffee shop, en: Cacao and coffee shop }
+  - { slug: dott, fr: Day of the Tentacle, en: Day of the Tentacle }
+  - { slug: rick-scrolling-demo, fr: Rick Dangerous (démo scrolling), en: Rick Dangerous (scrolling demo) }
+  - { slug: savage, fr: Savage, en: Savage }
+  - { slug: sms-player, fr: Sega Master System Sound Player, en: Sega Master System Sound Player }

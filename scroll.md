@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Scrolling Software en asm 6809
+description: "Scrolling software en assembleur 6809 sur Thomson TO8 : techniques pour faire défiler l'écran sans scrolling hardware, en réécrivant la RAM vidéo."
+image: /images/articles/scroll/banner.png
 date:   2024-11-29
 categories: article
 banner: /images/articles/scroll/banner.png

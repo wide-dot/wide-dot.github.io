@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Allocateur mémoire TLSF
+description: "Allocateur mémoire TLSF en assembleur 6809 : implémentation d'un gestionnaire d'allocation dynamique rapide, testé sur Thomson TO8, pour tout 6809."
+image: /images/articles/tlsf/banner.png
 date:   2024-01-15
 categories: article
 banner: /images/articles/tlsf/banner.png
@@ -67,13 +69,13 @@ Un gestionnaire apporte cependant plus de souplesse au programme, il lui permett
 
 L'organisation mémoire recommandée est décrite dans le diagramme suivant. Elle permet de mutualiser l'espace mémoire libre entre la pile et le tas.   
 <div class="row">
-    <img src="tlsf/image/stack-heap.png" alt="" width="35%"/>
+    <img src="tlsf/image/stack-heap.png" alt="schéma de la mémoire : pile et tas" width="35%"/>
 </div>
 
 
 Dans le cas de programmes nécessitant une plus grande quantité de mémoire, il peut être pertinent de stocker le tas dans une page mémoire dédiée. Dans ce cas l'organisation serait la suivante :   
 <div class="row">
-    <img src="tlsf/image/stack-heap-2.png" alt="" width="40%"/>
+    <img src="tlsf/image/stack-heap-2.png" alt="schéma de la pile et du tas qui se rejoignent" width="40%"/>
 </div>
 
 *Contrainte*
@@ -122,7 +124,7 @@ Voici une vue globale des données mises en oeuvre dans notre impémentation, n'
 On retrouve dans cet exemple un emplacement mémoire déjà alloué et deux emplacements libres, chacun d'une taille équivalente (entre 7936 et 8191 octets inclus), ce qui explique qu'ils soient référencés dans la même liste chainée.
 
 <div class="row">
-    <img src="tlsf/image/index-full.png" alt="" width="100%"/>
+    <img src="tlsf/image/index-full.png" alt="schéma de l'index TLSF complet" width="100%"/>
 </div>
 
 
@@ -147,7 +149,7 @@ Un emplacement libre a une taille minimum de 4 octets, cela permet de transforme
 L'espace libre ou alloué est localisé à la suite des entêtes d'emplacement.
 
 <div class="row">
-    <img src="tlsf/image/header.png" alt="" width="100%"/>
+    <img src="tlsf/image/header.png" alt="schéma de l'en-tête d'un bloc mémoire TLSF" width="100%"/>
 </div>
 
 Les implémentations de TLSF pour les processeurs 32bits ou plus peuvent utiliser un positionnement du bit de type d'emplacement en début de mot et non en fin (comme proposé ici). Cette solution est pertinente dans le cas où il est nécessaire de garantir un alignement des données (mots de 4 octets par exemple). Cela permet de libérer deux bits non significatifs en début du mot.   
@@ -170,7 +172,7 @@ L'indexation de premier niveau (fl) s'effectue par classement de la taille de l'
 Le tableau ci dessous présente les tailles d'emplacement indexées par chaque valeur de premier niveau (fl).   
 
 <div class="row">
-    <img src="tlsf/image/fl-sizes.png" alt="" width="30%"/>
+    <img src="tlsf/image/fl-sizes.png" alt="tableau des tailles par premier niveau (FL) de TLSF" width="30%"/>
 </div>
 
 Ce résultat est obtenu en effectuant deux opérations :
@@ -229,5 +231,5 @@ Le tableau ci dessous représente chaque couple fl/sl possible. Pour chaque coup
 Remarque : sont présentés en vert les cas particuliers pour lesquels une indexation exacte a lieu (pas de plage de valeurs).
 
 <div class="row">
-    <img src="tlsf/image/head-matrix.png" alt="" width="100%"/>
+    <img src="tlsf/image/head-matrix.png" alt="schéma de la matrice des têtes de listes TLSF" width="100%"/>
 </div>

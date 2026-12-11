@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Nos projets
+description: "wide-dot crée des jeux et démos pour Thomson TO8/TO9+ en assembleur 6809 : Ms. Pac-Man, Prince of Persia, Rick Dangerous, à jouer dans le navigateur."
+image: /images/front/front.png
 date:   2023-04-14
 categories: front
 right-image: /images/front/front.png

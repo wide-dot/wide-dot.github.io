@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Rick Dangerous
+description: "Rick Dangerous sur Thomson TO8 : le jeu complet converti depuis l'Atari ST en assembleur 6809, quatre niveaux, pièges, musiques et bruitages."
+image: /images/rick/banner.png
 date:   2026-11-03
 categories: game
 banner: /images/rick/banner.png

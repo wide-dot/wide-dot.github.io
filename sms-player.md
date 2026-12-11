@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Sega Master System Sound Player
+description: "Sega Master System Sound Player sur Thomson TO8 : 70 morceaux pour SN76489 et 31 pour YM2413 issus de jeux Master System, sans extension mémoire."
+image: /images/sms-player/banner.png
 date:   2023-03-22
 categories: game, demo
 banner: /images/sms-player/banner.png

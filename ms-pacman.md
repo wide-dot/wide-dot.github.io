@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Ms. Pac-Man
+description: "Ms. Pac-Man sur Thomson TO8 : la version arcade à 30 images/s en assembleur 6809, son SN76489 et pilote automatique par réseau de neurones."
+image: /images/ms-pacman/banner.jpg
 date:   2026-10-29
 categories: game
 banner: /images/ms-pacman/banner.jpg
@@ -45,8 +47,8 @@ Pas de TO8 sous la main ? Ça tourne aussi [dans le navigateur](/toje/?media=%2F
 ***Aucune exploitation commerciale n'est autorisée.***
 
 <div class="row previews">
-    <img src="images/ms-pacman/ms-pacman-01.gif" alt="" />
-    <img src="images/ms-pacman/ms-pacman-02.gif" alt="" />
+    <img src="images/ms-pacman/ms-pacman-01.gif" alt="Ms. Pac-Man sur Thomson TO8 : introduction" />
+    <img src="images/ms-pacman/ms-pacman-02.gif" alt="Ms. Pac-Man sur Thomson TO8 : écran de jeu" />
 </div>
 
 ---

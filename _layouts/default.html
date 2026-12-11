@@ -4,7 +4,23 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html data-theme="dark">
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign page_path = page.url | replace: '/index.html', '/' -%}
+{%- if lang == 'en' -%}
+	{%- assign base = '/en' -%}
+	{%- assign fr_url = page_path | remove_first: '/en' -%}
+	{%- assign en_url = page_path -%}
+	{%- assign other_url = fr_url -%}
+	{%- assign other_lang = 'fr' -%}
+{%- else -%}
+	{%- assign base = '' -%}
+	{%- assign fr_url = page_path -%}
+	{%- assign en_url = page_path | prepend: '/en' -%}
+	{%- assign other_url = en_url -%}
+	{%- assign other_lang = 'en' -%}
+{%- endif -%}
+<html lang="{{ lang }}" data-theme="dark">
 	<head>
 		<script>
 			// Applique le thème avant le premier rendu pour éviter tout flash.
@@ -31,12 +47,20 @@
 
 			gtag('config', 'G-22LSKZ7M49');
 		</script>
-		<title>{{page.title}}</title>
+		{%- if page_path == '/' or page_path == '/en/' %}
+		<title>{{ t.site_title }}</title>
+		{%- else %}
+		<title>{{ page.title }} | wide-dot · Thomson TO8</title>
+		{%- endif %}
+		{% seo title=false %}
+		<link rel="alternate" hreflang="fr" href="{{ site.url }}{{ fr_url }}" />
+		<link rel="alternate" hreflang="en" href="{{ site.url }}{{ en_url }}" />
+		<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ fr_url }}" />
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
-		<link rel="stylesheet" href="assets/css/theme.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/custom.css" />
+		<link rel="stylesheet" href="/assets/css/theme.css" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -53,9 +77,16 @@
 
 						<!-- Header -->
 							<header id="header">
-								<a href="index.html" class="logo"><img src="images/wide-dot-logo.png" width="256" height="258" alt="wide-dot"></a>
+								<a href="{{ base }}/" class="logo"><img src="/images/wide-dot-logo.png" width="256" height="258" alt="wide-dot"></a>
 								<ul class="icons">
-									<li><a href="#" id="theme-toggle" class="icon solid fa-moon" aria-label="Passer au thème sombre" title="Passer au thème sombre"><span class="label">Thème</span></a></li>
+									{%- if lang == 'fr' %}
+									<li><span class="lang-flag is-current" aria-current="true" title="Français">{% include flag-fr.svg %}<span class="label">Français</span></span></li>
+									<li><a href="{{ en_url }}" class="lang-flag" hreflang="en" lang="en" title="Read this page in English">{% include flag-en.svg %}<span class="label">English</span></a></li>
+									{%- else %}
+									<li><a href="{{ fr_url }}" class="lang-flag" hreflang="fr" lang="fr" title="Lire cette page en français">{% include flag-fr.svg %}<span class="label">Français</span></a></li>
+									<li><span class="lang-flag is-current" aria-current="true" title="English">{% include flag-en.svg %}<span class="label">English</span></span></li>
+									{%- endif %}
+									<li><a href="#" id="theme-toggle" class="icon solid fa-moon" aria-label="{{ t.theme_to_dark }}" title="{{ t.theme_to_dark }}" data-label-dark="{{ t.theme_to_dark }}" data-label-light="{{ t.theme_to_light }}"><span class="label">{{ t.theme }}</span></a></li>
 									<li><a href="https://youtube.com/@wide-dot" class="icon brands fa-youtube"><span class="label">Youtube</span></a></li>
 									<li><a href="https://github.com/wide-dot" class="icon brands fa-github"><span class="label">Github</span></a></li>
 								</ul>
@@ -79,7 +110,7 @@
 									{%endif%}
 									{{ content }}
 								</div>	
-								<div class="flex-item-right{% if page.url == '/' or page.url == '/index.html' %} hide{% endif %}">
+								<div class="flex-item-right{% if page_path == '/' or page_path == '/en/' %} hide{% endif %}">
 
 									{% if page.right-image %}
 					
@@ -91,19 +122,19 @@
 
 									{% if page.toje %}
 									<fieldset>
-										<legend>Jouer</legend>
+										<legend>{{ t.play }}</legend>
 										{% capture toje_url %}/toje/?{% for media in page.toje %}media={{ media | url_encode }}&amp;{% endfor %}titre={{ page.title | url_encode }}{% endcapture %}
-										{% if page.toje-image %}<a href="{{ toje_url }}" class="toje-preview"><img src="{{ page.toje-image }}" alt="Jouer dans le navigateur" /></a>{% endif %}
-										<a href="{{ toje_url }}" class="button primary">Jouer dans le navigateur</a>
-										{% if page.toje.size > 1 %}<p class="toje-more"><small>{{ page.toje.size }} disquettes.</small></p>{% endif %}
-										<p class="toje-more"><small><a href="/toje-web.html">En savoir plus sur notre émulateur</a></small></p>
+										{% if page.toje-image %}<a href="{{ toje_url }}" class="toje-preview"><img src="{{ page.toje-image }}" alt="{{ t.play_in_browser }}" /></a>{% endif %}
+										<a href="{{ toje_url }}" class="button primary">{{ t.play_in_browser }}</a>
+										{% if page.toje.size > 1 %}<p class="toje-more"><small>{{ page.toje.size }} {{ t.disks }}.</small></p>{% endif %}
+										<p class="toje-more"><small><a href="{{ base }}/toje-web.html">{{ t.emulator_more }}</a></small></p>
 									</fieldset>
 									{% endif %}
 
 									{% if page.download %}
 									<fieldset>
-										<legend>Téléchargement</legend>
-										<i class="fas fa-download"></i> <a href="{{ page.download }}" >Fichier ZIP</a>
+										<legend>{{ t.download }}</legend>
+										<i class="fas fa-download"></i> <a href="{{ page.download }}" >{{ t.zip_file }}</a>
 										{% for file in page.download-files %}
 										<br /><i class="fas fa-download"></i> <a href="{{ file.url }}" download>{{ file.label }}</a>
 										{% endfor %}
@@ -112,7 +143,7 @@
 
 									{% if page.hardware %}
 									<fieldset>
-										<legend>Hardware</legend>
+										<legend>{{ t.hardware }}</legend>
 										<ul>
 										{% for item in page.hardware %}
 											<li>{{ item }}</li>
@@ -123,7 +154,7 @@
 
 									{% if page.credits %}
 									<fieldset >
-										<legend>Crédits</legend>
+										<legend>{{ t.credits }}</legend>
 										<ul>
 										{% for credit in page.credits %}
 											<li>{{ credit }}</li>
@@ -134,8 +165,8 @@
 
 									{% if page.github %}
 									<fieldset >
-										<legend>Code Source</legend>
-										<i class="icon brands fa-github"></i> <a href="{{ page.github }}" alt="Repository Github">Repository Github</a>
+										<legend>{{ t.source_code }}</legend>
+										<i class="icon brands fa-github"></i> <a href="{{ page.github }}" title="{{ t.github_repo }}">{{ t.github_repo }}</a>
 									</fieldset>	
 									{% endif %}		
 								</div>	
@@ -157,28 +188,28 @@
 							<!-- Menu -->
 								<nav id="menu">
 									<header class="major">
-										<h2>Menu</h2>
+										<h2>{{ t.menu }}</h2>
 									</header>
 									<ul>
-										<li><a href="index.html">Accueil</a></li>
+										<li><a href="{{ base }}/">{{ t.home }}</a></li>
 										<li>
-											<span class="opener">Jeu complet</span>
+											<span class="opener">{{ t.sections.fullgames }}</span>
 											{% include fullgames.html %}
 										</li>
 										<li>
-											<span class="opener">Concours</span>
+											<span class="opener">{{ t.sections.contests }}</span>
 											{% include contests.html %}
 										</li>
 										<li>
-											<span class="opener">Articles</span>
+											<span class="opener">{{ t.sections.articles }}</span>
 											{% include articles.html %}
 										</li>
 										<li>
-											<span class="opener">Projets de jeux</span>
+											<span class="opener">{{ t.sections.games }}</span>
 											{% include games.html %}
 										</li>
 										<li> 
-											<span class="opener">Démos techniques</span>
+											<span class="opener">{{ t.sections.demos }}</span>
 											{% include demos.html %}
 										</li>
 									</ul>
@@ -187,10 +218,10 @@
 							<!-- Section -->
 								<section>
 									<header class="major">
-										<h2>Contact</h2>
+										<h2>{{ t.contact }}</h2>
 									</header>
-									<p>wide-dot réalise des logiciels pour processeur Motorola 6809.</p>
-                                                                        L'équipe est composée de :
+									<p>{{ t.contact_intro }}</p>
+                                                                        {{ t.team_intro }}
                                                                         <ul>
                                                                                 <li>adnz</li>
                                                                                 <li>bentoc</li>
@@ -217,11 +248,11 @@
 			</div>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="assets/js/theme.js"></script>
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+			<script src="/assets/js/theme.js"></script>
 	</body>
 </html>

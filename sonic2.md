@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Sonic 2
+description: "Sonic 2 sur Thomson TO8/TO9+ : parcourez le premier acte d'Emerald Hill Zone, ponts, loopings et anneaux, porté en assembleur 6809."
+image: /images/sonic2/banner.png
 date:   2023-02-16
 categories: game, demo
 banner: /images/sonic2/banner.png
@@ -24,6 +26,6 @@ toje:
 Parcourez le premier acte de Emerald Hill Zone sur votre Thomson TO8/TO9+. Franchissez les ponts, empruntez les loopings et collectez un maximum d'anneaux !
 
 <div class="row">
-    <img src="images/sonic2/s2-01.gif" alt="" />
-    <img src="images/sonic2/s2-02.gif" alt="" />
+    <img src="images/sonic2/s2-01.gif" alt="Sonic 2 sur Thomson TO8 : écran titre" />
+    <img src="images/sonic2/s2-02.gif" alt="Sonic 2 sur Thomson TO8 : Emerald Hill Zone" />
 </div>

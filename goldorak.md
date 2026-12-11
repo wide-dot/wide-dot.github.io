@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Goldorak 2023
+description: "Goldorak 2023 sur Thomson TO8/TO9+ : preview de l'adaptation du jeu Goldorak GX4000 en assembleur 6809, avec musiques pour cartes son YM et SN."
+image: /images/goldorak/banner.png
 date:   2023-02-16
 categories: game, demo
 banner: /images/goldorak/banner.png

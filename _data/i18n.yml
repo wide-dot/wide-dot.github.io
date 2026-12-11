@@ -1,0 +1,55 @@
+fr:
+  site_title: "wide-dot, jeux et démos pour Thomson TO8 en assembleur 6809"
+  home: Accueil
+  menu: Menu
+  theme: Thème
+  theme_to_dark: Passer au thème sombre
+  theme_to_light: Passer au thème clair
+  play: Jouer
+  play_in_browser: Jouer dans le navigateur
+  disks: disquettes
+  emulator_more: En savoir plus sur notre émulateur
+  download: Téléchargement
+  zip_file: Fichier ZIP
+  hardware: Hardware
+  credits: Crédits
+  source_code: Code source
+  github_repo: Dépôt GitHub
+  contact: Contact
+  contact_intro: wide-dot réalise des logiciels pour processeur Motorola 6809.
+  team_intro: "L'équipe est composée de :"
+  click_to_download: Cliquer ici pour télécharger
+  sections:
+    fullgames: Jeu complet
+    contests: Concours
+    articles: Articles
+    games: Projets de jeux
+    demos: Démos techniques
+
+en:
+  site_title: "wide-dot, Thomson TO8 games and demos in 6809 assembly"
+  home: Home
+  menu: Menu
+  theme: Theme
+  theme_to_dark: Switch to dark theme
+  theme_to_light: Switch to light theme
+  play: Play
+  play_in_browser: Play in your browser
+  disks: disks
+  emulator_more: Learn more about our emulator
+  download: Download
+  zip_file: ZIP file
+  hardware: Hardware
+  credits: Credits
+  source_code: Source code
+  github_repo: GitHub repository
+  contact: Contact
+  contact_intro: wide-dot makes software for the Motorola 6809 processor.
+  team_intro: "The team:"
+  click_to_download: Click here to download
+  sections:
+    fullgames: Full games
+    contests: Contests
+    articles: Articles
+    games: Game projects
+    demos: Tech demos

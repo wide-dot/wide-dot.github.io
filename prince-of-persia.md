@@ -1,6 +1,8 @@
 ---
 layout: default
 title:  Prince of Persia
+description: "Prince of Persia sur Thomson TO8 : le code Apple II de Jordan Mechner porté routine par routine en assembleur 6809, avec un éditeur de niveaux."
+image: /images/prince-of-persia/banner.jpg
 date:   2026-11-03
 categories: game
 banner: /images/prince-of-persia/banner.jpg
@@ -47,8 +49,8 @@ Pas de TO8 sous la main ? Ça tourne aussi [dans le navigateur](/toje/?media=%2F
 ***Aucune exploitation commerciale n'est autorisée.***
 
 <div class="row previews">
-    <img src="images/prince-of-persia/prince-of-persia-01.gif" alt="" />
-    <img src="images/prince-of-persia/prince-of-persia-02.gif" alt="" />
+    <img src="images/prince-of-persia/prince-of-persia-01.gif" alt="Prince of Persia sur Thomson TO8 : le palais" />
+    <img src="images/prince-of-persia/prince-of-persia-02.gif" alt="Prince of Persia sur Thomson TO8 : le donjon" />
 </div>
 
 <br />
@@ -58,7 +60,7 @@ Pas de TO8 sous la main ? Ça tourne aussi [dans le navigateur](/toje/?media=%2F
 En bonus, on a porté l'éditeur de niveaux de Mechner : une disquette pour le donjon, une pour le palais, avec leurs disquettes de données dans le ZIP.
 
 <div class="row">
-    <img src="images/prince-of-persia/prince-of-persia-editor.gif" alt="" width="100%" style="image-rendering: pixelated;" />
+    <img src="images/prince-of-persia/prince-of-persia-editor.gif" alt="Prince of Persia sur Thomson TO8 : l'éditeur de niveaux" width="100%" style="image-rendering: pixelated;" />
 </div>
 
 <br />
