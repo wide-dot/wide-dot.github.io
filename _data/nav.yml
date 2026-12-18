@@ -4,6 +4,7 @@ fullgames:
   - { slug: ms-pacman, fr: Ms. Pac-Man, en: Ms. Pac-Man }
   - { slug: prince-of-persia, fr: Prince of Persia, en: Prince of Persia }
   - { slug: rick-dangerous, fr: Rick Dangerous, en: Rick Dangerous }
+  - { slug: xenon-2, fr: Xenon 2 Megablast, en: Xenon 2 Megablast }
 contests:
   - { slug: salto-tartiflette, fr: Salto Tartiflette, en: Salto Tartiflette }
   - { slug: tactics, fr: TACTICS, en: TACTICS }
@@ -18,7 +19,6 @@ games:
   - { slug: battlesquadron, fr: Battlesquadron, en: Battlesquadron }
   - { slug: goldorak, fr: Goldorak, en: Goldorak }
   - { slug: sonic2, fr: Sonic the Hedgehog 2, en: Sonic the Hedgehog 2 }
-  - { slug: xenon-2, fr: Xenon 2 Megablast, en: Xenon 2 Megablast }
 demos:
   - { slug: alttp, fr: Un lien vers le passé, en: A Link to the Past }
   - { slug: cacao, fr: Cacao and coffee shop, en: Cacao and coffee shop }

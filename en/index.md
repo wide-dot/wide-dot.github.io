@@ -9,6 +9,21 @@ right-image: /images/front/front.webp
 ---
 
 <div class="highlight-game">
+	<a class="highlight-media" href="/en/xenon-2.html">
+		<img loading="lazy" decoding="async" src="/images/xenon-2/banner.svg" alt="Xenon 2 Megablast on Thomson TO8" />
+	</a>
+	<div class="highlight-body">
+		<span class="highlight-kicker">Full game</span>
+		<h3>Xenon 2 Megablast</h3>
+		<p>The Bitmap Brothers' shoot-them-up ported from the Atari ST to the TO8: 5 levels, 1 or 2 players, Colin's shop and the Bomb the Bass music, optionally on an MT-32.</p>
+		<div class="highlight-actions">
+			<a href="/en/xenon-2.html" class="button primary">Game page</a>
+			<a href="/toje/?media=%2Freleases%2Fxenon-2%2Fxenon-2.fd&amp;titre=Xenon+2+Megablast&amp;lang=en" class="button">Play in your browser</a>
+		</div>
+	</div>
+</div>
+
+<div class="highlight-game">
 	<a class="highlight-media" href="/en/ms-pacman.html">
 		<img loading="lazy" decoding="async" src="/images/ms-pacman/banner.webp" alt="Ms. Pac-Man on Thomson TO8" />
 	</a>
