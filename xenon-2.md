@@ -60,6 +60,21 @@ Le niveau 1 jusqu'à la boutique de Colin, joué deux fois dans l'émulateur TOJ
 </figure>
 </div>
 
+## Vidéo : l'écran d'accueil et la cracktro
+
+Deux écrans d'avant la partie, 53 secondes chacun, capturés dans l'émulateur TOJE.
+
+<div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(20em,1fr))">
+<figure>
+<video src="/images/xenon-2/accueil.mp4" poster="/images/xenon-2/accueil-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 sur Thomson TO8 : l'écran d'accueil et la musique Megablast de Bomb the Bass"></video>
+<figcaption><b>L'écran d'accueil</b> : « Megablast » de Bomb the Bass, deux tours de la boucle, jouée en échantillons sur le convertisseur 6 bits du TO8, comme l'original jouait les siens sur l'Atari ST.</figcaption>
+</figure>
+<figure>
+<video src="/images/xenon-2/cracktro.mp4" poster="/images/xenon-2/cracktro-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 sur Thomson TO8 : la cracktro small-dot"></video>
+<figcaption><b>La cracktro</b> : une manette poussée sur l'écran d'accueil ouvre l'écran de triche de small-dot, en 640 × 200 avec des couleurs changées ligne par ligne, son texte qui ondule et sa musique sur la carte YM2413.</figcaption>
+</figure>
+</div>
+
 ## Contenu
 
 - **Les cinq niveaux** et leur scrolling vertical en 16 couleurs, avec le décor qui peut **revenir en arrière**, comme dans l'original : les ennemis du décor déjà passés réapparaissent quand le scroll recule.

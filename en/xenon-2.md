@@ -60,6 +60,21 @@ Level 1 up to Colin's shop, played twice in the TOJE emulator: only the music ch
 </figure>
 </div>
 
+## Video: the title screen and the cracktro
+
+Two screens before the game starts, 53 seconds each, captured in the TOJE emulator.
+
+<div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(20em,1fr))">
+<figure>
+<video src="/images/xenon-2/accueil.mp4" poster="/images/xenon-2/accueil-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: the title screen and Bomb the Bass's Megablast"></video>
+<figcaption><b>The title screen</b>: Bomb the Bass's "Megablast", two rounds of the loop, played as samples on the TO8's 6-bit DAC, just as the original played its own on the Atari ST.</figcaption>
+</figure>
+<figure>
+<video src="/images/xenon-2/cracktro.mp4" poster="/images/xenon-2/cracktro-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: the small-dot cracktro"></video>
+<figcaption><b>The cracktro</b>: pushing the joystick on the title screen opens small-dot's cheat screen, in 640 × 200 with colours changed line by line, its waving text and its music on the YM2413 card.</figcaption>
+</figure>
+</div>
+
 ## Contents
 
 - **All five levels** and their 16-colour vertical scrolling, with the background able to **scroll backwards**, just like in the original: background enemies already passed reappear when the scroll moves back.
