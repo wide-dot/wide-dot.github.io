@@ -54,6 +54,15 @@ Il s'agit d'une conversion de la version **Atari ST**, en assembleur 6809, sur l
 - **Le mode 2 joueurs** en alternance, avec HIGH SCORE, CONTINUE et GAME OVER pour chaque joueur.
 - La fin de partie, puis **le tour suivant**, plus difficile.
 
+## La boutique de Colin
+
+Colin vous attend au milieu et à la fin de chaque niveau. On commence par **vendre** (SELL) ce qu'on ne veut plus, puis **EXIT** passe à l'**achat** (BUY) : un premier appui du feu sur une case fait annoncer l'objet et son prix par Colin, un second appui (ou le feu sur BUY) l'achète. EXIT ressort et relance le niveau.
+
+<div class="shots">
+    <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.png" alt="Xenon 2 sur TO8 : la boutique de Colin, page d'achat" /><figcaption>Achat : toutes les armes et bonus, ici avec les 60 000 crédits de la triche COLIN'S SHOP.</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.webp" alt="Xenon 2 sur TO8 : la boutique de Colin en début de partie" /><figcaption>En début de partie, les cases « ? » sont hors de portée de vos crédits.</figcaption></figure>
+</div>
+
 ## Niveau 1
 
 <div class="shots">

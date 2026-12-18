@@ -54,6 +54,15 @@ This is a conversion of the **Atari ST** version, in 6809 assembly, on the wide-
 - **2-player mode**, taking turns, with HIGH SCORE, CONTINUE and GAME OVER for each player.
 - The end of the game, then **the next round**, which is harder.
 
+## Colin's shop
+
+Colin waits for you in the middle and at the end of each level. You first **sell** (SELL) what you no longer want, then **EXIT** takes you to **buying** (BUY): press fire once on a box and Colin names the item and its price, press it again (or fire on BUY) to buy it. EXIT leaves the shop and resumes the level.
+
+<div class="shots">
+    <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.png" alt="Xenon 2 on TO8: Colin's shop, buying page" /><figcaption>Buying: every weapon and power-up, here with the 60,000 credits of the COLIN'S SHOP cheat.</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.webp" alt="Xenon 2 on TO8: Colin's shop at the start of a game" /><figcaption>At the start of a game, the "?" boxes are beyond your credits.</figcaption></figure>
+</div>
+
 ## Level 1
 
 <div class="shots">
