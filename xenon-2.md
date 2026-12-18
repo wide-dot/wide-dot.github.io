@@ -151,7 +151,7 @@ Les triches restent actives après un GAME OVER, jusqu'au prochain démarrage du
 - **Xenon 2 Megablast** © 1989 The Bitmap Brothers, édité par Image Works (Mirrorsoft). Graphismes, niveaux et design viennent de la version Atari ST.
 - Musique **« Megablast (Hip Hop on Precinct 13) »** © Bomb the Bass (Tim Simenon), Rhythm King Records, adaptée par David Whittaker.
 - Musique de la cracktro : **« Holders of Power »**, Ys © Nihon Falcom (version FM).
-- Portage TO8 et moteur de jeu wide-dot : fxrobin.
+- Portage TO8 et optimisations spécifiques du moteur de jeu Wide-Dot : fxrobin.
 
 Ce portage est une réalisation de fan, non officielle, sans lien avec les ayants droit. ***Il est distribué gratuitement et ne peut pas être vendu. Aucune exploitation commerciale n'est autorisée.***
 

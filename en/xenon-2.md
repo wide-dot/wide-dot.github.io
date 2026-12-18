@@ -151,7 +151,7 @@ The cheats remain active after a GAME OVER, until the TO8 is restarted.
 - **Xenon 2 Megablast** © 1989 The Bitmap Brothers, published by Image Works (Mirrorsoft). Graphics, levels and design come from the Atari ST version.
 - **"Megablast (Hip Hop on Precinct 13)"** © Bomb the Bass (Tim Simenon), Rhythm King Records, adapted by David Whittaker.
 - Cracktro music: **"Holders of Power"**, Ys © Nihon Falcom (FM version).
-- TO8 port and wide-dot game engine: fxrobin.
+- TO8 port and specific optimisations of the Wide-Dot game engine: fxrobin.
 
 This port is an unofficial fan work, not affiliated with the rights holders. ***It is distributed for free and may not be sold. No commercial use is permitted.***
 
