@@ -8,6 +8,7 @@ categories: game
 banner: /images/xenon-2/banner.svg
 credits:
   - fxrobin (portage 6809)
+  - Adnz, wide-dot (musique du jeu en YM2413 + SN76489, VGM)
   - The Bitmap Brothers (jeu original, © 1989)
   - Bomb the Bass (musique « Megablast », Rhythm King Records)
   - David Whittaker (adaptation de la musique sur ordinateur)
@@ -151,6 +152,7 @@ Les triches restent actives après un GAME OVER, jusqu'au prochain démarrage du
 - **Xenon 2 Megablast** © 1989 The Bitmap Brothers, édité par Image Works (Mirrorsoft). Graphismes, niveaux et design viennent de la version Atari ST.
 - Musique **« Megablast (Hip Hop on Precinct 13) »** © Bomb the Bass (Tim Simenon), Rhythm King Records, adaptée par David Whittaker.
 - Musique de la cracktro : **« Holders of Power »**, Ys © Nihon Falcom (version FM).
+- Musique du jeu sur YM2413 et SN76489 (VGM) : Adnz (wide-dot).
 - Portage TO8 et optimisations spécifiques du moteur de jeu Wide-Dot : fxrobin.
 
 Ce portage est une réalisation de fan, non officielle, sans lien avec les ayants droit. ***Il est distribué gratuitement et ne peut pas être vendu. Aucune exploitation commerciale n'est autorisée.***

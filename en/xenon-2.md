@@ -8,6 +8,7 @@ categories: game
 banner: /images/xenon-2/banner.svg
 credits:
   - fxrobin (6809 port)
+  - Adnz, wide-dot (in-game music for YM2413 + SN76489, VGM)
   - The Bitmap Brothers (original game, © 1989)
   - Bomb the Bass ("Megablast" music, Rhythm King Records)
   - David Whittaker (computer adaptation of the music)
@@ -151,6 +152,7 @@ The cheats remain active after a GAME OVER, until the TO8 is restarted.
 - **Xenon 2 Megablast** © 1989 The Bitmap Brothers, published by Image Works (Mirrorsoft). Graphics, levels and design come from the Atari ST version.
 - **"Megablast (Hip Hop on Precinct 13)"** © Bomb the Bass (Tim Simenon), Rhythm King Records, adapted by David Whittaker.
 - Cracktro music: **"Holders of Power"**, Ys © Nihon Falcom (FM version).
+- In-game music for YM2413 and SN76489 (VGM): Adnz (wide-dot).
 - TO8 port and specific optimisations of the Wide-Dot game engine: fxrobin.
 
 This port is an unofficial fan work, not affiliated with the rights holders. ***It is distributed for free and may not be sold. No commercial use is permitted.***
