@@ -45,6 +45,12 @@ This is a conversion of the **Atari ST** version, in 6809 assembly, on the wide-
     <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.webp" alt="Xenon 2 on TO8: Colin's shop" /><figcaption>Colin's shop.</figcaption></figure>
 </div>
 
+## Video: level 1 with the MT-32
+
+Level 1 up to Colin's shop, with the music played by a Roland MT-32 on the EF5860 MIDI interface (captured in the TOJE emulator, emulated MT-32).
+
+<video src="/images/xenon-2/niveau-1-mt32.mp4" poster="/images/xenon-2/niveau-1-mt32-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="max-width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: level 1 up to Colin's shop, MT-32 music"></video>
+
 ## Contents
 
 - **All five levels** and their 16-colour vertical scrolling, with the background able to **scroll backwards**, just like in the original: background enemies already passed reappear when the scroll moves back.
