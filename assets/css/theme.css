@@ -696,6 +696,17 @@ select option {
 	margin: 0 0 2em 0;
 }
 
+.shots figure {
+	margin: 0;
+}
+
+.shots figcaption {
+	margin: 0.4em 0 0 0;
+	font-size: 0.8em;
+	line-height: 1.4;
+	text-align: center;
+}
+
 .shots img {
 	display: block;
 	width: 100%;
