@@ -45,11 +45,20 @@ This is a conversion of the **Atari ST** version, in 6809 assembly, on the wide-
     <figure><img loading="lazy" decoding="async" src="/images/xenon-2/boutique.webp" alt="Xenon 2 on TO8: Colin's shop" /><figcaption>Colin's shop.</figcaption></figure>
 </div>
 
-## Video: level 1 with the MT-32
+## Video: level 1, two soundtracks
 
-Level 1 up to Colin's shop, with the music played by a Roland MT-32 on the EF5860 MIDI interface (captured in the TOJE emulator, emulated MT-32).
+Level 1 up to Colin's shop, played twice in the TOJE emulator: only the music changes, chosen in the menu (MUSIC).
 
-<video src="/images/xenon-2/niveau-1-mt32.mp4" poster="/images/xenon-2/niveau-1-mt32-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="max-width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: level 1 up to Colin's shop, MT-32 music"></video>
+<div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(20em,1fr))">
+<figure>
+<video src="/images/xenon-2/niveau-1-cartes.mp4" poster="/images/xenon-2/niveau-1-cartes-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: level 1, sound card music"></video>
+<figcaption><b>Sound cards</b>: the music is played by the TO8's extension cards, a YM2413 (FM synthesis) and an SN76489 (square waves and noise). This is the default, no MIDI hardware needed.</figcaption>
+</figure>
+<figure>
+<video src="/images/xenon-2/niveau-1-mt32.mp4" poster="/images/xenon-2/niveau-1-mt32-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 on the Thomson TO8: level 1, MT-32 music"></video>
+<figcaption><b>MT-32</b>: the TO8 sends the music as MIDI, through the EF5860 interface, to a Roland MT-32 (emulated here). The external synthesizer plays sampled instruments: richer tones, drums with real percussion sounds. Sound effects stay on the sound card.</figcaption>
+</figure>
+</div>
 
 ## Contents
 

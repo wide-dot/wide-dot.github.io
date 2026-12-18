@@ -45,11 +45,20 @@ Il s'agit d'une conversion de la version **Atari ST**, en assembleur 6809, sur l
     <figure><img loading="lazy" decoding="async" src="images/xenon-2/boutique.webp" alt="Xenon 2 sur TO8 : la boutique de Colin" /><figcaption>La boutique de Colin.</figcaption></figure>
 </div>
 
-## Vidéo : le niveau 1 avec le MT-32
+## Vidéo : le niveau 1, deux musiques
 
-Le niveau 1 jusqu'à la boutique de Colin, avec la musique jouée par un Roland MT-32 branché sur l'interface MIDI EF5860 (capture de l'émulateur TOJE, MT-32 émulé).
+Le niveau 1 jusqu'à la boutique de Colin, joué deux fois dans l'émulateur TOJE : seule la musique change, choisie au menu (MUSIC).
 
-<video src="/images/xenon-2/niveau-1-mt32.mp4" poster="/images/xenon-2/niveau-1-mt32-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="max-width:100%;height:auto" aria-label="Xenon 2 sur Thomson TO8 : le niveau 1 jusqu'à la boutique de Colin, musique MT-32"></video>
+<div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(20em,1fr))">
+<figure>
+<video src="/images/xenon-2/niveau-1-cartes.mp4" poster="/images/xenon-2/niveau-1-cartes-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 sur Thomson TO8 : le niveau 1, musique des cartes son"></video>
+<figcaption><b>Cartes son</b> : la musique est jouée par les cartes d'extension du TO8, un YM2413 (synthèse FM) et un SN76489 (générateur de sons carrés et de bruit). C'est la version par défaut, sans matériel MIDI.</figcaption>
+</figure>
+<figure>
+<video src="/images/xenon-2/niveau-1-mt32.mp4" poster="/images/xenon-2/niveau-1-mt32-poster.webp" controls playsinline preload="metadata" width="704" height="464" style="width:100%;height:auto" aria-label="Xenon 2 sur Thomson TO8 : le niveau 1, musique MT-32"></video>
+<figcaption><b>MT-32</b> : le TO8 envoie la musique en MIDI, par l'interface EF5860, à un Roland MT-32 (ici émulé). Le synthétiseur externe joue des instruments échantillonnés : timbres plus riches, la batterie en vrais sons de percussion. Les bruitages restent sur la carte son.</figcaption>
+</figure>
+</div>
 
 ## Contenu
 
