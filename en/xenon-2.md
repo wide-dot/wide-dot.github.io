@@ -13,7 +13,7 @@ credits:
   - Bomb the Bass ("Megablast" music, Rhythm King Records)
   - David Whittaker (computer adaptation of the music)
   - Nihon Falcom ("Holders of Power", Ys, cracktro music)
-download: /releases/xenon-2/xenon-2-v1.0.zip
+download: /releases/xenon-2/xenon-2-v1.0.1.zip
 download-files:
   - label: xenon-2.fd (floppy disk, 640 KB)
     url: /releases/xenon-2/xenon-2.fd
@@ -198,4 +198,5 @@ This port is an unofficial fan work, not affiliated with the rights holders. ***
 
 ## Versions
 
+- **1.0.1** (20 December 2026): the organ on the right wall, just after Colin's shop in level 1, stays aligned with the background.
 - **1.0** (18 December 2026): first complete version, five levels, 1 or 2 players, YM2413 + SN76489 or MT-32 music.

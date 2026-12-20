@@ -13,7 +13,7 @@ credits:
   - Bomb the Bass (musique « Megablast », Rhythm King Records)
   - David Whittaker (adaptation de la musique sur ordinateur)
   - Nihon Falcom (« Holders of Power », Ys, musique de la cracktro)
-download: /releases/xenon-2/xenon-2-v1.0.zip
+download: /releases/xenon-2/xenon-2-v1.0.1.zip
 download-files:
   - label: xenon-2.fd (disquette, 640 Ko)
     url: /releases/xenon-2/xenon-2.fd
@@ -198,4 +198,5 @@ Ce portage est une réalisation de fan, non officielle, sans lien avec les ayant
 
 ## Versions
 
+- **1.0.1** (20 décembre 2026) : l'organe de la paroi droite, juste après la boutique de Colin au niveau 1, reste calé sur le décor.
 - **1.0** (18 décembre 2026) : première version complète, cinq niveaux, 1 ou 2 joueurs, musique YM2413 + SN76489 ou MT-32.
