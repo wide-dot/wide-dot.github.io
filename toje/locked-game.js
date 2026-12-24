@@ -15,7 +15,8 @@
 //   /toje/?media=https://exemple.org/jeux/mon-jeu.zip
 //
 // Une pièce jointe de forum (…/download/file.php?id=208) convient aussi : son vrai
-// nom, absent de l'adresse, est donné par le relais. L'archive (.zip, .7z) est
+// nom, absent de l'adresse, est donné par le relais ; de même une page de partage
+// grosfichiers.com. L'archive (.zip, .7z) est
 // ouverte dans la page ; ses disquettes, cartes et cartouches
 // prennent sa place dans la liste, dans l'ordre naturel de leurs noms (disk1,
 // disk2…). Le site qui l'héberge doit autoriser la lecture depuis une autre
@@ -51,6 +52,9 @@ export function directUrl(url) {
   return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}` : url;
 }
 
+/** Page de partage GrosFichiers : le relais en suit le lien de téléchargement. */
+const SHARE_PAGE = /^https?:\/\/(www\.)?grosfichiers\.com\/([a-z]{2}\/)?[A-Za-z0-9]+_[A-Za-z0-9]+\/?$/;
+
 /**
  * Le média d'une adresse, { url, name }, ou null si elle n'en désigne pas un.
  * `unnamed` : un téléchargement (file.php?id=208) dont l'adresse ne dit pas le
@@ -62,7 +66,8 @@ export function mediaAt(value, base = undefined) {
   if (!/^https?:$/.test(url.protocol)) return null;
   const name = fileName(url.href);
   if (kindOf(name)) return { url: directUrl(url.href), name };
-  return /\.php$/i.test(url.pathname) || url.search ? { url: url.href, name: name || url.host, unnamed: true } : null;
+  const unnamed = /\.php$/i.test(url.pathname) || url.search || SHARE_PAGE.test(url.href);
+  return unnamed ? { url: url.href, name: name || url.host, unnamed: true } : null;
 }
 
 /**
