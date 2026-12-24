@@ -14,6 +14,7 @@ articles:
   - { slug: scroll, fr: Scrolling Software en ASM 6809, en: Software scrolling in 6809 ASM }
   - { slug: mea8000, fr: Encodeur de parole MEA8000, en: MEA8000 speech encoder }
   - { slug: toje-web, fr: "TOJE Web, l'émulateur dans le navigateur", en: "TOJE Web, the emulator in your browser" }
+  - { slug: toje-extension, fr: "Jouer avec TOJE, l'extension Chrome et Firefox", en: "Play with TOJE, the Chrome and Firefox extension" }
 games:
   - { slug: r-type, fr: R-Type, en: R-Type }
   - { slug: battlesquadron, fr: Battlesquadron, en: Battlesquadron }

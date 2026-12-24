@@ -52,6 +52,6 @@ It all works **offline** too: once the page is loaded, a service worker keeps th
 
 ## Launch
 
-Every game page has a **Play in your browser** button. To start from scratch, open the emulator directly and drag a disk onto it.
+Every game page has a **Play in your browser** button. For a game found on another site, the [Play with TOJE](/en/toje-extension.html) extension launches it from a right-click on its link. To start from scratch, open the emulator directly and drag a disk onto it.
 
 <p><a href="/toje/" class="button primary">Launch TOJE Web</a></p>
