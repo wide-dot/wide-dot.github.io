@@ -21,7 +21,7 @@ import { createMousePointer } from './mouse-pointer.js';
 import { createPhoneKeyboard } from './phone-keyboard.js';
 import { saveScreenshot } from './screenshot.js';
 import { createScreenScaler } from './screen-scaler.js';
-import { createBindings } from './input-bindings.js';
+import { createBindings, keyboardPlays } from './input-bindings.js';
 import { connectedPads, padName, readPad } from './gamepads.js';
 import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
@@ -957,12 +957,16 @@ function start(toje, store) {
   // bindings-panel.js les fait régler. Ordre de lecture d'une touche du PC :
   // case du panneau en attente, touche du TO8 redirigée pour ce jeu, touche de
   // jeu (si « Clavier = manette »), enfin la touche TO8 à la même position.
-  let keyboardJoystick = true;
+  let keyboardJoystick;
   const keyJoy = { dirs: 0, a: false, b: false };
-  $('joy-mode').addEventListener('click', e => {
-    keyboardJoystick = !keyboardJoystick;
-    setPressed(e.currentTarget, keyboardJoystick);
+  function setKeyboardJoystick(on) {
+    keyboardJoystick = on;
+    setPressed($('joy-mode'), on);
     keyJoy.dirs = 0; keyJoy.a = false; keyJoy.b = false;
+  }
+  setKeyboardJoystick(keyboardPlays(location.search));
+  $('joy-mode').addEventListener('click', () => {
+    setKeyboardJoystick(!keyboardJoystick);
     canvas.focus();
   });
 

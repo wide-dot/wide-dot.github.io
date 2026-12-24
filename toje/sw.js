@@ -9,7 +9,7 @@
 // Filtré par Maven (src/main/webapp-filtered) pour porter le commit : pas de
 // gabarit JavaScript à dollar-accolade ici, il serait réécrit.
 
-const VERSION = 'da2f391';
+const VERSION = '9ea5cd0';
 const CACHE = 'toje';
 const MEDIA = /\.(fd|sap|sd|rom|(zip|7z)(\.\d{3})?)$/i;
 
