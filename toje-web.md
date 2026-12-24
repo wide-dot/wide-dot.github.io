@@ -52,6 +52,6 @@ Le tout fonctionne aussi **hors ligne** : une fois la page chargée, un service 
 
 ## Lancer
 
-Chaque page de jeu porte un bouton **Jouer dans le navigateur**. Pour partir de zéro, ouvrez directement l'émulateur et glissez-y une disquette.
+Chaque page de jeu porte un bouton **Jouer dans le navigateur**. Pour un jeu trouvé sur un autre site, l'extension [Jouer avec TOJE](/toje-extension.html) le lance d'un clic droit sur son lien. Pour partir de zéro, ouvrez directement l'émulateur et glissez-y une disquette.
 
 <p><a href="/toje/" class="button primary">Lancer TOJE Web</a></p>
