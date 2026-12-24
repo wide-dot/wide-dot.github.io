@@ -46,7 +46,14 @@ Elle disparaît à la fermeture de Firefox : il faut alors refaire ces étapes.
 
 ## L'essayer
 
-Faites un clic droit sur ce lien, puis choisissez « Jouer avec TOJE » : [la disquette de Rick Dangerous](/releases/rick-dangerous/rick-dangerous.fd).
+Faites un clic droit sur l'un de ces liens, puis choisissez « Jouer avec TOJE » :
+
+- **Ici** : [la disquette de Rick Dangerous](/releases/rick-dangerous/rick-dangerous.fd).
+- **[DCMOTO](https://dcmoto.pages-perso.free.fr/)** : [L'Aigle d'Or](https://dcmoto.pages-perso.free.fr/programmes/l-aigle-d-or/l-aigle-d-or_to8fd.zip). Prenez les archives dont le nom finit par `_to8fd.zip` (disquette) ou `_to8sd.zip` (carte SDDrive).
+- **[Forum System-cfg](https://forum.system-cfg.com/)** : [Elite](https://forum.system-cfg.com/download/file.php?id=50028), une pièce jointe en `.7z`. C'est une carte SDDrive : le jeu se choisit dans son menu, avec les flèches puis Entrée.
+- **[Forum Logicielsmoto](https://www.logicielsmoto.com/phpBB/)** : [pwm_5khz](https://www.logicielsmoto.com/phpBB/download/file.php?id=208), un morceau de musique en pièce jointe.
+
+Sur ces sites, le clic droit se fait directement sur le lien de téléchargement. Si vous enchaînez trop vite les fichiers de System-cfg, le forum les refuse un moment : attendez un peu avant de réessayer.
 
 ## Les liens reconnus
 
