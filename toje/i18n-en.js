@@ -260,5 +260,10 @@ export const EN = {
   "{name} : en-tête local introuvable": "{name}: local header not found",
   "{name} : taille décompressée inattendue": "{name}: unexpected uncompressed size",
   "{name} : méthode de compression {method} non prise en charge": "{name}: compression method {method} not supported",
-  "vide": "empty"
+  "vide": "empty",
+  "Chargement du média…": "Loading media…",
+  "Le TO8 attend la fin du chargement.": "The TO8 waits until it is loaded.",
+  "{n} Ko": "{n} KB",
+  "{n} Mo": "{n} MB",
+  "{title} : chargé, démarrage automatique…": "{title}: loaded, starting automatically…"
 };

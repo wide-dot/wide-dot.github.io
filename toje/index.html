@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="toje-web.css?v=9ea5cd0">
+  <link rel="stylesheet" href="toje-web.css?v=84329bf">
   <!--
     Langue (i18n.js) : une page anglaise reste masquée jusqu'à la traduction de
     son balisage, au tout début de toje-web.js, pour ne pas montrer le français
@@ -113,6 +113,16 @@
         <div id="crt" class="crt-overlay" hidden aria-hidden="true"></div>
         <div id="drop-hint" class="drop-hint" hidden>Déposer le média (.fd, .sd, .rom)</div>
         <button id="start" class="overlay-start" hidden>Toucher pour activer le son</button>
+        <!-- Média en cours de chargement, puis chargé (media-loading.js). Avant les
+             dialogues : ils passent par-dessus. -->
+        <div id="media-loading" class="media-loading" hidden role="status">
+          <p>Chargement du média…</p>
+          <b id="media-loading-title"></b>
+          <span class="media-loading-bar" aria-hidden="true"><i></i></span>
+          <small id="media-loading-size"></small>
+          <small>Le TO8 attend la fin du chargement.</small>
+        </div>
+        <div id="media-banner" class="media-banner" hidden role="status"></div>
         <!-- Média d'un autre site qui refuse la lecture depuis la page (pas de CORS) :
              le visiteur le télécharge lui-même, puis l'ouvre ici (locked-game.js). -->
         <div id="fetch-blocked" class="overlay-resume" hidden role="dialog" aria-label="Média à ouvrir à la main">
@@ -354,40 +364,41 @@
   <script type="importmap">
     {
       "imports": {
-        "./touch-pad.js": "./touch-pad.js?v=9ea5cd0",
-        "./to8-keyboard.js": "./to8-keyboard.js?v=9ea5cd0",
-        "./keyboard-zoom.js": "./keyboard-zoom.js?v=9ea5cd0",
-        "./menu.js": "./menu.js?v=9ea5cd0",
-        "./build-info.js": "./build-info.js?v=9ea5cd0",
-        "./library.js": "./library.js?v=9ea5cd0",
-        "./locked-game.js": "./locked-game.js?v=9ea5cd0",
-        "./zip-reader.js": "./zip-reader.js?v=9ea5cd0",
-        "./seven-zip.js": "./seven-zip.js?v=9ea5cd0",
-        "./split-archive.js": "./split-archive.js?v=9ea5cd0",
-        "./lzma.js": "./lzma.js?v=9ea5cd0",
-        "./crt-screen.js": "./crt-screen.js?v=9ea5cd0",
-        "./save-store.js": "./save-store.js?v=9ea5cd0",
-        "./game-saves.js": "./game-saves.js?v=9ea5cd0",
-        "./touch-keys.js": "./touch-keys.js?v=9ea5cd0",
-        "./titles.js": "./titles.js?v=9ea5cd0",
-        "./my-disks.js": "./my-disks.js?v=9ea5cd0",
-        "./recent-media.js": "./recent-media.js?v=9ea5cd0",
-        "./mouse-pointer.js": "./mouse-pointer.js?v=9ea5cd0",
-        "./phone-keyboard.js": "./phone-keyboard.js?v=9ea5cd0",
-        "./screenshot.js": "./screenshot.js?v=9ea5cd0",
-        "./mt32-extension.js": "./mt32-extension.js?v=9ea5cd0",
-        "./screen-scaler.js": "./screen-scaler.js?v=9ea5cd0",
-        "./pixel-shader.js": "./pixel-shader.js?v=9ea5cd0",
-        "./input-bindings.js": "./input-bindings.js?v=9ea5cd0",
-        "./gamepads.js": "./gamepads.js?v=9ea5cd0",
-        "./bindings-panel.js": "./bindings-panel.js?v=9ea5cd0",
-        "./volume-control.js": "./volume-control.js?v=9ea5cd0",
-        "./i18n.js": "./i18n.js?v=9ea5cd0",
-        "./i18n-en.js": "./i18n-en.js?v=9ea5cd0"
+        "./touch-pad.js": "./touch-pad.js?v=84329bf",
+        "./to8-keyboard.js": "./to8-keyboard.js?v=84329bf",
+        "./keyboard-zoom.js": "./keyboard-zoom.js?v=84329bf",
+        "./menu.js": "./menu.js?v=84329bf",
+        "./build-info.js": "./build-info.js?v=84329bf",
+        "./library.js": "./library.js?v=84329bf",
+        "./locked-game.js": "./locked-game.js?v=84329bf",
+        "./zip-reader.js": "./zip-reader.js?v=84329bf",
+        "./seven-zip.js": "./seven-zip.js?v=84329bf",
+        "./split-archive.js": "./split-archive.js?v=84329bf",
+        "./lzma.js": "./lzma.js?v=84329bf",
+        "./crt-screen.js": "./crt-screen.js?v=84329bf",
+        "./save-store.js": "./save-store.js?v=84329bf",
+        "./game-saves.js": "./game-saves.js?v=84329bf",
+        "./touch-keys.js": "./touch-keys.js?v=84329bf",
+        "./titles.js": "./titles.js?v=84329bf",
+        "./my-disks.js": "./my-disks.js?v=84329bf",
+        "./recent-media.js": "./recent-media.js?v=84329bf",
+        "./mouse-pointer.js": "./mouse-pointer.js?v=84329bf",
+        "./phone-keyboard.js": "./phone-keyboard.js?v=84329bf",
+        "./screenshot.js": "./screenshot.js?v=84329bf",
+        "./mt32-extension.js": "./mt32-extension.js?v=84329bf",
+        "./screen-scaler.js": "./screen-scaler.js?v=84329bf",
+        "./pixel-shader.js": "./pixel-shader.js?v=84329bf",
+        "./input-bindings.js": "./input-bindings.js?v=84329bf",
+        "./gamepads.js": "./gamepads.js?v=84329bf",
+        "./bindings-panel.js": "./bindings-panel.js?v=84329bf",
+        "./volume-control.js": "./volume-control.js?v=84329bf",
+        "./media-loading.js": "./media-loading.js?v=84329bf",
+        "./i18n.js": "./i18n.js?v=84329bf",
+        "./i18n-en.js": "./i18n-en.js?v=84329bf"
       }
     }
   </script>
-  <script src="classes.wasm-runtime.js?v=9ea5cd0"></script>
-  <script type="module" src="toje-web.js?v=9ea5cd0"></script>
+  <script src="classes.wasm-runtime.js?v=84329bf"></script>
+  <script type="module" src="toje-web.js?v=84329bf"></script>
 </body>
 </html>

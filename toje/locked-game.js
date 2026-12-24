@@ -165,11 +165,31 @@ function plausible(name, bytes) {
   return !/^\s*(<!doctype|<html|<\?xml|\{)/i.test(head);
 }
 
-async function fetchBytes(url) {
+/** Corps d'une réponse ; `onProgress(octets reçus)` au fil de l'arrivée. */
+async function bodyOf(response, onProgress) {
+  if (!onProgress || !response.body) return new Int8Array(await response.arrayBuffer());
+  const chunks = [];
+  let received = 0;
+  const reader = response.body.getReader();
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    chunks.push(part.value);
+    received += part.value.length;
+    onProgress(received);
+  }
+  const bytes = new Int8Array(received);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.length;
+  }
+  return bytes;
+}
+
+async function fetchBytes(url, onProgress) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const name = response.headers.get('X-Media-Name');   // notre relais (cloudflare-worker.js)
-  return { bytes: new Int8Array(await response.arrayBuffer()), name: name && decodeURIComponent(name) };
+  return { bytes: await bodyOf(response, onProgress), name: name && decodeURIComponent(name) };
 }
 
 /**
@@ -177,13 +197,13 @@ async function fetchBytes(url) {
  * page (rend aussi `via`, l'hôte du relais), sinon BlockedMedia. `name` est le
  * nom du fichier s'il a été donné par la réponse, sinon celui de l'adresse.
  */
-async function download(m, relays) {
+async function download(m, relays, onProgress) {
   const other = typeof location !== 'undefined' && new URL(m.url).origin !== location.origin;
   // Une pièce jointe de forum va droit au relais : lui seul en dit le nom, et un
   // essai direct, toujours refusé, compterait dans la limite de requêtes du forum.
   if (!(other && m.unnamed)) {
     try {
-      return { name: m.name, bytes: (await fetchBytes(m.url)).bytes, via: null };
+      return { name: m.name, bytes: (await fetchBytes(m.url, onProgress)).bytes, via: null };
     } catch (e) {
       // fetch ne distingue pas réseau coupé et refus CORS : le navigateur cache
       // la cause. Un statut HTTP, lui, est une vraie réponse du site.
@@ -194,7 +214,7 @@ async function download(m, relays) {
     const url = relay(m.url);
     const host = new URL(url).host;
     try {
-      const { bytes, name } = await fetchBytes(url);
+      const { bytes, name } = await fetchBytes(url, onProgress);
       if (plausible(m.name, bytes)) return { name: (m.unnamed && name) || m.name, bytes, via: host };
       const head = new TextDecoder().decode(new Uint8Array(bytes.buffer, bytes.byteOffset, Math.min(120, bytes.length)));
       console.warn(`relais ${host} : réponse qui n'est pas ${m.name} (${bytes.length} octets) : ${head}`);
@@ -266,12 +286,13 @@ function oneFormatPerGame(files) {
  * refuse de servir à la page (lien de release GitHub, site perso sans CORS) :
  * il rend { name, bytes } du fichier que le visiteur a téléchargé lui-même.
  * Avant cela, `relays` (relais CORS, cf. PUBLIC_RELAYS) sont essayés ;
- * `onRelay(media, hôte)` dit lequel a servi.
+ * `onRelay(media, hôte)` dit lequel a servi ;
+ * `onProgress(octets)` suit le fichier en cours de téléchargement.
  */
-export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, onRelay = null) {
+export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, onRelay = null, onProgress = null) {
   const one = async m => {
     try {
-      const file = await download(m, relays);
+      const file = await download(m, relays, onProgress);
       if (file.via && onRelay) onRelay(m, file.via);
       return file;
     } catch (e) {
