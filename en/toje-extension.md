@@ -52,6 +52,7 @@ Right-click one of these links, then choose "Play with TOJE":
 - **[DCMOTO](https://dcmoto.pages-perso.free.fr/)**: [L'Aigle d'Or](https://dcmoto.pages-perso.free.fr/programmes/l-aigle-d-or/l-aigle-d-or_to8fd.zip). Pick the archives whose name ends with `_to8fd.zip` (disk) or `_to8sd.zip` (SDDrive card).
 - **[System-cfg forum](https://forum.system-cfg.com/)**: [Elite](https://forum.system-cfg.com/download/file.php?id=50028), a `.7z` attachment. It is an SDDrive card: pick the game in its menu with the arrow keys, then Enter.
 - **[Logicielsmoto forum](https://www.logicielsmoto.com/phpBB/)**: [pwm_5khz](https://www.logicielsmoto.com/phpBB/download/file.php?id=208), a piece of music as an attachment.
+- **[GitHub](https://github.com/OlivierP-To8/NyanCat)**: [NyanCat](https://github.com/OlivierP-To8/NyanCat/releases/download/v1.1/NyanCatTO8.zip), a release archive.
 
 On these sites, right-click the download link itself. If you open System-cfg files too quickly one after another, the forum refuses them for a while: wait a little before trying again.
 
