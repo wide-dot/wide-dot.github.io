@@ -56,6 +56,11 @@ button, label { touch-action: manipulation; }
 .logo { font-size: 20px; letter-spacing: .12em; }
 .logo b { color: var(--green); }
 .sub { color: var(--ink-dim); }
+/* Le lien sous le sous-titre : l'en-tête n'a plus de largeur à donner. */
+.site { display: flex; flex-direction: column; align-items: flex-start; }
+.site-link { color: var(--green); white-space: nowrap; text-underline-offset: 2px; }
+.site-link:hover { color: var(--ink); }
+.site-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
 .build { color: var(--ink-dim); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
 .status { margin-left: auto; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 
@@ -608,6 +613,7 @@ button, label { touch-action: manipulation; }
   body { padding: 0; }
   .chassis { border-radius: 0; padding: 10px 16px 14px; min-height: 100vh; }
   .brand .sub { display: none; }
+  .site { display: contents; }
   .brand { flex-wrap: wrap; row-gap: 2px; }
   .build { order: 3; flex-basis: 100%; font-size: 12px; }   /* sous le logo : la ligne serait trop longue */
   .keycap { padding: 6px 10px; }
@@ -675,6 +681,8 @@ button, label { touch-action: manipulation; }
   .brand .ff-btn, .brand .mode-btn { width: 28px; padding: 0; }
   .brand .mode-label { display: none; }
   .brand .sub { display: none; }
+  .site { display: contents; }
+  .site-link { font-size: 12px; pointer-events: auto; }
   .brand .status { margin-left: 0; font-size: 12px; }
   .build { font-size: 11px; }
   /* Colonnes réservées au stick et aux boutons de part et d'autre de l'écran. */
@@ -761,7 +769,7 @@ button, label { touch-action: manipulation; }
     pointer-events: auto;
   }
   /* Une seule ligne : boutons rapides et voyants ; le logo est déjà à l'écran du TO8. */
-  body.kb .brand .build, body.kb .brand .status, body.kb .brand .logo { display: none; }
+  body.kb .brand .build, body.kb .brand .status, body.kb .brand .logo, body.kb .site-link { display: none; }
   body.kb .brand .drive { font-size: 0; gap: 0; }   /* voyants seuls ; libellé en infobulle */
   body.kb .keyboard { grid-column: 2; grid-row: 2; align-self: center; margin: 4px 0 0; }
   body.kb .kb-inner { flex-wrap: wrap; width: calc(100% * var(--kb-zoom)); min-width: 0; }
@@ -1063,6 +1071,8 @@ body.two .one-player svg { width: 20px; height: 20px; }
   /* Lights only, their names in the tooltip: the row of buttons stays on one line. */
   .brand .drive { order: 4; margin: 8px 0 0 4px; font-size: 0; gap: 0; }
 }
+/* Petit téléphone : la ligne du logo est pleine, celle des boutons déborde déjà. */
+@media (pointer: coarse) and (max-width: 400px) { .site-link { order: 4; margin: 8px 0 0 4px; } }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
   .brand #phone-kb .mode-label { font-size: 14px; }
   .brand .port-switch { width: 52px; }
@@ -1080,6 +1090,7 @@ body.two .one-player svg { width: 20px; height: 20px; }
   body:not(.kb) .brand::before { content: ''; flex-basis: 100%; order: 1; }
   body:not(.kb) .brand .logo b, body:not(.kb) .brand .sub { order: 2; }
   body:not(.kb) .brand > :not(.logo):not(.sub) { order: 3; }
-  body:not(.kb) .brand .status, body:not(.kb) .brand .drive { flex-basis: 100%; }
+  body:not(.kb) .site-link { order: 3; }
+  body:not(.kb) .site-link, body:not(.kb) .brand .status, body:not(.kb) .brand .drive { flex-basis: 100%; }
   .brand .sub.game-name { margin-left: 6px; font-size: 12px; flex: 1; }
 }
