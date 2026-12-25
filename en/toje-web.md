@@ -21,15 +21,30 @@ It is a **Thomson TO8** emulator written in Java 21. We built it to have a cross
 
 The project follows a strict hexagonal architecture: the **domain** depends on no infrastructure library. It holds the complete emulation of the MC6809 CPU, the memory and its banking, the video gate array, the sound, the I/O and the media. Around it, adapters provide rendering, audio, joysticks and debugging: libGDX and Swing for the desktop, an HTML page for the web.
 
+<figure class="toje-figure toje-schema">
+	<a href="/images/toje/architecture-toje-en.svg" title="Open the full-size diagram"><img loading="lazy" decoding="async" src="/images/toje/architecture-toje-en.svg" width="1320" height="850" alt="TOJE hexagonal architecture: the domain in the centre, the libGDX and Swing adapters, the composition root, and the MCP and web front ends" /></a>
+	<figcaption>The TOJE hexagon: all dependencies point towards the domain, and the animated dots follow the picture, the sound and the input. <a href="/images/toje/architecture-toje-en.svg">Open full size</a></figcaption>
+</figure>
+
 The core is also the team's development tool: the desktop version, not released for now, exposes an MCP server with 88 tools (breakpoints qualified by memory page, cycle-accurate profiler, hardware trace, rewind, lossless captures) through which an agent drives the machine.
+
+<figure class="toje-figure toje-schema">
+	<a href="/images/toje/architecture-toje-mcp-en.svg" title="Open the full-size diagram"><img loading="lazy" decoding="async" src="/images/toje/architecture-toje-mcp-en.svg" width="1320" height="620" alt="TOJE MCP: a request followed from end to end, from the agent to the emulated machine" /></a>
+	<figcaption>A request followed from end to end, from the agent to the TO8 machine, then the response. <a href="/images/toje/architecture-toje-mcp-en.svg">Open full size</a></figcaption>
+</figure>
 
 ## From Java to WebAssembly
 
 So that retrogamers and retrocoders can easily try our productions, we made a simplified, public edition of it that runs in the browser.
 
-The web version rewrites nothing: it compiles the Java code of the **domain, unchanged**, with TeaVM to **WebAssembly GC**. The resulting module weighs about 1.4 MB, TO8 ROMs included, and is wrapped in an HTML page that handles the canvas, sound, joysticks, files and browser storage.
+The web version rewrites nothing: it compiles the Java code of the **domain, unchanged**, with TeaVM to **WebAssembly GC**. The resulting module weighs about 1.6 MB, TO8 ROMs included, and is wrapped in an HTML page that handles the canvas, sound, joysticks, files and browser storage.
 
 The interface between the two is minimal. The page asks for a frame, the module returns an image and 882 audio samples, enough to keep up with the TO8's 50 Hz. Everything happens **on the visitor's side**: no server emulates anything, media are downloaded from the site (or opened from disk) and saved games stay in the browser.
+
+<figure class="toje-figure toje-schema">
+	<a href="/images/toje/architecture-toje-web-en.svg" title="Open the full-size diagram"><img loading="lazy" decoding="async" src="/images/toje/architecture-toje-web-en.svg" width="1320" height="840" alt="TOJE Web: build by TeaVM, then execution in the browser tab" /></a>
+	<figcaption>TOJE Web: at the top, how the module is built; at the bottom, what runs in the tab. <a href="/images/toje/architecture-toje-web-en.svg">Open full size</a></figcaption>
+</figure>
 
 This requires a recent browser with Wasm GC: **Chrome 119+, Firefox 120+, Safari 18.2+**.
 

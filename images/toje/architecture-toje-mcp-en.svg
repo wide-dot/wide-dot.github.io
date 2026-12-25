@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 620" width="1320" height="620" role="img" aria-labelledby="titre desc">
+  <title id="titre">TOJE MCP — the emulator driven by an agent</title>
+  <desc id="desc">An AI agent sends a request to the TOJE MCP server. The server picks the tool and runs the emulated TO8 machine, the same one as in the desktop version; the response goes back to the agent. The animation follows one request from end to end.</desc>
+  <defs>
+    <style>
+      .bg { fill: #CFC9B2; }
+      .cap { fill: #ECE8D6; stroke: #A6A088; stroke-width: 1.5; }
+      .tile { fill: #F2EFE2; stroke: #A6A088; stroke-width: 1; }
+      .t { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; fill: #2E2A20; }
+      .h1 { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #6A6350; }
+      .mod { font-size: 18px; font-weight: 700; }
+      .fam { font-size: 15px; font-weight: 700; }
+      .d { font-size: 13px; fill: #6A6350; }
+      .dep { fill: none; stroke: #6A6350; stroke-width: 1.8; }
+      .flux { fill: none; stroke: #6A6350; stroke-width: 1.8; stroke-dasharray: 6 6; animation: coule 1.2s linear infinite; }
+      .crt { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #00FF00; font-weight: 700; }
+      .crt-d { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; font-size: 13px; fill: #00C800; }
+      .chip { fill: #0E1410; stroke: #0A7A0A; stroke-width: 1; }
+      .req { fill: #1565C0; }
+      .rep { fill: #2E7D32; }
+      .halo { fill: none; stroke: #B00020; stroke-width: 3; }
+      @keyframes coule { to { stroke-dashoffset: -24; } }
+      @media (prefers-reduced-motion: reduce) { .flux { animation: none; } }
+    </style>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6A6350"/>
+    </marker>
+    <filter id="ombre" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#3A3424" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1320" height="620"/>
+  <text class="t h1" x="40" y="48">TOJE MCP — the emulator driven by an agent</text>
+  <text class="t sub" x="40" y="76">The same emulated TO8, without a window: the agent asks, the machine runs, the agent reads the result</text>
+  <g class="t d">
+    <circle class="req" cx="952" cy="40" r="6"/><text x="965" y="45">request</text>
+    <circle class="rep" cx="1050" cy="40" r="6"/><text x="1063" y="45">response</text>
+    <rect x="1146" y="34" width="16" height="12" rx="2" class="halo"/><text x="1171" y="45">current step</text>
+  </g>
+
+  <g filter="url(#ombre)"><rect class="cap" x="30" y="115" width="250" height="325" rx="8"/></g>
+  <text class="t mod" x="50" y="150">AI agent</text>
+  <text class="t d" x="50" y="176">develops and debugs</text>
+  <text class="t d" x="50" y="195">a game in 6809 assembly</text>
+  <rect x="50" y="250" width="210" height="80" rx="6" style="fill:#08080C" stroke="#A6A088" stroke-width="2"/>
+  <text class="crt-d" x="64" y="284">“run 50 frames,</text>
+  <text class="crt-d" x="64" y="305">then show the screen”</text>
+  <rect class="halo" x="30" y="115" width="250" height="325" rx="8" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.90"/>
+  </rect>
+  <g filter="url(#ombre)"><rect class="cap" x="410" y="115" width="480" height="325" rx="8"/></g>
+  <text class="t mod" x="430" y="150">TOJE MCP server</text>
+  <text class="t d" x="430" y="174">tools in eight families, one request at a time</text>
+  <rect class="tile" x="430" y="192" width="216" height="51" rx="5"/>
+  <text class="t fam" x="442" y="213">Inspection</text>
+  <text class="t d" x="442" y="232">registers, memory, pages</text>
+  <rect class="tile" x="654" y="192" width="216" height="51" rx="5"/>
+  <text class="t fam" x="666" y="213">Execution</text>
+  <text class="t d" x="666" y="232">step by step, by frames</text>
+  <rect class="halo" x="654" y="192" width="216" height="51" rx="5" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.18;0.26"/>
+  </rect>
+  <rect class="tile" x="430" y="251" width="216" height="51" rx="5"/>
+  <text class="t fam" x="442" y="272">Debugging</text>
+  <text class="t d" x="442" y="291">breakpoints, rewind</text>
+  <rect class="tile" x="654" y="251" width="216" height="51" rx="5"/>
+  <text class="t fam" x="666" y="272">Input</text>
+  <text class="t d" x="666" y="291">keyboard, joysticks, mouse</text>
+  <rect class="tile" x="430" y="310" width="216" height="51" rx="5"/>
+  <text class="t fam" x="442" y="331">Media</text>
+  <text class="t d" x="442" y="350">floppy disks, cartridges</text>
+  <rect class="tile" x="654" y="310" width="216" height="51" rx="5"/>
+  <text class="t fam" x="666" y="331">Capture</text>
+  <text class="t d" x="666" y="350">pictures and films</text>
+  <rect class="tile" x="430" y="369" width="216" height="51" rx="5"/>
+  <text class="t fam" x="442" y="390">Profiling</text>
+  <text class="t d" x="442" y="409">hot spots, cycle-accurate</text>
+  <rect class="tile" x="654" y="369" width="216" height="51" rx="5"/>
+  <text class="t fam" x="666" y="390">Diagnostics</text>
+  <text class="t d" x="666" y="409">hardware trace</text>
+  <rect class="halo" x="410" y="115" width="480" height="325" rx="8" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.12;0.26;0.69;0.76"/>
+  </rect>
+  <g filter="url(#ombre)"><rect x="1020" y="115" width="270" height="325" rx="8" style="fill:#08080C" stroke="#A6A088" stroke-width="3"/></g>
+  <text class="crt" x="1155" y="152" text-anchor="middle" font-size="19">TO8 machine</text>
+  <text class="crt-d" x="1155" y="178" text-anchor="middle">same Java domain as the desktop</text>
+  <rect class="chip" x="1038" y="205" width="113" height="50" rx="4"/>
+  <text class="crt" x="1094.5" y="235" text-anchor="middle" font-size="14">6809</text>
+  <rect class="chip" x="1159" y="205" width="113" height="50" rx="4"/>
+  <text class="crt" x="1215.5" y="235" text-anchor="middle" font-size="14">video</text>
+  <rect class="chip" x="1038" y="267" width="113" height="50" rx="4"/>
+  <text class="crt" x="1094.5" y="297" text-anchor="middle" font-size="14">memory</text>
+  <rect class="chip" x="1159" y="267" width="113" height="50" rx="4"/>
+  <text class="crt" x="1215.5" y="297" text-anchor="middle" font-size="14">floppy</text>
+  <text class="crt-d" x="1038" y="376">50 frames emulated</text>
+  <rect x="1038" y="388" width="234" height="10" rx="2" fill="#0E1410" stroke="#0A7A0A"/>
+  <rect x="1038" y="388" width="0" height="10" rx="2" fill="#00FF00">
+    <animate attributeName="width" dur="9s" repeatCount="indefinite" values="0;0;234;234;0;0" keyTimes="0;0.32;0.62;0.94;0.95;1"/>
+  </rect>
+  <rect class="halo" x="1020" y="115" width="270" height="325" rx="8" opacity="0">
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.32;0.62"/>
+  </rect>
+  <path class="dep" d="M280,235 L405,235" marker-end="url(#fleche)"/>
+  <path class="dep" d="M410,305 L285,305" marker-end="url(#fleche)"/>
+  <path class="dep" d="M890,235 L1015,235" marker-end="url(#fleche)"/>
+  <path class="dep" d="M1020,305 L895,305" marker-end="url(#fleche)"/>
+  <text class="t d" x="345" y="224" text-anchor="middle">request</text>
+  <text class="t d" x="345" y="294" text-anchor="middle">response</text>
+  <text class="t d" x="955" y="224" text-anchor="middle">request</text>
+  <text class="t d" x="955" y="294" text-anchor="middle">response</text>
+  <path class="flux" d="M650,442 L650,500" marker-end="url(#fleche)"/>
+  <text class="t fam" x="668" y="478">What the agent gets back</text>
+  <g filter="url(#ombre)"><rect class="cap" x="30" y="505" width="300" height="80" rx="8"/></g>
+  <text class="t fam" x="46" y="538">Text</text>
+  <text class="t d" x="46" y="562">registers, memory, trace, hot spots</text>
+  <g filter="url(#ombre)"><rect class="cap" x="350" y="505" width="300" height="80" rx="8"/></g>
+  <text class="t fam" x="366" y="538">Pictures</text>
+  <text class="t d" x="366" y="562">PNG screenshot, GIF animation</text>
+  <g filter="url(#ombre)"><rect class="cap" x="670" y="505" width="300" height="80" rx="8"/></g>
+  <text class="t fam" x="686" y="538">Lossless film</text>
+  <text class="t d" x="686" y="562">AVI, picture and sound</text>
+  <g filter="url(#ombre)"><rect class="cap" x="990" y="505" width="300" height="80" rx="8"/></g>
+  <text class="t fam" x="1006" y="538">Film to share</text>
+  <text class="t d" x="1006" y="562">compressed MP4</text>
+  <circle class="req" r="7" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.12;1" path="M280,235 L410,235"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.12"/>
+  </circle>
+  <circle class="req" r="7" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.26;0.32;1" path="M890,235 L1020,235"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.26;0.32"/>
+  </circle>
+  <circle class="rep" r="7" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.62;0.69;1" path="M1020,305 L890,305"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.62;0.69"/>
+  </circle>
+  <circle class="rep" r="7" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.76;0.90;1" path="M410,305 L280,305"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.76;0.90"/>
+  </circle>
+</svg>

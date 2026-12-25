@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 840" width="1320" height="840" role="img" aria-labelledby="titre desc">
+  <title id="titre">TOJE WEB — le même domaine, dans le navigateur</title>
+  <desc id="desc">En haut, la construction : toje-domain, inchangé, et toje-web sont compilés par TeaVM en WebAssembly GC, puis déposés sur un hébergement statique. En bas, l'exécution dans l'onglet : toje-web.js appelle runFrame cinquante fois par seconde, lit pixels et audio, et transmet clavier, manettes, tactile et souris au wasm ; IndexedDB garde parties et disquettes.</desc>
+  <defs>
+    <style>
+      .bg { fill: #CFC9B2; }
+      .cap { fill: #ECE8D6; stroke: #A6A088; stroke-width: 1.5; }
+      .nav { fill: #C7C1A9; stroke: #6A6350; stroke-width: 1.5; }
+      .t { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; fill: #2E2A20; }
+      .h1 { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 13.5px; fill: #6A6350; }
+      .sec { font-size: 14px; font-weight: 700; fill: #6B4A00; }
+      .mod { font-size: 15px; font-weight: 700; }
+      .fam { font-size: 12.5px; font-weight: 700; }
+      .d { font-size: 11px; fill: #6A6350; }
+      .code { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #2E2A20; }
+      .api { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #14456B; font-weight: 700; }
+      .dep { fill: none; stroke: #6A6350; stroke-width: 1.6; }
+      .flux { fill: none; stroke: #6A6350; stroke-width: 1.6; stroke-dasharray: 6 6; animation: coule 1.2s linear infinite; }
+      .crt { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #00C800; }
+      .crt-d { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; font-size: 10.5px; fill: #00C800; }
+      .video { fill: #2E7D32; }
+      .son { fill: #C77700; }
+      .entree { fill: #1565C0; }
+      .octet { fill: #6A1B9A; }
+      .tick { fill: #B00020; }
+      @keyframes coule { to { stroke-dashoffset: -24; } }
+      @media (prefers-reduced-motion: reduce) { .flux { animation: none; } }
+    </style>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6A6350"/>
+    </marker>
+    <filter id="ombre" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#3A3424" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1320" height="840"/>
+
+  <text class="t h1" x="40" y="48">TOJE WEB — le même domaine, dans le navigateur</text>
+  <text class="t sub" x="40" y="74">Module toje-web · WebAssembly GC par TeaVM 0.16 · une page statique, aucun serveur d'émulation</text>
+  <g class="t d">
+    <circle class="video" cx="908" cy="36" r="5"/><text x="919" y="40">image</text>
+    <circle class="son" cx="974" cy="36" r="5"/><text x="985" y="40">son</text>
+    <circle class="entree" cx="1028" cy="36" r="5"/><text x="1039" y="40">entrées</text>
+    <circle class="octet" cx="1104" cy="36" r="5"/><text x="1115" y="40">octets (médias, parties)</text>
+    <circle class="tick" cx="908" cy="58" r="5"/><text x="919" y="62">cadence : une trame émulée par appel de runFrame()</text>
+  </g>
+
+  <!-- ① Construction -->
+  <text class="t sec" x="40" y="112">① Construction — mvn -Pweb -pl toje-web -am package</text>
+
+  <g filter="url(#ombre)"><rect x="40" y="125" width="220" height="120" rx="8" style="fill:#08080C" stroke="#A6A088" stroke-width="3"/></g>
+  <text class="crt" x="56" y="153" font-size="15" font-weight="700" style="fill:#00FF00">toje-domain</text>
+  <text class="crt-d" x="56" y="175">CPU, mémoire, vidéo, audio,</text>
+  <text class="crt-d" x="56" y="190">disquettes, clavier</text>
+  <text class="crt-d" x="56" y="222" style="fill:#00FF00">inchangé : pas une ligne adaptée</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="295" y="125" width="220" height="120" rx="8"/></g>
+  <text class="t mod" x="311" y="151">toje-web</text>
+  <text class="code" x="311" y="174">WebMain  @JSExport</text>
+  <text class="code" x="311" y="191">WebEmulator · DcBlocker</text>
+  <text class="code" x="311" y="208">MenuAutoBoot · WebKeyboard</text>
+  <text class="t d" x="311" y="230">la façade que la page appelle</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="550" y="125" width="220" height="120" rx="8"/></g>
+  <text class="t mod" x="566" y="151">TeaVM 0.16</text>
+  <text class="t d" x="566" y="170">bytecode Java → Wasm GC</text>
+  <text class="code" x="566" y="192">SubstitutionPolicy</text>
+  <text class="t d" x="566" y="206">Semaphore → TSemaphore…</text>
+  <text class="code" x="566" y="224">ResourcesPolicy</text>
+  <text class="t d" x="566" y="238">ROMs embarquées dans le wasm</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="805" y="125" width="220" height="120" rx="8"/></g>
+  <text class="t mod" x="821" y="151">target/web/</text>
+  <text class="code" x="821" y="174">toje.wasm</text><text class="t d" x="890" y="174">≈ 1,6 Mo</text>
+  <text class="code" x="821" y="191">index.html · toje-web.js</text>
+  <text class="code" x="821" y="208">sw.js · build-info.js</text>
+  <text class="t d" x="821" y="230">autonome : à copier tel quel</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="1060" y="125" width="220" height="120" rx="8"/></g>
+  <text class="t mod" x="1076" y="151">Hébergement statique</text>
+  <text class="t d" x="1076" y="172">GitHub Pages, ou tout autre</text>
+  <text class="t d" x="1076" y="196">chaque fichier chargé avec</text>
+  <text class="code" x="1076" y="212">?v=&lt;commit&gt;</text>
+  <text class="t d" x="1076" y="230">jamais deux générations mêlées</text>
+
+  <g>
+    <path class="flux" d="M260,185 L290,185" marker-end="url(#fleche)"/>
+    <path class="flux" d="M515,185 L545,185" marker-end="url(#fleche)"/>
+    <path class="flux" d="M770,185 L800,185" marker-end="url(#fleche)"/>
+    <path class="flux" d="M1025,185 L1055,185" marker-end="url(#fleche)"/>
+    <circle class="octet" r="5"><animateMotion dur="1.5s" repeatCount="indefinite" path="M260,185 L295,185"/></circle>
+    <circle class="octet" r="5"><animateMotion dur="1.5s" begin="-0.4s" repeatCount="indefinite" path="M515,185 L550,185"/></circle>
+    <circle class="octet" r="5"><animateMotion dur="1.5s" begin="-0.8s" repeatCount="indefinite" path="M770,185 L805,185"/></circle>
+    <circle class="octet" r="5"><animateMotion dur="1.5s" begin="-1.2s" repeatCount="indefinite" path="M1025,185 L1060,185"/></circle>
+  </g>
+
+  <!-- Preuve -->
+  <rect x="150" y="260" width="860" height="28" rx="14" fill="#1B5E20"/>
+  <text class="t" x="580" y="279" text-anchor="middle" font-size="12" style="fill:#ECE8D6">Preuve : WasmMatchesJvmTest — le wasm rend la même image que la JVM, au bit près (900 trames, 4 disquettes)</text>
+
+  <!-- fetch : de l'hébergement vers l'onglet -->
+  <path class="flux" d="M1170,245 L1170,333" marker-end="url(#fleche)"/>
+  <text class="code" x="1182" y="296">fetch</text>
+  <circle class="octet" r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="M1170,245 L1170,338"/></circle>
+
+  <!-- ② Exécution -->
+  <text class="t sec" x="40" y="322">② Exécution — tout tourne dans l'onglet</text>
+
+  <rect class="nav" x="40" y="338" width="1240" height="482" rx="10"/>
+  <path d="M40,366 L1280,366" stroke="#6A6350" stroke-width="1.5"/>
+  <circle cx="60" cy="352" r="5" fill="#B00020"/><circle cx="78" cy="352" r="5" fill="#C77700"/><circle cx="96" cy="352" r="5" fill="#2E7D32"/>
+  <rect x="120" y="343" width="560" height="18" rx="9" fill="#F2EFE2" stroke="#A6A088"/>
+  <text class="code" x="134" y="356" style="font-weight:400">https://…/toje/?media=/jeux/rick-dangerous.fd&amp;titre=Rick+Dangerous</text>
+  <text class="t d" x="1264" y="356" text-anchor="end">Chrome 119+ · Firefox 120+ · Safari 18.2+</text>
+
+  <!-- Entrées -->
+  <g filter="url(#ombre)"><rect class="cap" x="60" y="382" width="310" height="52" rx="8"/></g>
+  <text class="t fam" x="76" y="403">Clavier</text>
+  <text class="api" x="76" y="422">KeyboardEvent.code → key()</text>
+  <text class="t d" x="354" y="403" text-anchor="end">positionnel AZERTY</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="60" y="444" width="310" height="52" rx="8"/></g>
+  <text class="t fam" x="76" y="465">Manettes</text>
+  <text class="api" x="76" y="484">Gamepad API → joystick()</text>
+  <text class="t d" x="354" y="465" text-anchor="end">2 joueurs</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="60" y="506" width="310" height="52" rx="8"/></g>
+  <text class="t fam" x="76" y="527">Tactile</text>
+  <text class="api" x="76" y="546">stick · clavier TO8 en SVG → pressKey()</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="60" y="568" width="310" height="52" rx="8"/></g>
+  <text class="t fam" x="76" y="589">Souris · doigt</text>
+  <text class="api" x="76" y="608">pointer(x, y, boutons)</text>
+  <text class="t d" x="354" y="589" text-anchor="end">souris Thomson</text>
+
+  <g>
+    <path class="dep" d="M370,408 L476,498" marker-end="url(#fleche)"/>
+    <path class="dep" d="M370,470 L476,528" marker-end="url(#fleche)"/>
+    <path class="dep" d="M370,532 L476,558" marker-end="url(#fleche)"/>
+    <path class="dep" d="M370,594 L476,590" marker-end="url(#fleche)"/>
+    <circle class="entree" r="4"><animateMotion dur="2.1s" repeatCount="indefinite" path="M370,408 L480,501"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="2.7s" begin="-1s" repeatCount="indefinite" path="M370,470 L480,530"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="3.3s" begin="-0.5s" repeatCount="indefinite" path="M370,532 L480,559"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M370,594 L480,590"/></circle>
+  </g>
+
+  <!-- La boucle JavaScript -->
+  <g filter="url(#ombre)"><rect class="cap" x="480" y="382" width="360" height="52" rx="8"/></g>
+  <text class="t mod" x="496" y="404">toje-web.js</text>
+  <text class="api" x="496" y="423">requestAnimationFrame → runFrame()</text>
+  <text class="t d" x="792" y="404" text-anchor="end">50 trames / s</text>
+  <g transform="translate(814,408)">
+    <g>
+      <path d="M0,-11 A11,11 0 1 1 -9.5,-5.5" fill="none" stroke="#B00020" stroke-width="2.5"/>
+      <path d="M-14,-9 L-9.5,-5.5 L-5,-10 z" fill="#B00020"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.2s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <path class="dep" d="M660,434 L660,457" marker-end="url(#fleche)"/>
+  <circle class="tick" r="4"><animateMotion dur=".6s" repeatCount="indefinite" path="M660,434 L660,461"/></circle>
+
+  <!-- Le wasm -->
+  <g filter="url(#ombre)"><rect x="480" y="462" width="360" height="198" rx="8" style="fill:#08080C" stroke="#A6A088" stroke-width="3"/></g>
+  <rect x="482" y="464" width="356" height="3" fill="#00FF00" opacity=".13">
+    <animate attributeName="y" values="464;655" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <text class="crt" x="660" y="492" text-anchor="middle" font-size="18" font-weight="700" style="fill:#00FF00">toje.wasm</text>
+  <text class="crt" x="660" y="512" text-anchor="middle" font-size="10.5">WebMain → WebEmulator → AccurateTo8Machine</text>
+  <text class="crt-d" x="660" y="530" text-anchor="middle">un seul thread · ROMs incluses · le domaine du pilote desktop</text>
+  <path d="M500,542 L820,542" stroke="#0A7A0A" stroke-dasharray="4 4"/>
+  <g class="crt" font-size="11" font-weight="700" style="fill:#00FF00">
+    <text x="506" y="565">runFrame()</text><text x="666" y="565">pixels()</text>
+    <text x="506" y="587">audio()</text><text x="666" y="587">key() · pressKey()</text>
+    <text x="506" y="609">joystick()</text><text x="666" y="609">pointer()</text>
+    <text x="506" y="631">insertDisk()</text><text x="666" y="631">saveState()</text>
+  </g>
+  <text class="crt-d" x="660" y="650" text-anchor="middle">une quarantaine de fonctions @JSExport</text>
+
+  <!-- Sorties -->
+  <g filter="url(#ombre)"><rect class="cap" x="950" y="382" width="310" height="92" rx="8"/></g>
+  <text class="t fam" x="966" y="404">Écran</text>
+  <text class="api" x="1244" y="404" text-anchor="end">pixels()</text>
+  <text class="t d" x="966" y="426">WebGL · pixel-shader.js : lissage par couverture</text>
+  <text class="t d" x="966" y="443">canvas 704×464 · pixel 59:64 → rapport 1,3987</text>
+  <text class="t d" x="966" y="460">options : écran cathodique, pixels nets</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="950" y="488" width="310" height="92" rx="8"/></g>
+  <text class="t fam" x="966" y="510">Son</text>
+  <text class="api" x="1244" y="510" text-anchor="end">audio()</text>
+  <text class="t d" x="966" y="532">882 échantillons par trame, puces comprises</text>
+  <text class="t d" x="966" y="549">DcBlocker : silence centré sur zéro</text>
+  <text class="t d" x="966" y="566">AudioContext 44,1 kHz</text>
+  <g transform="translate(1196,548)" style="fill:#C77700">
+    <rect x="0" y="-6" width="5" height="12"><animate attributeName="height" values="12;26;8;20;12" dur=".9s" repeatCount="indefinite"/><animate attributeName="y" values="-6;-13;-4;-10;-6" dur=".9s" repeatCount="indefinite"/></rect>
+    <rect x="9" y="-11" width="5" height="22"><animate attributeName="height" values="22;8;28;12;22" dur=".9s" repeatCount="indefinite"/><animate attributeName="y" values="-11;-4;-14;-6;-11" dur=".9s" repeatCount="indefinite"/></rect>
+    <rect x="18" y="-4" width="5" height="8"><animate attributeName="height" values="8;24;14;28;8" dur=".9s" repeatCount="indefinite"/><animate attributeName="y" values="-4;-12;-7;-14;-4" dur=".9s" repeatCount="indefinite"/></rect>
+    <rect x="27" y="-9" width="5" height="18"><animate attributeName="height" values="18;10;24;6;18" dur=".9s" repeatCount="indefinite"/><animate attributeName="y" values="-9;-5;-12;-3;-9" dur=".9s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <g filter="url(#ombre)"><rect class="cap" x="950" y="594" width="310" height="52" rx="8"/></g>
+  <text class="t fam" x="966" y="615">Voyants</text>
+  <text class="api" x="966" y="634">diskActivity() · capsLock()</text>
+  <circle cx="1236" cy="620" r="6" fill="#2E7D32"><animate attributeName="fill" values="#2E7D32;#2E7D32;#ECE8D6;#B00020;#ECE8D6" dur="2.4s" calcMode="discrete" repeatCount="indefinite"/></circle>
+
+  <g>
+    <path class="dep" d="M840,500 L946,430" marker-end="url(#fleche)"/>
+    <path class="dep" d="M840,548 L946,536" marker-end="url(#fleche)"/>
+    <path class="dep" d="M840,600 L946,618" marker-end="url(#fleche)"/>
+    <circle class="video" r="5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M840,500 L950,427"/></circle>
+    <circle class="video" r="5"><animateMotion dur="1.4s" begin="-0.7s" repeatCount="indefinite" path="M840,500 L950,427"/></circle>
+    <circle class="son" r="5"><animateMotion dur="1.2s" repeatCount="indefinite" path="M840,548 L950,536"/></circle>
+    <circle class="son" r="5"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite" path="M840,548 L950,536"/></circle>
+    <circle class="video" r="3.5"><animateMotion dur="2.8s" begin="-1s" repeatCount="indefinite" path="M840,600 L950,619"/></circle>
+  </g>
+
+  <!-- Médias et persistance -->
+  <g filter="url(#ombre)"><rect class="cap" x="60" y="700" width="390" height="100" rx="8"/></g>
+  <text class="t fam" x="76" y="722">Médias</text>
+  <text class="t d" x="76" y="742">fichier ouvert ou glissé · médias récents · disquettes à moi</text>
+  <text class="t d" x="76" y="759">?media=… : page verrouillée sur un jeu, lancé sans geste</text>
+  <text class="api" x="76" y="782">insertDisk · insertCartridge · insertSdCard</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="465" y="700" width="390" height="100" rx="8"/></g>
+  <text class="t fam" x="481" y="722">IndexedDB</text>
+  <text class="t d" x="481" y="742">parties : saveState() / loadState(), gzip, reprise au retour</text>
+  <text class="t d" x="481" y="759">mes disquettes : diskBytes() dès que le TO8 a écrit</text>
+  <text class="t d" x="481" y="782">l'original reste protégé, la copie de travail s'écrit</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="870" y="700" width="390" height="100" rx="8"/></g>
+  <text class="t fam" x="886" y="722">Service worker</text>
+  <text class="code" x="1244" y="722" text-anchor="end">sw.js</text>
+  <text class="t d" x="886" y="742">hors ligne dès la première visite</text>
+  <text class="t d" x="886" y="759">un cache par génération : le commit du build</text>
+  <text class="t d" x="886" y="782">page d'abord au réseau, fichiers versionnés au cache</text>
+
+  <g>
+    <path class="dep" d="M300,700 L520,664" marker-end="url(#fleche)"/>
+    <circle class="octet" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M300,700 L524,663"/></circle>
+    <path class="dep" d="M660,696 L660,664" marker-start="url(#fleche)" marker-end="url(#fleche)"/>
+    <circle class="octet" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M652,662 L652,700"/></circle>
+    <circle class="octet" r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M668,700 L668,662"/></circle>
+  </g>
+</svg>

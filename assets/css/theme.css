@@ -580,6 +580,39 @@ ul.contact li:before {
 	font-size: 0.8em;
 }
 
+/* Schémas d'architecture : ils débordent sur la colonne de droite, vide dans cet
+   article, et défilent horizontalement au téléphone. */
+.flex-container:has(.toje-schema) {
+	container-type: inline-size;
+}
+
+.toje-schema {
+	position: relative;
+	width: calc(100cqw - 20px);
+	max-width: none;
+}
+
+.toje-schema a {
+	border-bottom: 0;
+}
+
+.toje-schema > a {
+	display: block;
+	overflow-x: auto;
+}
+
+.toje-schema figcaption a {
+	border-bottom: dotted 1px;
+	white-space: nowrap;
+}
+
+@media screen and (max-width: 736px) {
+	.toje-schema img {
+		width: 60em;
+		max-width: none;
+	}
+}
+
 #main > .inner > section {
 	border-top: solid 1px var(--border);
 }

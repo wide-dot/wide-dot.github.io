@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 850" width="1320" height="850" role="img" aria-labelledby="titre desc">
+  <title id="titre">TOJE — architecture hexagonale</title>
+  <desc id="desc">Le domaine toje-domain au centre, sous forme d'hexagone. Autour, les adaptateurs libGDX et Swing, la racine de composition toje-app-desktop, et les deux autres habillages du même domaine : toje-mcp et toje-web. Toutes les dépendances pointent vers le domaine ; les points animés montrent le sens des données.</desc>
+  <defs>
+    <style>
+      .bg { fill: #CFC9B2; }
+      .cap { fill: #ECE8D6; stroke: #A6A088; stroke-width: 1.5; }
+      .t { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; fill: #2E2A20; }
+      .h1 { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 13.5px; fill: #6A6350; }
+      .mod { font-size: 15px; font-weight: 700; }
+      .d { font-size: 11px; fill: #6A6350; }
+      .code { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #2E2A20; }
+      .port { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #1B5E20; font-weight: 700; }
+      .dep { fill: none; stroke: #6A6350; stroke-width: 1.6; }
+      .wire { fill: none; stroke: #6A6350; stroke-width: 1.6; stroke-dasharray: 6 6; animation: coule 1.2s linear infinite; }
+      .watch { fill: none; stroke: #6A6350; stroke-width: 1.2; stroke-dasharray: 2 5; }
+      .crt { font-family: 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #00C800; }
+      .crt-h { font-size: 20px; font-weight: 700; fill: #00FF00; }
+      .crt-n { font-size: 12px; font-weight: 700; fill: #00FF00; }
+      .crt-d { font-family: 'DejaVu Sans', Verdana, Arial, sans-serif; font-size: 10.5px; fill: #00C800; }
+      .chip { fill: #0E1410; stroke: #0A7A0A; stroke-width: 1; }
+      .video { fill: #2E7D32; }
+      .son { fill: #C77700; }
+      .entree { fill: #1565C0; }
+      .tick { fill: #B00020; }
+      @keyframes coule { to { stroke-dashoffset: -24; } }
+      @media (prefers-reduced-motion: reduce) { .wire { animation: none; } }
+    </style>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6A6350"/>
+    </marker>
+    <filter id="ombre" x="-5%" y="-5%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#3A3424" flood-opacity=".35"/>
+    </filter>
+    <clipPath id="hexa">
+      <polygon points="660,215 880,325 880,585 660,695 440,585 440,325"/>
+    </clipPath>
+  </defs>
+
+  <rect class="bg" width="1320" height="850"/>
+
+  <!-- Titre et légende -->
+  <text class="t h1" x="40" y="48">TOJE — architecture hexagonale</text>
+  <text class="t sub" x="40" y="74">Émulateur Thomson TO8 · Java 21 (source compatible 17) · un seul domaine, trois habillages : desktop, MCP, web</text>
+  <g class="t d">
+    <circle class="video" cx="1000" cy="36" r="5"/><text x="1011" y="40">trame vidéo</text>
+    <circle class="son" cx="1098" cy="36" r="5"/><text x="1109" y="40">son · MIDI</text>
+    <circle class="entree" cx="1190" cy="36" r="5"/><text x="1201" y="40">entrées</text>
+    <path class="dep" d="M994,58 L1020,58" marker-end="url(#fleche)"/>
+    <text x="1030" y="62">dépendance : toujours vers le domaine</text>
+  </g>
+
+  <!-- Racine de composition -->
+  <g filter="url(#ombre)"><rect class="cap" x="400" y="96" width="520" height="76" rx="8"/></g>
+  <text class="t mod" x="660" y="120" text-anchor="middle">toje-app-desktop — racine de composition</text>
+  <text class="code" x="660" y="140" text-anchor="middle">DesktopLauncher · SimulationOrchestrator · ControlWindow</text>
+  <text class="t d" x="660" y="160" text-anchor="middle">câble tout, n'est câblé par personne · thread sim-6809</text>
+
+  <path class="wire" d="M400,134 C250,134 155,210 155,321" marker-end="url(#fleche)"/>
+  <text class="t d" x="205" y="178" text-anchor="end">câble</text>
+  <path class="wire" d="M920,134 C1070,134 1165,210 1165,321" marker-end="url(#fleche)"/>
+  <text class="t d" x="1115" y="178">câble</text>
+
+  <path class="dep" d="M660,172 L660,210" marker-end="url(#fleche)"/>
+  <text class="port" x="648" y="196" text-anchor="end">runFrame()</text>
+  <text class="port" x="672" y="196">MediaRecorder</text>
+
+  <!-- Le domaine : hexagone CRT -->
+  <g filter="url(#ombre)">
+    <polygon points="660,215 880,325 880,585 660,695 440,585 440,325" fill="#08080C" stroke="#A6A088" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <g clip-path="url(#hexa)">
+    <rect x="440" y="215" width="440" height="3" fill="#00FF00" opacity=".13">
+      <animate attributeName="y" values="215;695" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text class="crt crt-h" x="660" y="283" text-anchor="middle">toje-domain</text>
+  <text class="crt-d" x="660" y="306" text-anchor="middle" font-size="12">pur Java · testable sans écran</text>
+
+  <g>
+    <rect class="chip" x="458" y="335" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="468" y="357">Cpu6809</text>
+    <text class="crt-d" x="468" y="377">6809 · 1 MHz</text>
+    <circle cx="574" cy="347" r="3" fill="#00FF00"><animate attributeName="opacity" values="1;.15;1" dur=".5s" repeatCount="indefinite"/></circle>
+
+    <rect class="chip" x="596" y="335" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="606" y="357">MemoryPager</text>
+    <text class="crt-d" x="606" y="377">512 Ko paginés</text>
+    <circle cx="712" cy="347" r="3" fill="#00FF00"><animate attributeName="opacity" values="1;.15;1" dur=".9s" repeatCount="indefinite"/></circle>
+
+    <rect class="chip" x="734" y="335" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="744" y="357">GateArray</text>
+    <text class="crt-d" x="744" y="377">128 modes vidéo</text>
+    <circle cx="850" cy="347" r="3" fill="#00FF00"><animate attributeName="opacity" values="1;.15;1" dur="1.6s" repeatCount="indefinite"/></circle>
+
+    <rect x="520" y="405" width="280" height="42" rx="4" fill="#0F2A12" stroke="#00FF00" stroke-width="1.5"/>
+    <text class="crt" x="660" y="423" text-anchor="middle" font-size="13" font-weight="700" style="fill:#00FF00">AccurateTo8Machine</text>
+    <text class="crt-d" x="660" y="439" text-anchor="middle">19 968 cycles / trame · 50 trames / s</text>
+
+    <rect class="chip" x="458" y="459" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="468" y="481">PIA·6846·6804</text>
+    <text class="crt-d" x="468" y="501">clavier · timer · E/S</text>
+    <circle cx="574" cy="471" r="3" fill="#00FF00"><animate attributeName="opacity" values="1;.15;1" dur="2.1s" repeatCount="indefinite"/></circle>
+
+    <rect class="chip" x="596" y="459" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="606" y="481">THMFC1</text>
+    <text class="crt-d" x="606" y="501">2 lecteurs · .fd .sap</text>
+    <circle cx="712" cy="471" r="3" fill="#00FF00"><animate attributeName="opacity" values=".15;1;.15" dur="1.3s" repeatCount="indefinite"/></circle>
+
+    <rect class="chip" x="734" y="459" width="128" height="58" rx="4"/>
+    <text class="crt crt-n" x="744" y="481">Audio</text>
+    <text class="crt-d" x="744" y="501">CNA · SN · YM2413</text>
+    <circle cx="850" cy="471" r="3" fill="#00FF00"><animate attributeName="opacity" values="1;.15;1" dur=".7s" repeatCount="indefinite"/></circle>
+
+    <rect x="458" y="529" width="404" height="44" rx="4" fill="none" stroke="#00C800" stroke-width="1" stroke-dasharray="4 4"/>
+    <text class="crt crt-n" x="660" y="547" text-anchor="middle">port/in · port/out</text>
+    <text class="crt-d" x="660" y="564" text-anchor="middle">des interfaces qui parlent le vocabulaire du domaine</text>
+
+    <text class="crt-d" x="660" y="612" text-anchor="middle">tracer · debug · rewind · capture · disk · basic</text>
+    <text class="crt-d" x="660" y="634" text-anchor="middle">savestate · overlay · midi</text>
+  </g>
+
+  <!-- Adaptateurs libGDX -->
+  <g filter="url(#ombre)"><rect class="cap" x="30" y="325" width="250" height="260" rx="8"/></g>
+  <text class="t mod" x="46" y="351">toje-infra-libgdx</text>
+  <text class="t d" x="46" y="369">libGDX / LWJGL · thread GL</text>
+  <text class="code" x="46" y="400">LibGdxVideoOutput</text>
+  <text class="t d" x="46" y="415">rendu 704×464, effets CRT</text>
+  <text class="code" x="46" y="445">TojeApplication</text>
+  <text class="t d" x="46" y="460">fenêtre, clavier, manettes</text>
+  <text class="code" x="46" y="490">PointerRouter</text>
+  <text class="t d" x="46" y="505">souris → pixel TO8</text>
+  <text class="code" x="46" y="535">OverlayRenderer</text>
+  <text class="t d" x="46" y="550">HUD moteur, palette, charge CPU</text>
+
+  <g>
+    <path class="dep" d="M280,404 L435,404" marker-end="url(#fleche)"/>
+    <text class="port" x="358" y="397" text-anchor="middle">VideoOutput</text>
+    <path class="dep" d="M280,442 L435,442" marker-end="url(#fleche)"/>
+    <text class="port" x="358" y="435" text-anchor="middle">KeyboardInput</text>
+    <path class="dep" d="M280,472 L435,472" marker-end="url(#fleche)"/>
+    <text class="port" x="358" y="465" text-anchor="middle">JoystickInput</text>
+    <path class="dep" d="M280,502 L435,502" marker-end="url(#fleche)"/>
+    <text class="port" x="358" y="495" text-anchor="middle">PointerInput</text>
+
+    <circle class="video" r="5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M440,404 L280,404"/></circle>
+    <circle class="video" r="5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite" path="M440,404 L280,404"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M280,442 L440,442"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="2.9s" begin="-1.1s" repeatCount="indefinite" path="M280,472 L440,472"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="2.5s" begin="-0.4s" repeatCount="indefinite" path="M280,502 L440,502"/></circle>
+  </g>
+
+  <!-- Adaptateurs Swing -->
+  <g filter="url(#ombre)"><rect class="cap" x="1040" y="325" width="250" height="260" rx="8"/></g>
+  <text class="t mod" x="1056" y="351">toje-infra-swing</text>
+  <text class="t d" x="1056" y="369">Swing / javax.sound · EDT</text>
+  <text class="code" x="1056" y="400">JavaAudioOutput</text>
+  <text class="t d" x="1056" y="415">carte son · thread toje-audio</text>
+  <text class="code" x="1056" y="445">JavaMidiOutput</text>
+  <text class="t d" x="1056" y="460">EF5860 → synthé de l'hôte</text>
+  <text class="code" x="1056" y="490">FileSdCardImage</text>
+  <text class="t d" x="1056" y="505">carte SDDrive, lue par bloc</text>
+  <text class="t d" x="1056" y="535" font-weight="700" style="fill:#2E2A20">Débogueur · clavier virtuel</text>
+  <text class="t d" x="1056" y="550">hex, trace, registres</text>
+
+  <g>
+    <path class="dep" d="M1040,404 L885,404" marker-end="url(#fleche)"/>
+    <text class="port" x="962" y="397" text-anchor="middle">AudioOutput</text>
+    <path class="dep" d="M1040,449 L885,449" marker-end="url(#fleche)"/>
+    <text class="port" x="962" y="442" text-anchor="middle">MidiSink</text>
+    <path class="dep" d="M1040,494 L885,494" marker-end="url(#fleche)"/>
+    <text class="port" x="962" y="487" text-anchor="middle">SdCardImage</text>
+
+    <circle class="son" r="5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M880,404 L1040,404"/></circle>
+    <circle class="son" r="5"><animateMotion dur="1.4s" begin="-0.7s" repeatCount="indefinite" path="M880,404 L1040,404"/></circle>
+    <circle class="son" r="4"><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite" path="M880,449 L1040,449"/></circle>
+    <circle class="entree" r="4"><animateMotion dur="3.1s" begin="-0.3s" repeatCount="indefinite" path="M1040,494 L880,494"/></circle>
+  </g>
+
+  <!-- Points de raccord sur l'hexagone -->
+  <g style="fill:#08080C" stroke="#00C800" stroke-width="1.5">
+    <circle cx="440" cy="404" r="5"/><circle cx="440" cy="442" r="5"/><circle cx="440" cy="472" r="5"/><circle cx="440" cy="502" r="5"/>
+    <circle cx="880" cy="404" r="5"/><circle cx="880" cy="449" r="5"/><circle cx="880" cy="494" r="5"/>
+  </g>
+
+  <!-- Cadence du thread de simulation -->
+  <circle class="tick" r="4"><animateMotion dur="1s" repeatCount="indefinite" path="M660,172 L660,213"/></circle>
+
+  <!-- Les deux autres habillages du même domaine -->
+  <g filter="url(#ombre)"><rect class="cap" x="30" y="640" width="250" height="84" rx="8"/></g>
+  <text class="t mod" x="46" y="665">toje-mcp</text>
+  <text class="code" x="46" y="685">StdioMcpMain</text>
+  <text class="t d" x="46" y="704">≈ 90 outils MCP pour agents LLM</text>
+  <path class="dep" d="M280,676 L494,617" marker-end="url(#fleche)"/>
+  <circle class="entree" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M280,676 L498,616"/></circle>
+  <circle class="video" r="4"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M498,616 L280,676"/></circle>
+
+  <g filter="url(#ombre)"><rect class="cap" x="1040" y="640" width="250" height="84" rx="8"/></g>
+  <text class="t mod" x="1056" y="665">toje-web</text>
+  <text class="code" x="1056" y="685">WebMain</text>
+  <text class="t d" x="1056" y="704">WebAssembly par TeaVM · navigateur</text>
+  <path class="dep" d="M1040,676 L826,617" marker-end="url(#fleche)"/>
+  <circle class="entree" r="4"><animateMotion dur="2.4s" begin="-0.6s" repeatCount="indefinite" path="M1040,676 L822,616"/></circle>
+  <circle class="video" r="4"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" path="M822,616 L1040,676"/></circle>
+
+  <!-- Gardes et références -->
+  <g filter="url(#ombre)"><rect class="cap" x="300" y="745" width="350" height="76" rx="8"/></g>
+  <text class="t mod" x="316" y="770">Gardes du build</text>
+  <text class="code" x="316" y="790">ArchUnit · PMD · CPD</text>
+  <text class="t d" x="316" y="808">l'hexagone est vérifié à chaque build, pas promis</text>
+  <path class="watch" d="M475,745 L556,652"/>
+  <text class="t d" x="498" y="700" text-anchor="end">vérifie</text>
+
+  <g filter="url(#ombre)"><rect class="cap" x="670" y="745" width="350" height="76" rx="8"/></g>
+  <text class="t mod" x="686" y="770">Références d'émulation</text>
+  <text class="code" x="686" y="790">teo-wd · theodore</text>
+  <text class="t d" x="686" y="808">toute divergence avec teo-wd = bug TOJE</text>
+  <path class="watch" d="M845,745 L764,652"/>
+  <text class="t d" x="822" y="700">compare</text>
+</svg>
