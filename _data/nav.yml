@@ -21,6 +21,7 @@ games:
   - { slug: goldorak, fr: Goldorak, en: Goldorak }
   - { slug: sonic2, fr: Sonic the Hedgehog 2, en: Sonic the Hedgehog 2 }
 demos:
+  - { slug: hny-2027, fr: Bonne année 2027, en: Happy New Year 2027 }
   - { slug: alttp, fr: Un lien vers le passé, en: A Link to the Past }
   - { slug: cacao, fr: Cacao and coffee shop, en: Cacao and coffee shop }
   - { slug: dott, fr: Day of the Tentacle, en: Day of the Tentacle }
