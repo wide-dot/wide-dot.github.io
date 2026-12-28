@@ -16,6 +16,7 @@ import { createGameSaves } from './game-saves.js';
 import { createTouchKeys, keyChoices } from './touch-keys.js';
 import { titleOf, baseName } from './titles.js';
 import { createMyDisks } from './my-disks.js';
+import { createSdCards } from './sd-cards.js';
 import { createRecentMedia } from './recent-media.js';
 import { createMousePointer } from './mouse-pointer.js';
 import { createPhoneKeyboard } from './phone-keyboard.js';
@@ -597,6 +598,13 @@ function start(toje, store) {
     $('my-disks-empty').hidden = disks.length > 0;
   }
 
+  // Fabrique de cartes SDDrive (.sdi), listes gardées dans le navigateur.
+  if (!locked) {
+    createSdCards({ toje, store, list: $('sd-cards'), create: $('sd-card-new'), input: $('sd-card-input'),
+      onStatus: text => { noticeUntil = performance.now() + NOTICE_MS; status.textContent = text; },
+      onFailed: notice });
+  }
+
   async function renderRecent() {
     if (!recentMedia) return;
     const entries = await recentMedia.list();
@@ -678,7 +686,7 @@ function start(toje, store) {
   if (locked) {
     showLockedTitle();
     $('brand-sub').classList.add('game-name');   // shown beside the logo on phones too
-    for (const id of ['open-file', 'open-url', 'library-box', 'help']) $(id).hidden = true;
+    for (const id of ['open-file', 'open-url', 'library-box', 'help', 'sd-cards-box']) $(id).hidden = true;
   }
 
   function showLockedTitle() {
